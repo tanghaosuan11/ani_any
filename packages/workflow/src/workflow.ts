@@ -158,6 +158,9 @@ export function createAuthoringWorkflow(options: AuthoringWorkflowOptions): Auth
             ...(options.domainPack?.composition.composeProps
               ? { composeProps: options.domainPack.composition.composeProps }
               : {}),
+            ...(options.domainPack?.composition.figureAliases
+              ? { figureAliases: options.domainPack.composition.figureAliases }
+              : {}),
           })
         ),
         defineStage(defineCompileStage({ settings: options.compileSettings, representationStageId: "staging" })),

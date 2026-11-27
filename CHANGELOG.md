@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"a322940","version":"0.2.8","at":"2026-11-27T08:42:55.357Z"} -->
+<!-- public-sync {"private":"402620a","version":"0.2.9","at":"2026-11-27T08:48:25.112Z"} -->
+
+## 0.2.9 — 2026-11-27
+
+同步 `main@a322940..402620a`。
+公开子集：新增 0 / 修改 7 / 删除 0。
+
+- chore: bump version to 0.2.9
+- feat(figure): map roles to narration words
 
 ## 0.2.8 — 2026-11-27
 

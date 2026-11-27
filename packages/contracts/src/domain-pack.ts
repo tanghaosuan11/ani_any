@@ -151,6 +151,11 @@ export interface DomainComposer {
   readonly version: string;
   /** 场景布局策略（声明式）：composition 据此把每个 scene 落到 template + 画布宽度预算。缺省走通用默认。 */
   layout?: LayoutPolicy;
+  /**
+   * 图元 spotlight 的角色词（role → 旁白里可能出现的词）；不改图元 label。
+   * 例如力学：gravity → ["重力"]，normal → ["支持力"]。
+   */
+  figureAliases?: Record<string, string[]>;
   /** 把 beat 映射成已选组件的 props。返回 undefined 时 composition 使用通用文本。 */
   composeProps?(
     beat: BeatPlan,

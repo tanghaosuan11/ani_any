@@ -57,6 +57,7 @@ export interface StagingBindingInput {
   scenarioMaterial?: ScenarioMaterial;
   figureMaterial?: FigureMaterialBundle;
   composeProps?: DomainComposer["composeProps"];
+  figureAliases?: DomainComposer["figureAliases"];
   theme?: ThemeRef;
   language?: string;
 }
@@ -448,7 +449,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
           props,
           layoutIntent: { template: staged.layout },
         });
-        for (const [beatId, parts] of figureSpotlightForBeats(figureEntry.plan, beats, contentModel, `figure-${staged.id}`)) {
+        for (const [beatId, parts] of figureSpotlightForBeats(figureEntry.plan, beats, contentModel, `figure-${staged.id}`, input.figureAliases)) {
           figureSpotlights.set(beatId, parts);
         }
       } else {
@@ -639,6 +640,7 @@ export interface StagingCapabilities {
   components: ComponentSnapshot;
   policy?: StagingPolicy;
   composeProps?: DomainComposer["composeProps"];
+  figureAliases?: DomainComposer["figureAliases"];
   theme?: ThemeRef;
   language?: string;
   /** 固定物料：Build 重跑时直接注入，避免要求物料适配 Stage 也出现在当前 DAG。 */
@@ -658,7 +660,7 @@ export interface StagingInput {
 }
 
 export function defineStagingStage(capabilities: StagingCapabilities): PipelineStage<StagingInput, SceneRepresentation, StagingCapabilities> {
-  const { environment, components, policy, composeProps, theme, language, materials } = capabilities;
+  const { environment, components, policy, composeProps, figureAliases, theme, language, materials } = capabilities;
   const fixed = materials ?? {};
 
   return {
@@ -720,6 +722,7 @@ export function defineStagingStage(capabilities: StagingCapabilities): PipelineS
         ...(input.scenarioMaterial ? { scenarioMaterial: input.scenarioMaterial } : {}),
         ...(input.figureMaterial ? { figureMaterial: input.figureMaterial } : {}),
         ...(composeProps ? { composeProps } : {}),
+        ...(figureAliases ? { figureAliases } : {}),
         ...(theme ? { theme } : {}),
         ...(language ? { language } : {}),
       });

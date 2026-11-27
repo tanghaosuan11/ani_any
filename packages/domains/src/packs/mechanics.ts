@@ -198,6 +198,13 @@ export const mechanicsDomainComposer: DomainComposer = {
     // 受力图是幕内唯一主体：声明尽量填满，由布局放大。
     default: { template: "center", widthBudget: "viewport", contentFit: "fill" },
   },
+  figureAliases: {
+    gravity: ["重力"],
+    normal: ["支持力"],
+    friction: ["摩擦力"],
+    tension: ["拉力"],
+    applied: ["外力"],
+  },
   composeProps(_beat, componentType, figurePlan) {
     if (componentType !== "diagram") return undefined;
     return mechanicsComposeProps(figurePlan);
