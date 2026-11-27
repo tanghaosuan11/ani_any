@@ -181,6 +181,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
       beats: beats.map((beat) => ({
         id: beat.id,
         contentStepRef: beat.stepRef,
+        ...(beat.heading ? { heading: beat.heading } : {}),
         semanticRefs: beat.narration.semanticRefs,
         visual: {
           requiredCapabilities: [],

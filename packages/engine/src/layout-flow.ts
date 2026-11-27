@@ -18,9 +18,42 @@ function placeFlowPaged(
   scale: number,
   column = false
 ): { nodes: PlacedNode[]; pageStarts: string[] } {
+  const scaledGap = Math.round(gap * scale);
+
+  // 竖列：先分页，再把每页的整列垂直居中；内容不够一屏时不会全挤在顶部。
+  if (column) {
+    const pages: Scene["nodes"][] = [[]];
+    let used = 0;
+    for (const node of scene.nodes) {
+      const height = sizes.get(node.id)!.height * scale;
+      const page = pages[pages.length - 1]!;
+      const next = page.length === 0 ? height : used + scaledGap + height;
+      if (page.length > 0 && next > region.height) {
+        pages.push([node]);
+        used = height;
+      } else {
+        page.push(node);
+        used = next;
+      }
+    }
+    const nodes: PlacedNode[] = [];
+    const pageStarts: string[] = [];
+    pages.forEach((page, index) => {
+      const total = page.reduce((sum, node) => sum + sizes.get(node.id)!.height * scale, 0) + scaledGap * Math.max(0, page.length - 1);
+      const offset = Number.isFinite(region.height) ? Math.max(0, (region.height - total) / 2) : 0;
+      let y = region.y + offset;
+      for (const node of page) {
+        const placed = scaled(node.id, sizes.get(node.id)!, 0, 0, scale);
+        nodes.push({ ...placed, x: region.x, y });
+        y += placed.height + scaledGap;
+      }
+      if (index > 0 && page[0]) pageStarts.push(page[0].id);
+    });
+    return { nodes, pageStarts };
+  }
+
   const nodes: PlacedNode[] = [];
   const pageStarts: string[] = [];
-  const scaledGap = Math.round(gap * scale);
   let x = region.x;
   let y = region.y;
   let rowHeight = 0;
@@ -28,7 +61,7 @@ function placeFlowPaged(
 
   for (const node of scene.nodes) {
     const placed = scaled(node.id, sizes.get(node.id)!, 0, 0, scale);
-    if (x > region.x && (column || x + placed.width > region.x + region.width)) {
+    if (x > region.x && x + placed.width > region.x + region.width) {
       x = region.x;
       y += rowHeight + scaledGap;
       rowHeight = 0;

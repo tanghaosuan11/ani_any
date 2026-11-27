@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"caf252e","version":"0.2.1","at":"2026-11-27T04:49:01.762Z"} -->
+<!-- public-sync {"private":"8d78359","version":"0.2.2","at":"2026-11-27T05:25:18.395Z"} -->
+
+## 0.2.2 — 2026-11-27
+
+同步 `main@caf252e..8d78359`。
+公开子集：新增 0 / 修改 12 / 删除 0。
+
+- chore: bump version to 0.2.2
+- feat(visual): add hierarchy to text scenes
 
 ## 0.2.1 — 2026-11-27
 

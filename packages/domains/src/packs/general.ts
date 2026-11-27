@@ -9,8 +9,26 @@ import type { BeatPlan, ComposePropsContext, DomainPack, FigurePlan } from "@ani
  */
 
 
+/**
+ * 要点卡片的标题：优先用步骤描述里的短引导词（「定义要点：」→「定义要点」），
+ * 否则用 beat 自己的 heading；结论固定用 heading，不把「机会成本是」这种半句当标题。
+ */
+function stepHeading(
+  beat: BeatPlan,
+  step: { kind?: string; description?: string } | undefined
+): { title?: string; lead?: string } {
+  if (!step || step.kind === "conclusion") return { ...(beat.heading ? { title: beat.heading } : {}) };
+  const lead = step.description?.match(/^([^：:]{2,10})[：:]/)?.[1]?.trim();
+  if (lead) return { title: lead, lead };
+  return { ...(beat.heading ? { title: beat.heading } : {}) };
+}
+
 /** 多句讲解 → 要点卡片；单句仍走普通文本（避免每句都变成孤立 bullet）。 */
-function stepsProps(beat: BeatPlan, componentType: string): Record<string, unknown> | undefined {
+function stepsProps(
+  beat: BeatPlan,
+  componentType: string,
+  context?: ComposePropsContext
+): Record<string, unknown> | undefined {
   if (componentType !== "steps") return undefined;
   const sentences = (beat.narration.sentences && beat.narration.sentences.length > 0
     ? beat.narration.sentences
@@ -19,7 +37,18 @@ function stepsProps(beat: BeatPlan, componentType: string): Record<string, unkno
     .map((sentence) => sentence.trim())
     .filter((sentence) => sentence.length > 0);
   if (sentences.length < 2) return undefined;
-  return { items: sentences };
+  const step = context?.contentModel.steps?.find((candidate) => candidate.id === beat.contentStepRef);
+  const { title, lead } = stepHeading(beat, step);
+  // 标题已经带了引导词，首句不再重复「应用示例：」。
+  const items = sentences.map((sentence, index) => {
+    if (index !== 0 || !lead) return sentence;
+    const prefix = `${lead}：`;
+    const prefixAscii = `${lead}:`;
+    if (sentence.startsWith(prefix)) return sentence.slice(prefix.length).trim();
+    if (sentence.startsWith(prefixAscii)) return sentence.slice(prefixAscii.length).trim();
+    return sentence;
+  });
+  return { ...(title ? { title } : {}), items: items.some((item) => item.length > 0) ? items : sentences };
 }
 
 /** 几何图：把该步骤的结构化几何事实原样交给 geometry 组件。 */
@@ -49,7 +78,7 @@ function plotProps(beat: BeatPlan, componentType: string, context?: ComposeProps
  * （概念关系由 composition 放进知识卡片，关系图在卡片内生成，这里不单独画。）
  */
 function generalComposeProps(beat: BeatPlan, componentType: string, _figurePlan?: FigurePlan, context?: ComposePropsContext): Record<string, unknown> | undefined {
-  return geometryProps(beat, componentType, context) ?? stepsProps(beat, componentType) ?? plotProps(beat, componentType, context);
+  return geometryProps(beat, componentType, context) ?? stepsProps(beat, componentType, context) ?? plotProps(beat, componentType, context);
 }
 
 export const generalDomainPack: DomainPack = {

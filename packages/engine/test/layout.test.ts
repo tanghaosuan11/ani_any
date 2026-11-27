@@ -141,11 +141,13 @@ describe("layout 2D 模板（center/flow/grid）", () => {
     expect(r.diagnostics).toEqual([]);
   });
 
-  it("flow+column 一行一条", () => {
+  it("flow+column 一行一条，单页垂直居中", () => {
     const column = layoutScene(sceneOf("flow", 3, { arrange: "column" }), naiveMeasurer, { canvasWidth: 800, canvasHeight: 600 });
     expect(new Set(column.nodes.map((n) => n.x)).size).toBe(1);
     expect(column.nodes[0]!.y).toBeLessThan(column.nodes[1]!.y);
     expect(column.nodes[1]!.y).toBeLessThan(column.nodes[2]!.y);
+    const last = column.nodes[2]!;
+    expect((column.nodes[0]!.y + last.y + last.height) / 2).toBeCloseTo(300, 0);
     const inline = layoutScene(sceneOf("flow", 3), naiveMeasurer, { canvasWidth: 800, canvasHeight: 600 });
     expect(new Set(inline.nodes.map((n) => n.y)).size).toBe(1);
   });

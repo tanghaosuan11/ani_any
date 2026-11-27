@@ -24,6 +24,28 @@ describe("general 要点卡片（visual.steps）", () => {
     // 非 steps 组件不接管
     expect(compose(multi, "text")).toBeUndefined();
   });
+
+  it("steps 用步骤引导词作标题并去掉首句重复", () => {
+    const compose = generalDomainPack.composition.composeProps!;
+    const beat = {
+      contentStepRef: "s",
+      heading: "分析 1",
+      narration: { text: "应用示例：甲。乙。", sentences: ["应用示例：甲", "乙"] },
+    } as never;
+    const context = { contentModel: { steps: [{ id: "s", kind: "reason", description: "应用示例：甲。乙。" }] } } as never;
+    expect(compose(beat, "steps", undefined, context)).toEqual({ title: "应用示例", items: ["甲", "乙"] });
+  });
+
+  it("结论用 beat heading 作标题", () => {
+    const compose = generalDomainPack.composition.composeProps!;
+    const beat = {
+      contentStepRef: "s",
+      heading: "结论",
+      narration: { text: "甲。乙。", sentences: ["甲", "乙"] },
+    } as never;
+    const context = { contentModel: { steps: [{ id: "s", kind: "conclusion", description: "甲是：乙。" }] } } as never;
+    expect(compose(beat, "steps", undefined, context)).toEqual({ title: "结论", items: ["甲", "乙"] });
+  });
 });
 
 describe("general 知识点（概念关系）", () => {
