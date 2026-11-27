@@ -18,7 +18,7 @@
 
 ```bash
 pnpm design-check        # 数值：行长 / 行数 / 描边 / 命中区
-pnpm visual              # 像素：与 14 张基线逐张对比
+pnpm visual              # 像素：与 tests/visual/baselines 下全部基线逐张对比
 ```
 
 调阈值后的数字在 `design-check` 里，像素变化在 `visual` 的 `-diff.png` 里。两个都看完再提交。
@@ -32,7 +32,7 @@ pnpm visual              # 像素：与 14 张基线逐张对比
 | R8 | 交互命中区 | `HIT_AREA_MIN = 66` 视口 px | 组件尺寸（入口按钮 37 × 界面缩放 1.8） | 已清零 |
 | R9 | 单块行数 | `TEXT_LINES_MAX = 6` | 无（只报告） | 0 处 |
 | R2 | 正文字号下限 | `BODY_FONT_MIN = 28` | 单测守着 token 表 | 已满足 |
-| R11 | 字幕字号 | `NARRATION_FIT_MIN = 0.3` | `runtime/paint.ts` 的 `narrationFontFit` | 已接；字幕保持单行，长句缩放 |
+| R11 | 字幕字号 | `NARRATION_FIT_MIN = 0.3` | `runtime/paint.ts` 的 `narrationFontFit` | 已接；字幕保持单行，长句缩放；长旁白会缩到约 14px，待按句显示 |
 | R12 | 孤字 | 末行不为单字 | `core/line-break.ts` 的 `fixOrphan` | 已接；避头标点与西文不硬拉 |
 | R5 | 内容重叠 | 容差 2px | compile 的 `COMPILE_OVERLAP`（警告） | 已接；按「同时可见」判，分镜替换与交叉淡入不算 |
 | R6 | 同屏强调色 | — | 未实现 | 计数口径待定 |
@@ -104,13 +104,7 @@ export default recipeCase("plot-cartesian", plotRecipe(), { /* 代表性 props *
 `pnpm visual` 末尾对照**所有已注册领域 profile**（`DOMAIN_PROFILES`）的组件检查基线覆盖：
 
 ```
-组件基线覆盖：5 已覆盖 / 6 缺 / 2 不适用
-  缺 visual.steps（要点/步骤列表）
-  缺 visual.diagram.relation（关系图）
-  缺 visual.board（题板）
-  缺 visual.reference（参考内容）
-  缺 visual.scenario（情景面板）
-  缺 visual.flow（解题流程图）
+组件基线覆盖：16 已覆盖 / 0 缺 / 2 不适用
   不适用 visual.annotation：依附在宿主文字框上，单独渲染没有可画的线
   不适用 visual.entry：界面层节点，不属于 scene 内容
 ```
@@ -131,3 +125,4 @@ export default recipeCase("plot-cartesian", plotRecipe(), { /* 代表性 props *
 - 强调手法还只有 `fill / box / underline`（`highlight` 契约），`marker / ring / tint-box` 只在规划里。
 - 交互态（hover / pressed / correct / wrong）还没有共享样式，等交互运行时落地。
 - 每个 recipe 的独立基线（`tests/visual/recipes/`）还没建，现在是课件级基线。
+- 流程图的蛇形变体、知识卡的 diagram 模式已各自补一条基线（`flow-snake`、`knowledge-card-diagram`）。

@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"f20bf9a","version":"0.2.3","at":"2026-11-27T05:36:44.312Z"} -->
+<!-- public-sync {"private":"12f9d66","version":"0.2.4","at":"2026-11-27T05:53:10.542Z"} -->
+
+## 0.2.4 — 2026-11-27
+
+同步 `main@f20bf9a..12f9d66`。
+公开子集：新增 4 / 修改 52 / 删除 0。
+
+- chore: bump version to 0.2.4
+- test(visual): lock current layout and add variant baselines
 
 ## 0.2.3 — 2026-11-27
 

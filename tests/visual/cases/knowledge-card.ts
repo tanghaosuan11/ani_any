@@ -18,5 +18,5 @@ export default recipeCase(
     ],
     relationLabels: { causes: "产生", depends: "依赖" },
   },
-  { narration: "知识卡片基线" }
+  { viewport: { width: 1920, height: 1080 }, narration: "知识卡片基线" }
 );
