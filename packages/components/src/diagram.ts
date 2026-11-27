@@ -265,6 +265,33 @@ export function tightenDiagramSpec(spec: DiagramSpec, library: SymbolLibrary, pa
   };
 }
 
+/**
+ * 没有显式 parts 的示意图按结构自动分组：符号 → 连线 → 标注。
+ * 连线依赖两端符号，时间轴据此按「先元件、再导线、最后标注」的顺序展开。
+ */
+function resolvedParts(spec: DiagramSpec): NonNullable<DiagramSpec["parts"]> {
+  if (spec.parts && spec.parts.length > 0) return spec.parts;
+  return [
+    ...spec.symbols.map((symbol) => ({
+      name: symbol.id,
+      members: [symbol.id],
+      enter: "pop" as const,
+      origin: symbol.at,
+    })),
+    ...(spec.connectors ?? []).map((connector) => ({
+      name: connector.id,
+      members: [connector.id],
+      dependsOn: [connector.from.ref, connector.to.ref],
+      enter: "draw" as const,
+    })),
+    ...(spec.labels ?? []).map((label) => ({
+      name: label.id,
+      members: [label.id],
+      enter: "fade" as const,
+    })),
+  ];
+}
+
 export function diagramRecipe(options: DiagramRecipeOptions): ComponentRecipe {
   const { library, type = "diagram", validate: domainValidate } = options;
 
@@ -286,7 +313,9 @@ export function diagramRecipe(options: DiagramRecipeOptions): ComponentRecipe {
     },
 
     parts(props) {
-      return (parseSpec(props)?.parts ?? []).map((part) => ({
+      const spec = parseSpec(props);
+      if (!spec) return [];
+      return resolvedParts(spec).map((part) => ({
         name: part.name,
         ...(part.dependsOn ? { dependsOn: part.dependsOn } : {}),
         ...(part.enter ? { enter: part.enter } : {}),

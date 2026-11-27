@@ -2,7 +2,7 @@
   "name": "aniany",
   "private": true,
   "license": "MIT",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @aniany/player-web dev",

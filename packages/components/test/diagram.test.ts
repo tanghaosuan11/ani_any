@@ -131,12 +131,25 @@ describe("diagram 展开", () => {
     if (wire?.kind === "leaf") {
       expect(wire.paint.some((p) => p.kind === "fill")).toBe(false);
     }
-    if (tree.kind === "group") {
-      const arrowLeaves = tree.children.filter(
-        (child) => child.kind === "leaf" && child.shape.kind === "path" && child.paint.some((p) => p.kind === "fill")
-      );
-      expect(arrowLeaves.length).toBeGreaterThanOrEqual(2);
-    }
+    const leaves = (node: KernelNode): KernelNode[] =>
+      node.kind === "leaf" ? [node] : node.kind === "transform" ? leaves(node.child) : node.children.flatMap(leaves);
+    const arrowLeaves = leaves(tree).filter(
+      (child) => child.kind === "leaf" && child.shape.kind === "path" && child.paint.some((p) => p.kind === "fill")
+    );
+    expect(arrowLeaves.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("没有显式 parts 时按结构生成符号/连线/标注", () => {
+    const spec = circuitSpec();
+    const recipe = circuitDiagramRecipe();
+    const parts = recipe.parts?.(spec) ?? [];
+    expect(parts.map((part) => part.name)).toEqual(["b1", "r1", "w1", "w2", "l1"]);
+    expect(parts.find((part) => part.name === "b1")?.enter).toBe("pop");
+    expect(parts.find((part) => part.name === "w1")?.dependsOn).toEqual(["b1", "r1"]);
+    const root = recipe.expand(spec, ctx);
+    expect(findNode(root, "s1:n1#b1")).toBeDefined();
+    expect(findNode(root, "s1:n1#w1")).toBeDefined();
+    expect(findNode(root, "s1:n1#l1")).toBeDefined();
   });
 
   it("measure 返回局部画布尺寸", () => {

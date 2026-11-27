@@ -106,8 +106,10 @@ describe("电路示意图端到端（diagram → compile → runtime）", () => 
     );
     expect(artifact.ok).toBe(true);
     const playable = JSON.parse(artifact.playable);
-    const tween = (playable.timeline as Array<{ kind: string; nodeId?: string }>).find((e) => e.kind === "tween");
-    expect(tween?.nodeId).toBe("s1:n-b1#w1");
+    const tween = (playable.timeline as Array<{ kind: string; nodeId?: string; property?: string }>).find(
+      (e) => e.kind === "tween" && e.property === "dashOffset" && e.nodeId === "s1:n-b1#w1"
+    );
+    expect(tween).toBeDefined();
 
     const engine = new PlaybackEngine(artifact.playable);
     engine.seek(250);

@@ -187,9 +187,10 @@
     "timeline": {
       "show": 2,
       "narration": 9,
+      "tween": 12,
       "hide": 1
     },
     "interactions": [],
-    "sha256": "5b90f3285850ed7c"
+    "sha256": "ca7bab1c6babd952"
   }
 }

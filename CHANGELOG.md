@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"8f69f77","version":"0.2.5","at":"2026-11-27T06:01:10.995Z"} -->
+<!-- public-sync {"private":"d4c01dc","version":"0.2.6","at":"2026-11-27T08:20:44.720Z"} -->
+
+## 0.2.6 — 2026-11-27
+
+同步 `main@8f69f77..d4c01dc`。
+公开子集：新增 0 / 修改 10 / 删除 0。
+
+- chore: bump version to 0.2.6
+- feat(figure): animate diagram parts structurally
 
 ## 0.2.5 — 2026-11-27
 

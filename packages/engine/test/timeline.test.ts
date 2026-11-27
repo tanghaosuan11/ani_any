@@ -17,6 +17,33 @@ function scene(sentences: string[] | undefined): Scene {
   };
 }
 
+describe("timeline 图元自动展开", () => {
+  it("没有显式部件变化时按结构自动出场", () => {
+    const s: Scene = {
+      id: "s1",
+      layout: { template: "center" },
+      nodes: [{ id: "n1", beatId: "b1", componentType: "diagram", props: {} }],
+      beats: [{ id: "b1", narration: { text: "图。" }, timeline: [] }],
+    };
+    const partSpecs = new Map([
+      [
+        "s1:n1",
+        [
+          { name: "b1", enter: "pop" as const, origin: { x: 10, y: 10 } },
+          { name: "w1", enter: "draw" as const },
+          { name: "a1", enter: "fade" as const },
+        ],
+      ],
+    ]);
+    const { entries } = buildTimeline([s], new Map(), undefined, undefined, partSpecs);
+    const shows = entries.flatMap((entry) => (entry.kind === "show" && entry.nodeId.startsWith("s1:n1#") ? [entry.nodeId] : []));
+    expect(shows).toEqual([]);
+    expect(entries.find((entry) => entry.kind === "tween" && entry.nodeId === "s1:n1#b1")).toMatchObject({ property: "scale" });
+    expect(entries.find((entry) => entry.kind === "tween" && entry.nodeId === "s1:n1#w1")).toMatchObject({ property: "draw" });
+    expect(entries.find((entry) => entry.kind === "tween" && entry.nodeId === "s1:n1#a1")).toMatchObject({ property: "opacity" });
+  });
+});
+
 describe("timeline 逐句铺字幕", () => {
   it("多句拆成连续 narration 条目", () => {
     const { entries } = buildTimeline([scene(["先看这个方程", "移项", "得到结果"])], new Map());

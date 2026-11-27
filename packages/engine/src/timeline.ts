@@ -82,6 +82,56 @@ function dependentPartEntries(
   return added;
 }
 
+/**
+ * 没有显式部件变化时，按声明顺序给内部图元补出场补间。
+ * 不 show 内部部件：它们继续继承节点根的可见性；补间从幕开始就持有初始值，
+ * 到各自时刻再变化，避免「先整块出现、再跳回去重画」。
+ */
+const AUTO_PART_STAGGER_MS = 220;
+
+function autoPartTweens(
+  sceneId: string,
+  entries: readonly TimelineEntry[],
+  partSpecs: ReadonlyMap<string, readonly PartSpec[]>,
+  sceneEnd: number
+): TimelineEntry[] {
+  const nodeShows = new Map<string, { at: number; beatId: string }>();
+  const hostsWithParts = new Set<string>();
+  for (const entry of entries) {
+    if (entry.kind !== "show" || entry.sceneId !== sceneId) continue;
+    if (entry.nodeId.includes("#")) hostsWithParts.add(entry.nodeId.split("#")[0]!);
+    else nodeShows.set(entry.nodeId, { at: entry.at, beatId: entry.beatId });
+  }
+  const added: TimelineEntry[] = [];
+  for (const [host, specs] of partSpecs) {
+    if (!host.startsWith(`${sceneId}:`) || hostsWithParts.has(host)) continue;
+    const show = nodeShows.get(host);
+    if (!show) continue;
+    specs.filter((spec) => spec.enter).forEach((spec, index) => {
+      const at = Math.max(
+        show.at + PART_FADE_MS,
+        Math.min(show.at + PART_FADE_MS + index * AUTO_PART_STAGGER_MS, sceneEnd - PART_FADE_MS)
+      );
+      const keyframes =
+        spec.enter === "draw"
+          ? [{ at: show.at, value: 0 }, { at, value: 0 }, { at: at + PART_DRAW_MS, value: 1, easing: "easeOut" as const }]
+          : spec.enter === "pop"
+            ? [{ at: show.at, value: PART_POP_FROM }, { at, value: PART_POP_FROM }, { at: at + PART_POP_MS, value: 1, easing: "backOut" as const }]
+            : [{ at: show.at, value: 0 }, { at, value: 0 }, { at: at + PART_FADE_MS, value: 1, easing: "easeOut" as const }];
+      added.push({
+        kind: "tween",
+        sceneId,
+        beatId: show.beatId,
+        nodeId: `${host}#${spec.name}`,
+        property: spec.enter === "draw" ? "draw" : spec.enter === "pop" ? "scale" : "opacity",
+        ...(spec.enter === "pop" && spec.origin ? { pivot: spec.origin } : {}),
+        keyframes,
+      });
+    });
+  }
+  return added;
+}
+
 /** 部件出场：描边画出时长、弹出时长与起始缩放。 */
 const PART_DRAW_MS = 600;
 const PART_POP_MS = 450;
@@ -322,6 +372,8 @@ export function buildTimeline(
       }
     });
 
+    // 没有显式部件变化的图元：按结构补出场补间（不改变可见性，内部部件仍继承节点根）。
+    entries.push(...autoPartTweens(scene.id, entries, partSpecs, t));
     // 依赖补齐：如「关系」在两端「概念」都出现后再出现（组件声明的依赖，与组件类型无关）。
     entries.push(...dependentPartEntries(scene.id, entries, partSpecs, t));
     // 部件出场效果（按组件声明：画出 / 弹出）。
