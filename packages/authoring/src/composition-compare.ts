@@ -146,10 +146,25 @@ export function planComparisonScenes(
         const matches = matrixTable.columns.filter((column) => text.includes(column.label));
         return matches.length === 1 ? matches[0] : undefined;
       };
+      const rowOf = new Map(scene.beats.map((beat) => [beat.id, indexOfStep(beat.contentStepRef)] as const));
+      const revealFooter = Boolean(footer) && scene.beats.length > 1;
+      const partChanges = new Map<string, PartChange[]>();
+      let initialized = false;
+      let footerShown = false;
       scene.beats.forEach((beat, beatIndex) => {
-        const row = indexOfStep(beat.contentStepRef);
+        const changes: PartChange[] = [];
+        const row = rowOf.get(beat.id) ?? -1;
+        if (!initialized) {
+          if (revealFooter) changes.push({ part: `${node.id}#footer`, action: "hide", sentence: 0, group: 0 });
+          initialized = true;
+        }
         const stepKind = contentModel.steps?.find((step) => step.id === beat.contentStepRef)?.kind;
         const conclusion = beatIndex === scene.beats.length - 1 || stepKind === "conclusion";
+        if (revealFooter && conclusion && !footerShown) {
+          footerShown = true;
+          changes.push({ part: `${node.id}#footer`, action: "show", sentence: 0, group: 0 });
+        }
+        if (changes.length > 0) partChanges.set(beat.id, changes);
         if (conclusion) {
           spotlight.set(beat.id, [`${node.id}#dimensions`, ...allColumns, ...allRows, ...(footer ? [`${node.id}#footer`] : [])]);
           return;
@@ -159,7 +174,7 @@ export function planComparisonScenes(
         const lit = row >= 0 ? rowParts(row).map((part) => `${node.id}#${part}`) : [];
         if (lit.length > 0 || column) spotlight.set(beat.id, [...base, ...lit]);
       });
-      result.set(scene.id, { node, partChanges: new Map(), spotlight, revealedSteps: new Map() });
+      result.set(scene.id, { node, partChanges, spotlight, revealedSteps: new Map() });
       continue;
     }
     if (columns.length < 2) continue;

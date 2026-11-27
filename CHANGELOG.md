@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"1da2b88","version":"0.2.11","at":"2026-11-27T09:22:31.861Z"} -->
+<!-- public-sync {"private":"3e808f4","version":"0.2.12","at":"2026-11-27T09:55:18.232Z"} -->
+
+## 0.2.12 — 2026-11-27
+
+同步 `main@1da2b88..3e808f4`。
+公开子集：新增 0 / 修改 5 / 删除 0。
+
+- chore: bump version to 0.2.12
+- feat(compare): defer matrix footer to the conclusion
 
 ## 0.2.11 — 2026-11-27
 

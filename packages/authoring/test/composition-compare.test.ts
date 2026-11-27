@@ -167,6 +167,80 @@ describe("对比幕组装", () => {
     expect(scene.spotlight.get("b1")).not.toContain("compare-scene-1#column-lead");
   });
 
+  it("矩阵底注在结论拍出现", () => {
+    const rowContent = {
+      ...content,
+      comparison: {
+        dimensions: ["能量密度", "成本"],
+        columns: [
+          { ref: "li", label: "锂电池", values: [{ dimension: "能量密度", text: "高" }, { dimension: "成本", text: "较高" }] },
+          { ref: "lead", label: "铅酸电池", values: [{ dimension: "能量密度", text: "低" }, { dimension: "成本", text: "低" }] },
+        ],
+      },
+      steps: [
+        { id: "s1", kind: "reason", description: "能量密度：锂电池高、铅酸电池低。" },
+        { id: "s2", kind: "reason", description: "成本：锂电池较高、铅酸电池低。" },
+        { id: "s3", kind: "conclusion", description: "总结。" },
+      ],
+    } as unknown as ContentModel;
+    const rowDirection = {
+      scenes: [
+        {
+          id: "scene-1",
+          beats: ["s1", "s2", "s3"].map((step, index) => ({
+            id: `b${index + 1}`,
+            contentStepRef: step,
+            narration: { text: index === 2 ? "总结。" : step },
+            visual: { requiredCapabilities: [], preferredCapabilities: [], emphasisRefs: [] },
+            interactionIntents: [],
+          })),
+        },
+      ],
+    } as unknown as DirectionPlan;
+    const scene = planComparisonScenes(rowDirection, rowContent, undefined, components).get("scene-1")!;
+    expect(scene.node.props).toMatchObject({ mode: "dimensions", rowFocus: true });
+    expect(scene.partChanges.get("b1")).toEqual([
+      { part: "compare-scene-1#footer", action: "hide", sentence: 0, group: 0 },
+    ]);
+    expect(scene.partChanges.get("b3")).toEqual([
+      { part: "compare-scene-1#footer", action: "show", sentence: 0, group: 0 },
+    ]);
+  });
+
+  it("矩阵行不做逐行显隐", () => {
+    const rowContent = {
+      ...content,
+      comparison: {
+        dimensions: ["能量密度", "成本"],
+        columns: [
+          { ref: "li", label: "锂电池", values: [{ dimension: "能量密度", text: "高" }, { dimension: "成本", text: "较高" }] },
+          { ref: "lead", label: "铅酸电池", values: [{ dimension: "能量密度", text: "低" }, { dimension: "成本", text: "低" }] },
+        ],
+      },
+      steps: [
+        { id: "s1", kind: "reason", description: "能量密度：锂电池高、铅酸电池低。" },
+        { id: "s2", kind: "reason", description: "成本：锂电池较高、铅酸电池低。" },
+        { id: "s3", kind: "conclusion", description: "总结。" },
+      ],
+    } as unknown as ContentModel;
+    const rowDirection = {
+      scenes: [
+        {
+          id: "scene-1",
+          beats: ["s1", "s2", "s3"].map((step, index) => ({
+            id: `b${index + 1}`,
+            contentStepRef: step,
+            visual: { requiredCapabilities: [], preferredCapabilities: [], emphasisRefs: [] },
+            interactionIntents: [],
+          })),
+        },
+      ],
+    } as unknown as DirectionPlan;
+    const scene = planComparisonScenes(rowDirection, rowContent, undefined, components).get("scene-1")!;
+    const changed = [...scene.partChanges.values()].flat().map((change) => change.part);
+    expect(changed.some((part) => part.includes("#row-"))).toBe(false);
+  });
+
   it("维度、栏与底注逐拍出现", () => {
     const scene = planComparisonScenes(direction, content, undefined, components).get("scene-1")!;
     expect(scene.partChanges.get("b1")).toEqual(
