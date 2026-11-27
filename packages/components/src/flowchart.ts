@@ -13,10 +13,15 @@ import { flowIconKernel, hasFlowIcon } from "./flow-icons";
  *   边依赖两端节点、叉依赖错误节点，由时间轴按讲解步骤逐步长出来。组件只处理流程图数据。
  */
 
-export type FlowChartProps = FlowChart & { compact?: boolean; mode?: FlowChartMode };
+export type FlowChartProps = FlowChart & { compact?: boolean; mode?: FlowChartMode; orientation?: "column" | "snake" };
 
 // 分步出现：单幕可能只给已出现的节点，不能沿用 plan 阶段的 min(2)。
-const flowPropsSchema = FlowChartSchema.extend({ nodes: FlowNodeSchema.array().min(1), compact: z.boolean().optional(), mode: FlowChartModeSchema.optional() });
+const flowPropsSchema = FlowChartSchema.extend({
+  nodes: FlowNodeSchema.array().min(1),
+  compact: z.boolean().optional(),
+  mode: FlowChartModeSchema.optional(),
+  orientation: z.enum(["column", "snake"]).optional(),
+});
 
 const flowEditor: ComponentEditorSpec = {
   version: "1",
@@ -143,7 +148,56 @@ function anchorsOf(chart: FlowChart): Map<string, string> {
   return anchors;
 }
 
+/** 两列蛇形主链路：5 个以上主线节点时用，避免竖列在 16:9 画面里只占一条窄带。 */
+function layoutSnake(chart: FlowChartProps): FlowLayout {
+  const config = FULL_LAYOUT;
+  const placed = new Map<string, PlacedNode>();
+  const sizes = new Map(chart.nodes.map((node) => [node.id, nodeSize(node, config)] as const));
+  const columns = 2;
+  const rows = Math.ceil(chart.nodes.length / columns);
+  const columnWidth = Math.max(config.nodeMin, ...chart.nodes.map((node) => sizes.get(node.id)!.width));
+  const rowHeights = Array.from({ length: rows }, (_, row) =>
+    Math.max(...chart.nodes.slice(row * columns, row * columns + columns).map((node) => sizes.get(node.id)!.height))
+  );
+  const top = config.margin + LEGEND_H + LEGEND_GAP;
+  const rowTops: number[] = [];
+  let y = top;
+  for (const height of rowHeights) {
+    rowTops.push(y);
+    y += height + config.gapY;
+  }
+  chart.nodes.forEach((node, index) => {
+    const row = Math.floor(index / columns);
+    const position = index % columns;
+    // 偶数行左→右，奇数行右→左；连续节点在行尾相邻，换行箭头不会横穿整屏。
+    const column = row % 2 === 0 ? position : columns - 1 - position;
+    const size = sizes.get(node.id)!;
+    const centerX = config.margin + column * (columnWidth + config.gapX) + columnWidth / 2;
+    const centerY = rowTops[row]! + rowHeights[row]! / 2;
+    placed.set(node.id, {
+      node,
+      box: { x: centerX - size.width / 2, y: centerY - size.height / 2, width: size.width, height: size.height },
+      lines: size.lines,
+      detailLines: size.detailLines,
+    });
+  });
+  const height = Math.round(y - config.gapY + config.margin);
+  const width = Math.round(
+    Math.max(
+      legendWidth(chart.mode ?? "solve") + config.margin * 2,
+      config.margin * 2 + columns * columnWidth + (columns - 1) * config.gapX
+    )
+  );
+  return { width, height, placed, gapY: config.gapY };
+}
+
 function layoutFlow(chart: FlowChartProps): FlowLayout {
+  // 错误分支目前只支持竖列：有 wrong 节点时宁可窄一点，也不让分支和主链交叉。
+  if (chart.orientation === "snake" && !chart.compact && !chart.nodes.some((node) => node.kind === "wrong")) return layoutSnake(chart);
+  return layoutColumn(chart);
+}
+
+function layoutColumn(chart: FlowChartProps): FlowLayout {
   const config = chart.compact ? COMPACT_LAYOUT : FULL_LAYOUT;
   const placed = new Map<string, PlacedNode>();
   const anchors = anchorsOf(chart);
@@ -299,11 +353,13 @@ function labelBlock(content: string, x: number, y: number, color: string): Kerne
   return { kind: "group", children };
 }
 
-function arrowHead(tip: { x: number; y: number }, direction: "down" | "right"): KernelNode {
+function arrowHead(tip: { x: number; y: number }, direction: "down" | "right" | "left"): KernelNode {
   const d =
     direction === "down"
       ? `M${round(tip.x - ARROW)} ${round(tip.y - ARROW * 1.4)} L${round(tip.x)} ${round(tip.y)} L${round(tip.x + ARROW)} ${round(tip.y - ARROW * 1.4)}`
-      : `M${round(tip.x - ARROW * 1.4)} ${round(tip.y - ARROW)} L${round(tip.x)} ${round(tip.y)} L${round(tip.x - ARROW * 1.4)} ${round(tip.y + ARROW)}`;
+      : direction === "right"
+        ? `M${round(tip.x - ARROW * 1.4)} ${round(tip.y - ARROW)} L${round(tip.x)} ${round(tip.y)} L${round(tip.x - ARROW * 1.4)} ${round(tip.y + ARROW)}`
+        : `M${round(tip.x + ARROW * 1.4)} ${round(tip.y - ARROW)} L${round(tip.x)} ${round(tip.y)} L${round(tip.x + ARROW * 1.4)} ${round(tip.y + ARROW)}`;
   return path(d, { stroke: "line.strong", width: 2.5 });
 }
 
@@ -321,6 +377,22 @@ function edgeKernel(
   const label = edge.label?.trim();
   const toWrong = to.node.kind === "wrong";
   const stroke = toWrong ? "accent.error" : "line.strong";
+  const fromCenterY = from.box.y + from.box.height / 2;
+  const toCenterY = to.box.y + to.box.height / 2;
+  // 蛇形布局的同行边：箭头水平，标签放在线上方，不压节点正文。
+  if (!toWrong && Math.abs(fromCenterY - toCenterY) < 2) {
+    const rightward = to.box.x > from.box.x;
+    const startX = rightward ? from.box.x + from.box.width : from.box.x;
+    const endX = rightward ? to.box.x : to.box.x + to.box.width;
+    children.push(path(`M${round(startX)} ${round(fromCenterY)} H${round(endX)}`, { stroke, width: 2.5 }), arrowHead({ x: endX, y: fromCenterY }, rightward ? "right" : "left"));
+    if (label) {
+      const lines = labelLines(label);
+      const width = Math.max(...lines.map((line) => widthOf(line, LABEL_SIZE)));
+      const height = lines.length * LABEL_LINE_H;
+      children.push(labelBlock(label, startX + (endX - startX - width) / 2, fromCenterY - height - 10, "text.secondary"));
+    }
+    return { kind: "group", id: ref(`${P.edge}${edge.id}`), children };
+  }
   if (toWrong) {
     const y = from.box.y + Math.min(from.box.height, to.box.height) / 2;
     const start = { x: from.box.x + from.box.width, y };

@@ -89,6 +89,36 @@ describe("解题流程图组件（visual.flow）", () => {
     expect(step.some((line) => line.includes("v0/|a|"))).toBe(true);
   });
 
+
+  it("蛇形布局：两列、行内横向、行尾换行", () => {
+    const recipe = flowChartRecipe();
+    const nodes = Array.from({ length: 6 }, (_, i) => ({
+      id: `n${i}`,
+      kind: (i === 5 ? "result" : "step") as "step" | "result",
+      text: `步骤 ${i} 的说明文字`,
+      stepRef: `s${i}`,
+    }));
+    const chart = { nodes, edges: nodes.slice(1).map((node, i) => ({ id: `e${i}`, from: `n${i}`, to: node.id })), mode: "solve" as const };
+    const column = recipe.measure!({ ...chart })!;
+    const snake = recipe.measure!({ ...chart, orientation: "snake" as const })!;
+    expect(snake.width).toBeGreaterThan(column.width);
+    expect(snake.height).toBeLessThan(column.height);
+    const root = recipe.expand({ ...chart, orientation: "snake" }, ctx);
+    const at = (id: string) => origin(find(root, `s:f#n-${id}`));
+    expect(at("n0").y).toBeCloseTo(at("n1").y, 0);
+    expect(at("n0").x).toBeLessThan(at("n1").x);
+    expect(at("n2").x).toBeGreaterThan(at("n3").x);
+    expect(at("n1").y).toBeLessThan(at("n2").y);
+    expect(at("n4").x).toBeLessThan(at("n5").x);
+  });
+
+  it("有错误分支时退回竖列", () => {
+    const recipe = flowChartRecipe();
+    const column = recipe.measure!(props)!;
+    const snake = recipe.measure!({ ...props, orientation: "snake" })!;
+    expect(snake).toEqual(column);
+  });
+
   it("compact 版式更窄且保留全部节点", () => {
     const recipe = flowChartRecipe();
     const compact = { ...props, compact: true };

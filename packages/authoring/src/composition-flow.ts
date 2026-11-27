@@ -106,7 +106,9 @@ export function planFlowScenes(
     const revealedSteps = new Map<string, string>();
     const placement = placements[sceneIndex]!;
     // 整题同一份 props：每幕只控制部件显隐，布局不随幕变化；侧栏用 compact 版式，主画面保留完整字号。
-    const props = { ...chart, compact: placement === "aside", mode } as unknown as FlowChart;
+    const compact = placement === "aside";
+    const snake = !compact && chart.nodes.filter((node) => node.kind !== "wrong").length >= 5 && !chart.nodes.some((node) => node.kind === "wrong");
+    const props = { ...chart, compact, mode, ...(snake ? { orientation: "snake" } : {}) } as unknown as FlowChart;
     const firstBeatId = scene.beats[0]!.id;
     // 同一句内同时隐藏，避免逐个错开导致后续节点晚出现。
     const hideAll: PartChange[] = hiddenParts.map((part) => ({ part: `${id}#${part}`, action: "hide" as const, sentence: 0, group: 0 }));

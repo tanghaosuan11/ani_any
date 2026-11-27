@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"8d78359","version":"0.2.2","at":"2026-11-27T05:25:18.395Z"} -->
+<!-- public-sync {"private":"f20bf9a","version":"0.2.3","at":"2026-11-27T05:36:44.312Z"} -->
+
+## 0.2.3 — 2026-11-27
+
+同步 `main@8d78359..f20bf9a`。
+公开子集：新增 0 / 修改 5 / 删除 0。
+
+- chore: bump version to 0.2.3
+- feat(flowchart): add two-column snake layout
 
 ## 0.2.2 — 2026-11-27
 

@@ -378,11 +378,14 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
       } else if (object.kind === "text") {
         for (const beatId of object.beatRefs) addTextForBeat(beatId);
       } else if (object.kind === "flow" && flowChart && flowType) {
+        const compact = staged.layout !== "flow" && staged.layout !== "center";
+        // 主画面的长流程用两列蛇形；侧栏 / 带错误分支的流程保持竖列。
+        const snake = !compact && flowChart.nodes.filter((node) => node.kind !== "wrong").length >= 5 && !flowChart.nodes.some((node) => node.kind === "wrong");
         addNode({
           id: `flow-${staged.id}`,
           ...(beats[0] ? { beatId: beats[0].id } : {}),
           componentType: flowType,
-          props: { ...flowChart, compact: staged.layout !== "flow" && staged.layout !== "center" },
+          props: { ...flowChart, compact, ...(snake ? { orientation: "snake" } : {}) },
           layoutIntent: { region: staged.layout === "flow" || staged.layout === "center" ? ("content" as const) : ("aside" as const) },
         });
       }
