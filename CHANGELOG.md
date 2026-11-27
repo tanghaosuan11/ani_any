@@ -1,6 +1,15 @@
 # Changelog
 
-<!-- public-sync {"private":"c17cace","version":"0.2.7","at":"2026-11-27T08:33:46.606Z"} -->
+<!-- public-sync {"private":"a322940","version":"0.2.8","at":"2026-11-27T08:42:55.357Z"} -->
+
+## 0.2.8 — 2026-11-27
+
+同步 `main@c17cace..a322940`。
+公开子集：新增 2 / 修改 3 / 删除 0。
+
+- chore: bump version to 0.2.8
+- feat(player): clarify document input
+- feat(figure): spotlight the component named by the beat
 
 ## 0.2.7 — 2026-11-27
 

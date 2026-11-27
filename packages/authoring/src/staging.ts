@@ -38,6 +38,7 @@ import { sceneTextInteraction } from "./composition-text";
 import { planTimelineScenes } from "./composition-timeline";
 import { planFlowChoreography } from "./staging-flow";
 import { planScenarioChoreography } from "./staging-scenario";
+import { figureSpotlightForBeats } from "./composition-figure";
 
 /**
  * Scene Staging 的绑定层：把 StagingPlan 落成 SceneDocument。
@@ -393,6 +394,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
     const figureEntry = staged.objects.some((object) => object.kind === "figure")
       ? figureEntryForScene(input.figureMaterial, beats, sceneIndex, wholeFigureSceneIndex)
       : undefined;
+    const figureSpotlights = new Map<string, string[]>();
     if (figureEntry) {
       const domain = figureEntry.domain ?? input.figureMaterial?.domain ?? "generic";
       const capability = [`visual.diagram.${domain}`, "visual.geometry", "visual.plot"].find((id) =>
@@ -446,6 +448,9 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
           props,
           layoutIntent: { template: staged.layout },
         });
+        for (const [beatId, parts] of figureSpotlightForBeats(figureEntry.plan, beats, contentModel, `figure-${staged.id}`)) {
+          figureSpotlights.set(beatId, parts);
+        }
       } else {
         notes.push(`${staged.id}：FigureMaterial 无法绑定，跳过领域图`);
         diagnostics.push({
@@ -559,6 +564,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
     for (const [beatId, parts] of reference?.spotlight ?? []) spotlights.set(beatId, [...(spotlights.get(beatId) ?? []), ...parts]);
     for (const [beatId, parts] of comparison?.spotlight ?? []) spotlights.set(beatId, [...(spotlights.get(beatId) ?? []), ...parts]);
     for (const [beatId, parts] of timeline?.spotlight ?? []) spotlights.set(beatId, [...(spotlights.get(beatId) ?? []), ...parts]);
+    for (const [beatId, parts] of figureSpotlights) spotlights.set(beatId, [...(spotlights.get(beatId) ?? []), ...parts]);
     for (const [beatId, part] of reference?.progress ?? []) spotlights.set(beatId, [...(spotlights.get(beatId) ?? []), part]);
     return {
       id: staged.id,
