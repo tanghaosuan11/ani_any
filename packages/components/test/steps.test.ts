@@ -15,6 +15,14 @@ describe("steps 组件（要点卡片）", () => {
     expect(size.height).toBeGreaterThan(0);
   });
 
+  it("parts 按条目声明淡入", () => {
+    const parts = stepsRecipe().parts?.({ items: ["甲", "乙"] }) ?? [];
+    expect(parts).toEqual([
+      { name: "item-0", enter: "fade" },
+      { name: "item-1", enter: "fade" },
+    ]);
+  });
+
   it("字号走文本 token", () => {
     const node = stepsRecipe().expand({ title: "要点", items: ["甲"] }, ctx);
     const styles: unknown[] = [];

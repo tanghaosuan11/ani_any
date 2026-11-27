@@ -319,7 +319,7 @@
         "beats": [
           {
             "id": "beat-step-stem-1",
-            "partChanges": 10
+            "partChanges": 23
           },
           {
             "id": "beat-step-stem-3"
@@ -329,22 +329,22 @@
           },
           {
             "id": "beat-step-reason-1",
-            "partChanges": 8
+            "partChanges": 21
           },
           {
             "id": "beat-step-reason-2",
-            "partChanges": 11
+            "partChanges": 24
           },
           {
             "id": "beat-step-reason-3",
-            "partChanges": 16
+            "partChanges": 29
           },
           {
             "id": "beat-step-reason-4"
           },
           {
             "id": "beat-step-reason-5",
-            "partChanges": 18
+            "partChanges": 31
           },
           {
             "id": "beat-step-conclusion",
@@ -371,8 +371,8 @@
     "timeline": {
       "show": 95,
       "narration": 31,
-      "hide": 28,
-      "tween": 47
+      "hide": 93,
+      "tween": 60
     },
     "interactions": [
       {
@@ -446,6 +446,6 @@
         }
       }
     ],
-    "sha256": "e171e02df7a0b37d"
+    "sha256": "a854e4878ae7ea8e"
   }
 }

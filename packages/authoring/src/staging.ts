@@ -273,6 +273,8 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
     }
     if (boardNode) addNode(boardNode);
     const hasBoardAnswer = (beat: LessonBeat) => beat.teaching.annotations?.some((annotation) => annotation.meaning === "answer") ?? false;
+    /** 要点卡片的条目按旁白分句逐条出现。 */
+    const stepItemChanges = new Map<string, NonNullable<SceneDocument["scenes"][number]["beats"][number]["partChanges"]>>();
     const addFactVisual = (beatId: string): boolean => {
       if (plainFallback) return false;
       const sceneBeat = scenePlan.beats.find((candidate) => candidate.id === beatId);
@@ -290,6 +292,13 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
           props,
           layoutIntent: { template: staged.layout },
         });
+        const items = Array.isArray((props as { items?: unknown }).items) ? (props as { items: unknown[] }).items : [];
+        if (componentType === stepsType && items.length > 0) {
+          stepItemChanges.set(
+            beatId,
+            items.map((_, index) => ({ part: `n-${beatId}#item-${index}`, action: "show" as const, sentence: index }))
+          );
+        }
         return true;
       };
       if (contentModel.plots?.some((plot) => plot.stepRef === sceneBeat.contentStepRef)) {
@@ -559,6 +568,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
       ...(reference?.partChanges.get(beatId) ?? []),
       ...(comparison?.partChanges.get(beatId) ?? []),
       ...(timeline?.partChanges.get(beatId) ?? []),
+      ...(stepItemChanges.get(beatId) ?? []),
     ];
     const spotlights = new Map<string, string[]>();
     for (const [beatId, parts] of choreography?.spotlight ?? []) spotlights.set(beatId, [...(spotlights.get(beatId) ?? []), ...parts]);

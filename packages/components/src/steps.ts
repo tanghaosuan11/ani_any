@@ -90,6 +90,10 @@ export function stepsRecipe(type = "steps"): ComponentRecipe {
       };
     },
 
+    parts(props) {
+      return ((props as StepsProps).items ?? []).map((_, index) => ({ name: `item-${index}`, enter: "fade" as const }));
+    },
+
     expand(props, ctx) {
       const p = props as StepsProps;
       const items = p.items ?? [];

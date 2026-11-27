@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"402620a","version":"0.2.9","at":"2026-11-27T08:48:25.112Z"} -->
+<!-- public-sync {"private":"b0ad1f3","version":"0.2.10","at":"2026-11-27T09:06:07.224Z"} -->
+
+## 0.2.10 — 2026-11-27
+
+同步 `main@402620a..b0ad1f3`。
+公开子集：新增 0 / 修改 7 / 删除 0。
+
+- chore: bump version to 0.2.10
+- feat(steps): reveal items with narration sentences
 
 ## 0.2.9 — 2026-11-27
 
