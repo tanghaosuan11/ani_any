@@ -61,10 +61,6 @@
         background: var(--paper);
       }
       .genbar form { display: flex; align-items: center; gap: 10px; min-width: 0; }
-      #genMode {
-        border: 1px solid var(--line); background: var(--card); border-radius: 999px;
-        padding: 7px 10px; font-size: 13px; color: var(--ink); cursor: pointer;
-      }
       .file-btn { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; }
       .file-btn[hidden] { display: none; }
       .file-btn input { display: none; }
@@ -344,20 +340,12 @@
 
     <div class="genbar">
       <form id="genForm">
-        <select id="genMode" aria-label="生成类型">
-          <option value="lesson" selected>动画</option>
-          <option value="answer">文本回答</option>
-          <option value="mixed">答案+动画</option>
-        </select>
-        <label class="ghost-btn" title="实验：Knowledge 生成解释单元（多一次模型调用）">
-          <input id="genUnits" type="checkbox" checked /> 解释单元
-        </label>
-        <input id="genQuestion" placeholder="输入任何题目，例如：解方程 2x + 3 = 7 / 画一个串联电路" autocomplete="off" />
+        <input id="genQuestion" placeholder="输入题目，或选择 Markdown / 文本文档生成讲解" autocomplete="off" />
         <label id="genDocumentBtn" class="ghost-btn file-btn" title="选择 Markdown / 文本文档；回答模式做总结，动画模式生成单集">
           文档
           <input id="genDocument" type="file" accept=".md,.markdown,.txt,text/plain,text/markdown" />
         </label>
-        <button id="genButton" type="submit">AI 生成</button>
+        <button id="genButton" type="submit">生成讲解</button>
         <span id="genStatus" class="gen-status"></span>
       </form>
     </div>

@@ -1,7 +1,6 @@
 import "../../../assets/fonts/stage-fonts.css";
 import "katex/dist/katex.min.css";
 import { THEME_PRESETS } from "@aniany/renderer-web";
-import type { AnswerDocument } from "@aniany/contracts";
 import { demoPlayables } from "./demo-playable";
 import { mountAnswerView } from "./answer-view";
 import { mountHistoryPanel, type PlayableAudio } from "./history-panel";
@@ -17,8 +16,6 @@ const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getEl
 
 const caseSelect = byId<HTMLSelectElement>("case");
 const genForm = byId<HTMLFormElement>("genForm");
-const genMode = byId<HTMLSelectElement>("genMode");
-const genUnits = byId<HTMLInputElement>("genUnits");
 const genQuestion = byId<HTMLInputElement>("genQuestion");
 const genDocument = byId<HTMLInputElement>("genDocument");
 const genButton = byId<HTMLButtonElement>("genButton");
@@ -188,18 +185,6 @@ interface GenerateEvent {
   enhancement?: { status: "pending" | "done" | "failed"; stages: string[]; error?: string };
   audio?: PlayableAudio;
   explanationUnitsFallback?: string;
-  /** mixed 运行同时返回文本回答。 */
-  answer?: AnswerDocument;
-}
-
-/** 文本回答接口的响应。 */
-interface AnswerEvent {
-  ok?: boolean;
-  error?: string;
-  runId?: string;
-  question?: string;
-  model?: string;
-  answer?: AnswerDocument;
 }
 
 /** 逐行读取 NDJSON 响应；非流式的错误响应（一行 JSON）也按一个事件读出。 */
@@ -232,17 +217,6 @@ function generatedSummary(data: GenerateEvent): string {
   return `已生成并播放 · ${data.label ?? data.kind ?? "通用"}${data.model ? ` · ${data.model}` : ""}${data.duration ? ` · ${formatClock(data.duration)}` : ""}${data.timing ? ` · ${timingSummary(data.timing)}` : ""}${enhancement}${audio}${fallback}`;
 }
 
-genMode.onchange = () => {
-  const answerMode = genMode.value === "answer";
-  const mixedMode = genMode.value === "mixed";
-  genQuestion.placeholder = answerMode
-    ? "输入问题，或选择 Markdown / 文本文档总结"
-    : mixedMode
-      ? "输入问题，或选择 Markdown / 文本文档；同时生成答案和动画"
-      : "输入题目，或选择 Markdown / 文本文档生成单集";
-  genButton.textContent = answerMode ? "文本回答" : mixedMode ? "答案+动画" : "AI 生成";
-};
-
 genDocument.onchange = () => {
   const file = genDocument.files?.[0];
   if (file) genStatus.textContent = `已选择文档：${file.name}`;
@@ -254,50 +228,9 @@ async function selectedDocument(): Promise<{ title: string; text: string; format
   return { title: file.name, text: await file.text(), format: /\.(md|markdown)$/i.test(file.name) ? "markdown" : "text" };
 }
 
-async function submitAnswer(question: string): Promise<void> {
-  const document = await selectedDocument();
-  if (!question && !document) {
-    genStatus.textContent = "请输入问题或选择文档";
-    genStatus.className = "gen-status error";
-    return;
-  }
-  genButton.disabled = true;
-  genStatus.textContent = "回答中…";
-  genStatus.className = "gen-status";
-  try {
-    const response = await fetch("/api/answer", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...(question ? { question } : {}), ...(document ? { document } : {}) }),
-    });
-    const data = (await response.json()) as AnswerEvent;
-    if (!response.ok || !data.ok || !data.answer) throw new Error(data.error ?? `回答失败（HTTP ${response.status}）`);
-    player.setPlaying(false);
-    answerView.open(
-      {
-        runId: data.runId ?? localCaseId(),
-        kind: "answer",
-        question: data.question ?? question ?? document?.title ?? "文本回答",
-        ...(data.model ? { model: data.model } : {}),
-        createdAt: new Date().toISOString(),
-      },
-      data.answer
-    );
-    genStatus.textContent = `已生成文本回答${data.model ? ` · ${data.model}` : ""}`;
-    genStatus.className = "gen-status ok";
-  } catch (err) {
-    genStatus.textContent = `失败：${err instanceof Error ? err.message : String(err)}`;
-    genStatus.className = "gen-status error";
-  } finally {
-    genButton.disabled = false;
-  }
-}
-
 genForm.onsubmit = async (event) => {
   event.preventDefault();
   const question = genQuestion.value.trim();
-  if (genMode.value === "answer") return submitAnswer(question);
-  const mixed = genMode.value === "mixed";
   const document = await selectedDocument();
   if (!question && !document) return;
   genButton.disabled = true;
@@ -310,13 +243,11 @@ genForm.onsubmit = async (event) => {
       body: JSON.stringify({
         ...(question ? { question } : {}),
         ...(document ? { document } : {}),
-        ...(mixed ? { mixed: true } : {}),
-        explanationUnits: genUnits.checked,
+        explanationUnits: true,
         progressive: true,
       }),
     });
     let item: CaseItem | undefined;
-    let answerShown = false;
     for await (const data of readEvents(response)) {
       if (data.type === "error" || !data.ok || !data.playable) throw new Error(data.error ?? `生成失败（HTTP ${response.status}）`);
       if (!item) {
@@ -355,20 +286,6 @@ genForm.onsubmit = async (event) => {
           player.setAudio(item.audioUrl);
         }
         if (data.audio?.status === "pending") void pollAudio(item);
-      }
-      if (mixed && data.answer && !answerShown) {
-        answerShown = true;
-        player.setPlaying(false);
-        answerView.open(
-          {
-            runId: item.runId ?? item.id,
-            kind: "mixed",
-            question: item.question,
-            ...(item.model ? { model: item.model } : {}),
-            createdAt: item.createdAt,
-          },
-          data.answer
-        );
       }
       genStatus.textContent = generatedSummary(data);
       genStatus.title = [data.timing ? timingDetail(data.timing) : "", data.enhancement?.error ?? "", data.buildError ? `发布记录失败：${data.buildError}` : data.commit === "pointer-failed" ? "发布指针未切换" : ""].filter(Boolean).join("\n");

@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"d4c01dc","version":"0.2.6","at":"2026-11-27T08:20:44.720Z"} -->
+<!-- public-sync {"private":"c17cace","version":"0.2.7","at":"2026-11-27T08:33:46.606Z"} -->
+
+## 0.2.7 — 2026-11-27
+
+同步 `main@d4c01dc..c17cace`。
+公开子集：新增 0 / 修改 3 / 删除 0。
+
+- chore: bump version to 0.2.7
+- feat(player): make AI generation lesson-only
 
 ## 0.2.6 — 2026-11-27
 
