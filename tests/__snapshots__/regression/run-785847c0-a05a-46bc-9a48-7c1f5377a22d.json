@@ -1,0 +1,326 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "procedural",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "牌组：标准UNO共108张，分红黄绿蓝四色，每色有数字0~9和跳过、反转、+2等功能牌，另有4张"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "开局：洗牌后每人发7张，其余作牌堆；翻开顶牌作弃牌堆起始牌，若为功能牌或万能牌通常按牌面处理或重"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "出牌：须与弃牌堆顶牌颜色、数字或符号之一相同；万能牌可随时出并指定颜色，+4另有额外限制。"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "摸牌与过牌：无牌可出就摸一张，摸到可出可立即打出，否则轮到下家；部分玩法允许有牌也摸，但摸完一般"
+      },
+      {
+        "id": "step-reason-5",
+        "kind": "reason",
+        "refs": 0,
+        "description": "功能牌：跳过使下家失去一回合；反转改变方向（两人局相当于跳过）；+2让下家摸2张并失去回合；Wi"
+      },
+      {
+        "id": "step-reason-6",
+        "kind": "reason",
+        "refs": 0,
+        "description": "喊UNO与结算：只剩1张必须喊“UNO”，未喊且被指出罚摸2张；有人出完即结束，其他人按手中牌计"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "UNO 是一款比谁先出完手牌的匹配类卡牌游戏：每人发 7 张牌，按顺序轮流出牌，出的牌必须与桌面"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：UNO 牌组、功能牌、万能牌（Wild / Wild Draw Four） 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "UNO 牌组：标准 108 张牌：四色（红黄绿蓝）数字牌与功能牌，外加万能牌与万能+4牌。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "功能牌：跳过（Skip）、反转（Reverse）、+2（Draw Two）等改变回合顺序或迫使对",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "万能牌（Wild / Wild Draw Four）：可指定下一轮颜色的黑色牌，其中 +4 还使",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "牌组：标准UNO共108张，分红黄绿蓝四色，每色有数字0~9和跳过、反转、+2等功能牌，另有4张",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "开局：洗牌后每人发7张，其余作牌堆；翻开顶牌作弃牌堆起始牌，若为功能牌或万能牌通常按牌面处理或重",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "出牌：须与弃牌堆顶牌颜色、数字或符号之一相同；万能牌可随时出并指定颜色，+4另有额外限制。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "摸牌与过牌：无牌可出就摸一张，摸到可出可立即打出，否则轮到下家；部分玩法允许有牌也摸，但摸完一般",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-5",
+          "step": "step-reason-5",
+          "narration": "功能牌：跳过使下家失去一回合；反转改变方向（两人局相当于跳过）；+2让下家摸2张并失去回合；Wi",
+          "sentences": 5,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-6",
+          "step": "step-reason-6",
+          "narration": "喊UNO与结算：只剩1张必须喊“UNO”，未喊且被指出罚摸2张；有人出完即结束，其他人按手中牌计",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "UNO 是一款比谁先出完手牌的匹配类卡牌游戏：每人发 7 张牌，按顺序轮流出牌，出的牌必须与桌面",
+          "sentences": 4,
+          "capabilities": [
+            "visual.steps"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 22
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 9
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "flow-scene-2:flowchart@aside",
+          "n-beat-step-reason-1:procedure-step",
+          "n-beat-step-reason-2:procedure-step",
+          "n-beat-step-reason-3:procedure-step",
+          "n-beat-step-reason-4:procedure-step",
+          "n-beat-step-reason-5:procedure-step",
+          "n-beat-step-reason-6:procedure-step",
+          "n-beat-step-conclusion:steps",
+          "scenario-beat-step-reason-1:scenario@overlay",
+          "scenario-beat-step-reason-2:scenario@overlay",
+          "scenario-beat-step-reason-3:scenario@overlay",
+          "scenario-beat-step-reason-4:scenario@overlay",
+          "scenario-beat-step-reason-5:scenario@overlay",
+          "scenario-beat-step-reason-6:scenario@overlay"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1",
+            "partChanges": 28
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 16
+          },
+          {
+            "id": "beat-step-reason-3",
+            "partChanges": 19
+          },
+          {
+            "id": "beat-step-reason-4",
+            "partChanges": 16
+          },
+          {
+            "id": "beat-step-reason-5",
+            "partChanges": 30
+          },
+          {
+            "id": "beat-step-reason-6",
+            "partChanges": 20
+          },
+          {
+            "id": "beat-step-conclusion"
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 168300,
+    "timeline": {
+      "show": 157,
+      "tween": 105,
+      "hide": 46,
+      "narration": 22
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 61160,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "4d8d47aacdd9c348"
+  }
+}

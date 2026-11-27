@@ -1,0 +1,245 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "ai-1794281359296",
+    "stageRunId": "f0ba1062-fec1-4b15-bc5f-4cdcb0f851db"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-1431a2373d",
+    "concepts": [
+      {
+        "id": "concept_eff_pot",
+        "term": "有效势能",
+        "definition": "在转动参考系中把离心惯性力并入势能后得到的等效势能，用于判断相对平衡与稳定性。",
+        "aliases": [
+          "有效势",
+          "等效势能"
+        ]
+      },
+      {
+        "id": "concept_gravity",
+        "term": "重力势能",
+        "definition": "取圆心为零点时，小环的重力势能为 -mgR cosθ。",
+        "aliases": [
+          "重力势"
+        ]
+      },
+      {
+        "id": "concept_centrifugal",
+        "term": "离心势能",
+        "definition": "转动参考系中离心惯性力对应的势能为 -1/2 mΩ²ρ²，其中 ρ 为到转轴的距离。",
+        "aliases": [
+          "离心势"
+        ]
+      },
+      {
+        "id": "concept_equilibrium",
+        "term": "相对平衡位置",
+        "definition": "小环相对圆环静止，即 θ 不随时间变化的位置。",
+        "aliases": [
+          "平衡位置"
+        ]
+      },
+      {
+        "id": "concept_stability",
+        "term": "稳定性",
+        "definition": "平衡位置受小扰动后是否回到该位置的判据；一维情形由有效势能二阶导数决定。",
+        "aliases": [
+          "稳定平衡"
+        ]
+      },
+      {
+        "id": "concept_smallosc",
+        "term": "小振动角频率",
+        "definition": "稳定平衡附近线性化后的振动角频率。",
+        "aliases": [
+          "线性频率"
+        ]
+      },
+      {
+        "id": "concept_critical",
+        "term": "临界角速度",
+        "definition": "使平衡位置数目或稳定性发生改变的角速度；本题为 Ω_c=√(g/R)。",
+        "aliases": [
+          "临界转速"
+        ]
+      },
+      {
+        "id": "concept_bifurcation",
+        "term": "叉式分岔",
+        "definition": "参数变化时一个平衡解分裂为多个平衡解并伴随稳定性交换的现象；本题为超临界叉式分岔。",
+        "aliases": [
+          "pitchfork bifurcation"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "clm-premise",
+        "text": "圆环所在平面绕一条竖直直径以恒定角速度 Ω 转动，小环无摩擦地套在半径为 R 的圆环上；θ=0 为最低点、θ=π 为最高点，重力加速度为 g。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-2",
+          "stem-3",
+          "stem-4"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "clm-eff-pot",
+        "text": "取最低点为 θ=0、最高点为 θ=π 的参数化，小环到转轴的水平距离为 R|sinθ|，故转动参考系中有效势能为 U(θ)=-mgR cosθ-(1/2)mΩ²R² sin²θ。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-3",
+          "stem-4"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "clm-equil",
+        "text": "相对平衡由 dU/dθ=mR sinθ(g-Ω²R cosθ)=0 给出；平衡位置为 θ=0、θ=π，以及当 Ω>Ω_c=√(g/R) 时的 θ=± arccos[g/(Ω²R)]。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "clm-stability",
+        "text": "稳定性由 U''=mR[g cosθ-Ω²R cos(2θ)] 判定：Ω<Ω_c 时 θ=0 稳定、θ=π 不稳定；Ω>Ω_c 时 θ=0 与 θ=π 不稳定，± arccos[g/(Ω²R)] 稳定；Ω=Ω_c 时 θ=0 为四阶极小、零线性频率，θ=π 不稳定。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "clm-freq",
+        "text": "稳定平衡附近小振动角频率为：Ω<Ω_c 时在 θ=0，ω=√(g/R-Ω²)；Ω>Ω_c 时在 θ=±θ0，ω=Ω sinθ0=√(Ω²-g²/(Ω²R²))；临界点线性频率为零。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "clm-bifurcation",
+        "text": "随 Ω 从 0 缓慢增大，小环在 θ=0 稳定直到 Ω_c；超过 Ω_c 后 θ=0 失稳，发生超临界叉式分岔，两个稳定平衡 ±θ0 从 0 出现并随 Ω 增大向 ±π/2 移动；临界角速度为 Ω_c=√(g/R)。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      }
+    ],
+    "relations": [
+      {
+        "id": "rel-eff-grav",
+        "kind": "contains",
+        "fromRef": "concept_eff_pot",
+        "toRef": "concept_gravity"
+      },
+      {
+        "id": "rel-eff-cent",
+        "kind": "contains",
+        "fromRef": "concept_eff_pot",
+        "toRef": "concept_centrifugal"
+      },
+      {
+        "id": "rel-eq-eff",
+        "kind": "depends",
+        "fromRef": "concept_equilibrium",
+        "toRef": "concept_eff_pot"
+      },
+      {
+        "id": "rel-stab-eff",
+        "kind": "depends",
+        "fromRef": "concept_stability",
+        "toRef": "concept_eff_pot"
+      },
+      {
+        "id": "rel-osc-stab",
+        "kind": "depends",
+        "fromRef": "concept_smallosc",
+        "toRef": "concept_stability"
+      },
+      {
+        "id": "rel-crit-bif",
+        "kind": "causes",
+        "fromRef": "concept_critical",
+        "toRef": "concept_bifurcation"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "unc-critical",
+        "note": "Ω=Ω_c 时 θ=0 的二阶导为零，线性小振动频率为 0；稳定性需由高阶项判断，本题判为四阶极小。",
+        "severity": "info"
+      },
+      {
+        "id": "unc-freq-frame",
+        "note": "题中“小振动角频率”按小环相对圆环的 θ 振动理解，不是圆环整体转动角速度。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "solve",
+      "domainPackId": "classical-mechanics",
+      "contentKind": "computed",
+      "audience": {
+        "language": "zh",
+        "level": "undergraduate"
+      },
+      "depth": "deep",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "取 Ω_c=√(g/R)。平衡位置为 θ=0、θ=π；当 Ω>Ω_c 时另有 θ=±θ0，其中 θ0=arccos[g/(Ω²R)]。稳定性：Ω<Ω_c 时 θ=0 稳定、θ=π 不稳定；Ω>Ω_c 时 θ=0 与 θ=π 均不稳定，±θ0 稳定；Ω=Ω_c 时 θ=0 为四阶极小、线性频率为零。小振动角频率：Ω<Ω_c 时在 θ=0，ω=√(g/R−Ω²)；Ω>Ω_c 时在 θ=±θ0，ω=Ω sinθ0=√(Ω²−g²/(Ω²R²))。Ω 从 0 缓慢增大时，小环先在最低点 θ=0 稳定；到 Ω_c 发生超临界叉式分岔，超过后最低点失稳，稳定位置变为 ±θ0，并随 Ω 增大趋近 ±π/2；临界角速度为 Ω_c=√(g/R)。",
+      "explanation": [
+        "在随环转动的参考系中，小环到竖直转轴的水平距离为 R|sinθ|，故有效势能为 U(θ)=−mgR cosθ−(1/2)mΩ²R² sin²θ。",
+        "相对平衡满足 dU/dθ=mR sinθ(g−Ω²R cosθ)=0，得到 θ=0、θ=π；当 Ω>Ω_c=√(g/R) 时还得到 cosθ=g/(Ω²R) 的 ±θ0 两支。",
+        "由 U''=mR[g cosθ−Ω²R cos(2θ)] 判稳：Ω<Ω_c 时 θ=0 稳定、θ=π 不稳定；Ω>Ω_c 时 θ=0 与 θ=π 不稳定，±θ0 稳定；临界点 θ=0 二阶导为零但四阶极小。",
+        "在稳定点把 θ 作小偏离并线性化，运动方程等价于 mR²δθ¨+U''(θ_eq)δθ=0，故 ω²=U''(θ_eq)/(mR²)，分别得到 θ=0 支的 ω²=g/R−Ω² 与 ±θ0 支的 ω²=Ω²−g²/(Ω²R²)。",
+        "随 Ω 从 0 增大，θ=0 支保持稳定至 Ω_c；超过 Ω_c 后该支失稳并分岔出两个稳定支 ±θ0，这是超临界叉式分岔，临界角速度由 g=Ω_c²R 给出。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "clm-eff-pot"
+        ],
+        [
+          "clm-equil"
+        ],
+        [
+          "clm-stability"
+        ],
+        [
+          "clm-freq"
+        ],
+        [
+          "clm-bifurcation"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "84dd56752456",
+      "inputHash": "1431a2373db37589"
+    }
+  },
+  "diagnostics": []
+}

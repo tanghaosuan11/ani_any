@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AniAny 播放器 · 1080P</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* 外壳沿用旧播放器的暖色纸张风格；舞台内部配色由渲染器主题决定，这里不覆盖。 */
+      :root {
+        color-scheme: light;
+        --paper: #f3efe6;
+        --card: #fffdf8;
+        --ink: #1d2230;
+        --muted: #6c7080;
+        --line: #ddd5c4;
+        --hover: #f6f1e6;
+        --accent: #d9662b;
+        --accent-soft: rgba(217, 102, 43, 0.14);
+        --ok: #2e9d5b;
+        --err: #cf3f36;
+        --track: #ded8ca;
+        --ui-font: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+        --stage-font: "AniAny Stage", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0; min-height: 560px; display: flex; flex-direction: column;
+        background: var(--paper); color: var(--ink); font-family: var(--ui-font);
+      }
+      button, input, select { font: inherit; color: inherit; }
+
+      .masthead {
+        flex: none; display: flex; align-items: center; justify-content: space-between;
+        gap: 24px; padding: 12px 28px; border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #fbf8f1, var(--paper));
+      }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .brand-mark {
+        width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+        background: var(--ink); color: #fbd38d; font: 700 24px Georgia, serif;
+      }
+      .brand h1 { margin: 0; font: 700 22px/1.1 Georgia, "Songti SC", serif; letter-spacing: 0.02em; }
+      .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+      .topbar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      #case {
+        min-width: 300px; max-width: 50vw; padding: 7px 32px 7px 14px;
+        border: 1px solid var(--line); border-radius: 999px; background-color: var(--card);
+        font-size: 14px; cursor: pointer; transition: border-color 0.15s;
+        appearance: none; -webkit-appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+        background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+        background-size: 5px 5px; background-repeat: no-repeat;
+        text-overflow: ellipsis;
+      }
+      #case:hover, #case:focus { border-color: var(--ink); outline: none; }
+
+      .genbar {
+        flex: none; padding: 10px 28px; border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .genbar form { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      #genMode {
+        border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+        padding: 7px 10px; font-size: 13px; color: var(--ink); cursor: pointer;
+      }
+      .file-btn { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; }
+      .file-btn[hidden] { display: none; }
+      .file-btn input { display: none; }
+      #genQuestion {
+        flex: 1; min-width: 160px; padding: 8px 16px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--card); font-size: 14px;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      #genQuestion::placeholder { color: #a5a3a0; }
+      #genQuestion:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+      #genButton {
+        padding: 8px 18px; border: 0; border-radius: 999px;
+        background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+        cursor: pointer; box-shadow: 0 4px 10px rgba(217, 102, 43, 0.3); transition: filter 0.15s;
+      }
+      #genButton:hover { filter: brightness(1.06); }
+      #genButton:disabled { opacity: 0.55; cursor: wait; box-shadow: none; filter: none; }
+      .gen-status { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
+      .gen-status.ok { color: var(--ok); }
+      .gen-status.error { color: var(--err); }
+
+      .ghost-btn {
+        padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--card); font-size: 13px; cursor: pointer; white-space: nowrap;
+        transition: border-color 0.15s;
+      }
+      .ghost-btn:hover { border-color: var(--ink); }
+
+      .history-panel {
+        position: fixed; z-index: 60; top: 66px; right: 24px;
+        width: min(440px, 92vw); max-height: min(64vh, 560px);
+        display: flex; flex-direction: column;
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: 0 18px 44px rgba(29, 34, 48, 0.16); overflow: hidden;
+      }
+      .history-panel[hidden] { display: none; }
+      .history-head {
+        display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+        border-bottom: 1px solid var(--line); background: #f6f1e6;
+      }
+      .history-head strong { font: 600 14px Georgia, "Songti SC", serif; letter-spacing: 0.04em; }
+      .history-head .ghost-btn { padding: 3px 10px; font-size: 12px; }
+      .history-spacer { flex: 1; }
+      .history-status { margin: 0; padding: 8px 14px 4px; font-size: 12px; color: var(--muted); }
+      .history-list { list-style: none; margin: 0; padding: 6px 8px 8px; overflow: auto; }
+      .history-list li + li { margin-top: 6px; }
+      .history-item {
+        width: 100%; text-align: left; display: flex; flex-direction: column; gap: 4px;
+        padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+        cursor: pointer; transition: background 0.15s, border-color 0.15s;
+      }
+      .history-item:hover { background: var(--hover); border-color: #cfc5b0; }
+      .history-item:disabled { opacity: 0.5; cursor: default; }
+      .history-item .h-topic {
+        font-size: 14px; line-height: 1.5; overflow: hidden;
+        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+      }
+      .history-item .h-meta { display: flex; gap: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .history-item .h-bad { color: var(--err); }
+      .history-empty { padding: 14px 12px; color: var(--muted); font-size: 13px; }
+
+      .answer-dialog {
+        width: min(720px, 92vw); max-height: 82vh; padding: 0; margin: auto;
+        border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
+        box-shadow: 0 24px 60px rgba(29, 34, 48, 0.24); overflow: hidden;
+      }
+      .answer-dialog::backdrop { background: rgba(29, 34, 48, 0.36); }
+      .answer-dialog[open] { display: flex; flex-direction: column; }
+      .answer-head {
+        display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+        border-bottom: 1px solid var(--line); background: #f6f1e6;
+      }
+      .answer-head strong {
+        min-width: 0; flex: 1; font: 600 15px/1.5 Georgia, "Songti SC", serif;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .answer-head .ghost-btn { padding: 3px 10px; font-size: 12px; }
+      .answer-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+      .answer-body { padding: 18px 22px 24px; overflow: auto; font-size: 15px; line-height: 1.75; }
+      .answer-body p { margin: 0 0 12px; }
+      .answer-body ul { margin: 0 0 12px; padding-left: 22px; }
+      .answer-body li + li { margin-top: 4px; }
+      .answer-citations { margin: 0 0 4px; padding-left: 18px; color: var(--muted); font-size: 12px; }
+      .answer-citations li + li { margin-top: 2px; }
+      .answer-citation-link {
+        padding: 0; border: 0; background: none; color: inherit; font: inherit;
+        text-align: left; cursor: pointer; text-decoration: underline dotted;
+      }
+      .answer-citation-link:hover { color: var(--ink); }
+      .answer-source-box {
+        margin-top: 14px; padding: 10px 12px; border: 1px solid var(--line);
+        border-radius: 8px; background: #faf6ee;
+      }
+      .answer-source-box strong { display: block; margin-bottom: 6px; font-size: 13px; }
+      .answer-source-text {
+        margin: 0; white-space: pre-wrap; font-size: 12px; line-height: 1.7;
+        color: #4a4f5c; max-height: 220px; overflow: auto;
+      }
+      .answer-source-text mark { background: #ffe7a3; color: inherit; }
+      .answer-body blockquote {
+        margin: 0 0 12px; padding: 8px 14px; border-left: 3px solid var(--accent-soft);
+        border-radius: 0 8px 8px 0; background: #faf6ee; color: #4a4f5c;
+      }
+      .answer-citation { color: var(--muted); font-size: 12px; }
+      .answer-empty { color: var(--muted); }
+
+      .workspace {
+        flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+        padding: 16px 28px;
+      }
+      .theatre {
+        width: 100%; height: 100%; min-width: 0; min-height: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 8px;
+      }
+      .stage-frame {
+        position: relative; width: 0; flex: none; aspect-ratio: 16 / 9;
+        border-radius: 12px; overflow: hidden;
+        box-shadow: 0 14px 32px rgba(29, 34, 48, 0.14), 0 0 0 1px rgba(29, 34, 48, 0.06);
+      }
+      /* 播放端能力不足提示：叠在舞台右上角，不占布局；随当前课程显示，可关闭。 */
+      .compat-notice {
+        position: absolute; top: 10px; right: 10px; z-index: 5; max-width: 60%;
+        display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px;
+        border-radius: 8px; background: rgba(201, 154, 6, 0.94); color: #1d2230;
+        font-size: 13px; line-height: 1.45; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      }
+      .compat-notice[hidden] { display: none; }
+      .compat-notice button { flex: none; border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 13px; padding: 0 2px; }
+      /* 舞台前景色由渲染器按主题设置；这里只声明舞台字体，不继承外壳的界面字体。 */
+      #stage {
+        position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+        transform-origin: top left; font-family: var(--stage-font);
+      }
+      .transport {
+        width: 0; height: 36px; flex: none;
+        display: flex; align-items: center; gap: 10px; padding: 0 2px; font-size: 13px;
+      }
+      .transport-controls { flex: none; height: 36px; display: flex; align-items: center; gap: 10px; }
+      .play {
+        width: 32px; height: 32px; flex: none; border-radius: 50%; border: 0;
+        background: var(--accent); color: #fff; font-size: 12px;
+        cursor: pointer; box-shadow: 0 4px 10px rgba(217, 102, 43, 0.3); transition: background 0.15s;
+      }
+      .play.playing { background: var(--ink); box-shadow: none; }
+      .chapter-nav {
+        width: 28px; height: 30px; flex: none; padding: 0; border: 0; border-radius: 7px;
+        background: transparent; color: var(--muted); font-size: 13px; cursor: pointer;
+      }
+      .chapter-nav:hover { background: #e9e2d5; color: var(--ink); }
+      .chapter-nav:active { background: #ded5c4; }
+      .chapter-nav:disabled { color: #b7b3aa; cursor: default; background: transparent; }
+      .scrub { position: relative; flex: 1; min-width: 36px; height: 36px; display: flex; align-items: center; }
+      .chapter-track, .scrub-progress {
+        position: absolute; left: 0; top: 50%; height: 8px; overflow: hidden;
+        border-radius: 999px; transform: translateY(-50%); pointer-events: none;
+      }
+      .chapter-track { right: 0; display: flex; background: var(--track); }
+      .chapter { min-width: 1px; height: 100%; flex: none; background: transparent; }
+      .show-chapters .chapter:nth-child(4n + 1) { background: #d2cabb; }
+      .show-chapters .chapter:nth-child(4n + 2) { background: #ded8ca; }
+      .show-chapters .chapter:nth-child(4n + 3) { background: #cfcabd; }
+      .show-chapters .chapter:nth-child(4n) { background: #e4ddcf; }
+      .show-chapters .chapter.active { background: #c6bda9; }
+      .scrub-progress { z-index: 1; width: 0; background: var(--accent); box-shadow: 0 0 10px rgba(217, 102, 43, 0.25); }
+      .chapter-divider {
+        position: absolute; z-index: 2; top: -2px; bottom: -2px; width: 2px;
+        background: rgba(255, 253, 248, 0.95); opacity: 0; transform: translateX(-1px);
+      }
+      .show-chapters .chapter-divider { opacity: 1; }
+      .scrub input {
+        position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0;
+        appearance: none; -webkit-appearance: none; background: transparent;
+        cursor: pointer; opacity: 0;
+      }
+      .scrub input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+      .scrub input::-webkit-slider-thumb {
+        width: 16px; height: 16px; appearance: none; -webkit-appearance: none;
+        border: 0; border-radius: 50%; background: transparent;
+      }
+      .scrub input::-moz-range-track { height: 100%; background: transparent; }
+      .scrub input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: transparent; }
+      .chapter-labels {
+        position: absolute; z-index: 5; bottom: calc(50% + 4px); left: 0;
+        display: flex; width: 100%; overflow: hidden;
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity 0.12s ease, visibility 0.12s ease;
+      }
+      .show-chapters .chapter-labels { opacity: 1; visibility: visible; }
+      .chapter-label {
+        min-width: 0; flex: none; overflow: hidden;
+        padding: 1px 6px; border: 1px solid #c5def2; border-radius: 4px;
+        background: #e4f2ff; color: #243b53; cursor: pointer; text-align: center;
+        font-size: 10px; line-height: 1.2;
+        text-overflow: ellipsis; white-space: nowrap; pointer-events: auto;
+      }
+      .chapter-label:hover { background: #d3eaff; }
+      .clock { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); min-width: 76px; text-align: right; }
+      #rate {
+        border: 1px solid var(--line); background: var(--card);
+        border-radius: 8px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+      }
+      #rate:hover { border-color: var(--ink); }
+      .fs-btn {
+        width: 30px; height: 30px; flex: none; padding: 0; border: 0; border-radius: 7px;
+        background: transparent; color: var(--muted); font-size: 16px; cursor: pointer;
+      }
+      .fs-btn:hover { background: #e9e2d5; color: var(--ink); }
+
+      /* 全屏（系统全屏或页面内全屏）：像视频一样，画面铺满、控制栏叠在底部，不操作时自动隐藏。
+         尺寸与竖屏时的 90° 旋转由脚本按视口设置（fitStage）。 */
+      body.is-fullscreen { overflow: hidden; }
+      body.is-fullscreen .theatre {
+        position: fixed; left: 0; top: 0; z-index: 50; gap: 0;
+        background: #000; transform-origin: top left;
+      }
+      body.is-fullscreen .stage-frame { border-radius: 0; box-shadow: none; }
+      body.is-fullscreen .transport {
+        position: absolute; left: 0; right: 0; bottom: 0; width: auto !important; height: auto;
+        padding: 20px 16px 10px; color: #fff;
+        background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
+        transition: opacity 0.2s ease;
+      }
+      body.is-fullscreen .clock, body.is-fullscreen .fs-btn, body.is-fullscreen .chapter-nav { color: #fff; }
+      body.is-fullscreen .fs-btn:hover, body.is-fullscreen .chapter-nav:hover { background: rgba(255, 255, 255, 0.16); }
+      body.is-fullscreen.controls-hidden .transport { opacity: 0; pointer-events: none; }
+
+      @media (max-width: 720px) {
+        .workspace { padding: 8px; }
+        .stage-frame { border-radius: 8px; }
+        .masthead { flex-direction: column; align-items: flex-start; gap: 10px; }
+        .topbar { width: 100%; }
+        #case { min-width: 0; max-width: 100%; width: 100%; }
+        .chapter-nav { display: none; }
+        .genbar form { flex-wrap: wrap; }
+        #genQuestion { flex: 1 1 100%; }
+        .gen-status { max-width: 100%; }
+        .transport-controls { gap: 6px; }
+        .clock { min-width: 60px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <h1>AniAny</h1>
+          <p>结构化讲解动画 · 确定性播放</p>
+        </div>
+      </div>
+      <div class="topbar">
+        <select id="case" aria-label="选择案例"></select>
+        <button id="historyToggle" class="ghost-btn" type="button" title="读取 ai-runs 里已生成的动画">AI 历史</button>
+      </div>
+    </header>
+
+    <aside id="historyPanel" class="history-panel" hidden>
+      <div class="history-head">
+        <strong>AI 历史</strong>
+        <span class="history-spacer"></span>
+        <button id="historyRefresh" class="ghost-btn" type="button">刷新</button>
+        <button id="historyClose" class="ghost-btn" type="button">关闭</button>
+      </div>
+      <p id="historyStatus" class="history-status"></p>
+      <ol id="historyList" class="history-list"></ol>
+    </aside>
+
+    <dialog id="answerDialog" class="answer-dialog">
+      <div class="answer-head">
+        <strong id="answerTitle">文本回答</strong>
+        <span id="answerMeta" class="answer-meta"></span>
+        <button id="answerClose" class="ghost-btn" type="button">关闭</button>
+      </div>
+      <div id="answerBody" class="answer-body"></div>
+    </dialog>
+
+    <div class="genbar">
+      <form id="genForm">
+        <select id="genMode" aria-label="生成类型">
+          <option value="lesson" selected>动画</option>
+          <option value="answer">文本回答</option>
+          <option value="mixed">答案+动画</option>
+        </select>
+        <label class="ghost-btn" title="实验：Knowledge 生成解释单元（多一次模型调用）">
+          <input id="genUnits" type="checkbox" checked /> 解释单元
+        </label>
+        <input id="genQuestion" placeholder="输入任何题目，例如：解方程 2x + 3 = 7 / 画一个串联电路" autocomplete="off" />
+        <label id="genDocumentBtn" class="ghost-btn file-btn" title="选择 Markdown / 文本文档；回答模式做总结，动画模式生成单集">
+          文档
+          <input id="genDocument" type="file" accept=".md,.markdown,.txt,text/plain,text/markdown" />
+        </label>
+        <button id="genButton" type="submit">AI 生成</button>
+        <span id="genStatus" class="gen-status"></span>
+      </form>
+    </div>
+
+    <main class="workspace">
+      <section class="theatre">
+        <div id="stageFrame" class="stage-frame">
+          <div id="stage"></div>
+          <div id="compatNotice" class="compat-notice" role="status" data-interactive hidden>
+            <span id="compatText"></span>
+            <button id="compatClose" type="button" aria-label="关闭提示" title="关闭提示">✕</button>
+          </div>
+        </div>
+        <div id="transport" class="transport">
+          <div class="scrub">
+            <div id="ticks" class="chapter-track" aria-hidden="true"></div>
+            <div id="scrubProgress" class="scrub-progress" aria-hidden="true"></div>
+            <div id="chapterLabels" class="chapter-labels" aria-hidden="true"></div>
+            <input id="scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度" />
+          </div>
+          <div class="transport-controls">
+            <button id="previousChapter" class="chapter-nav" aria-label="上一幕" title="上一幕">|◀</button>
+            <button id="play" class="play" aria-label="播放/暂停" title="播放/暂停">▶</button>
+            <button id="nextChapter" class="chapter-nav" aria-label="下一幕" title="下一幕">▶|</button>
+            <span id="clock" class="clock">0:00 / 0:00</span>
+            <select id="rate" aria-label="播放速度">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+            <button id="fullscreen" class="fs-btn" type="button" aria-label="全屏" title="全屏（横屏观看，F）">⛶</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

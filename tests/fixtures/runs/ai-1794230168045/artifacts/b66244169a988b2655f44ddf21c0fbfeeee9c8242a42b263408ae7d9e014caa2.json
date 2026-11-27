@@ -1,0 +1,26 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794230168045",
+    "stageRunId": "c26df989-5632-4c07-bb90-00ef25fa3e43"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "8d39755c254c1405d6155f57f1c5ace1011b8d4c8ee728812040f3c3ead827fd",
+      "storageKey": "content-model/8d39755c254c1405d6155f57f1c5ace1011b8d4c8ee728812040f3c3ead827fd",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-8d39755c25",
+    "panels": []
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@aniany/models",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./opencode-go": "./src/opencode-go.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.84",
+    "@aniany/contracts": "workspace:*",
+    "ai": "^7.0.162",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@ai-sdk/provider": "^4.0.36"
+  }
+}

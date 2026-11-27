@@ -1,0 +1,1066 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "run-df8c73e2-b205-4517-8bd6-61ce8e1c4fab",
+    "stageRunId": "4578ac57-392e-40a6-972d-15b321cbf43e"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "61e35044462d4a7ff6be1ccb67111a002d7d05f28e6f1451573dc1006a7e3911",
+      "storageKey": "content-model/61e35044462d4a7ff6be1ccb67111a002d7d05f28e6f1451573dc1006a7e3911",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-69510c4fa2",
+    "panels": [
+      {
+        "stepRef": "step-reason-1",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "牌组",
+              "entities": [
+                "deck"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "玩家",
+              "entities": [
+                "p1",
+                "hand"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "目标",
+              "entities": [
+                "win"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "deck",
+              "kind": "document",
+              "label": "牌组108张",
+              "tone": "primary"
+            },
+            {
+              "id": "p1",
+              "kind": "person",
+              "label": "玩家"
+            },
+            {
+              "id": "hand",
+              "kind": "document",
+              "label": "手牌7张"
+            },
+            {
+              "id": "win",
+              "kind": "document",
+              "label": "出完手牌",
+              "tone": "success"
+            }
+          ],
+          "tags": [
+            {
+              "id": "colors",
+              "entity": "deck",
+              "text": "四色",
+              "tone": "neutral"
+            },
+            {
+              "id": "first",
+              "entity": "win",
+              "text": "最先",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "deal",
+              "from": "deck",
+              "to": "p1",
+              "label": "发7张",
+              "tone": "primary"
+            },
+            {
+              "id": "hold",
+              "from": "p1",
+              "to": "hand",
+              "label": "持有",
+              "tone": "neutral"
+            },
+            {
+              "id": "finish",
+              "from": "hand",
+              "to": "win",
+              "label": "先出完",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok",
+              "entity": "win",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "deck",
+            "colors",
+            "p1",
+            "hand"
+          ],
+          [
+            "deal",
+            "hold"
+          ],
+          [
+            "win",
+            "first",
+            "finish",
+            "ok"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-2",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "出牌者",
+              "entities": [
+                "p",
+                "hand"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "弃牌堆",
+              "entities": [
+                "top"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "摸牌堆",
+              "entities": [
+                "deck"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "下家",
+              "entities": [
+                "next"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "p",
+              "kind": "person",
+              "label": "出牌者"
+            },
+            {
+              "id": "hand",
+              "kind": "document",
+              "label": "手牌"
+            },
+            {
+              "id": "top",
+              "kind": "document",
+              "label": "顶牌",
+              "tone": "primary"
+            },
+            {
+              "id": "deck",
+              "kind": "document",
+              "label": "摸牌堆"
+            },
+            {
+              "id": "next",
+              "kind": "person",
+              "label": "下家"
+            }
+          ],
+          "tags": [
+            {
+              "id": "top-rule",
+              "entity": "top",
+              "text": "顶牌定可出",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "match",
+              "from": "p",
+              "to": "top",
+              "label": "匹配可出",
+              "tone": "success"
+            },
+            {
+              "id": "wild",
+              "from": "p",
+              "to": "top",
+              "label": "万能可出",
+              "tone": "success"
+            },
+            {
+              "id": "illegal",
+              "from": "p",
+              "to": "top",
+              "label": "不匹配",
+              "tone": "error",
+              "blocked": true
+            },
+            {
+              "id": "draw",
+              "from": "p",
+              "to": "deck",
+              "label": "无牌则摸",
+              "tone": "primary"
+            },
+            {
+              "id": "drawplay",
+              "from": "deck",
+              "to": "p",
+              "label": "摸到可出即出",
+              "tone": "success"
+            },
+            {
+              "id": "endturn",
+              "from": "p",
+              "to": "next",
+              "label": "否则轮到",
+              "tone": "neutral"
+            }
+          ],
+          "marks": [
+            {
+              "id": "top-ok",
+              "entity": "top",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "p",
+            "hand",
+            "top",
+            "deck",
+            "next",
+            "top-rule"
+          ],
+          [
+            "match",
+            "wild",
+            "illegal"
+          ],
+          [
+            "draw",
+            "drawplay",
+            "endturn",
+            "top-ok"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-3",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "功能牌",
+              "entities": [
+                "skip",
+                "reverse",
+                "draw2"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "万能牌",
+              "entities": [
+                "wild",
+                "wild4"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "玩家",
+              "entities": [
+                "current",
+                "next"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "skip",
+              "kind": "document",
+              "label": "Skip",
+              "tone": "primary"
+            },
+            {
+              "id": "reverse",
+              "kind": "document",
+              "label": "Reverse",
+              "tone": "primary"
+            },
+            {
+              "id": "draw2",
+              "kind": "document",
+              "label": "Draw Two",
+              "tone": "warn"
+            },
+            {
+              "id": "wild",
+              "kind": "document",
+              "label": "Wild",
+              "tone": "primary"
+            },
+            {
+              "id": "wild4",
+              "kind": "document",
+              "label": "Wild Draw Four",
+              "tone": "warn"
+            },
+            {
+              "id": "current",
+              "kind": "person",
+              "label": "出牌者"
+            },
+            {
+              "id": "next",
+              "kind": "person",
+              "label": "下家"
+            }
+          ],
+          "tags": [
+            {
+              "id": "w4limit",
+              "entity": "wild4",
+              "text": "有限制",
+              "tone": "warn"
+            },
+            {
+              "id": "nextchallenge",
+              "entity": "next",
+              "text": "可质疑",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "skipEffect",
+              "from": "skip",
+              "to": "next",
+              "label": "跳过",
+              "tone": "warn"
+            },
+            {
+              "id": "reverseEffect",
+              "from": "reverse",
+              "to": "next",
+              "label": "改方向",
+              "tone": "primary"
+            },
+            {
+              "id": "draw2Effect",
+              "from": "draw2",
+              "to": "next",
+              "label": "摸2跳过",
+              "tone": "warn"
+            },
+            {
+              "id": "wildEffect",
+              "from": "wild",
+              "to": "current",
+              "label": "指定颜色",
+              "tone": "primary"
+            },
+            {
+              "id": "wild4Effect",
+              "from": "wild4",
+              "to": "next",
+              "label": "摸4改色",
+              "tone": "warn"
+            },
+            {
+              "id": "challenge",
+              "from": "next",
+              "to": "current",
+              "label": "质疑",
+              "tone": "warn"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "current",
+            "next",
+            "skip",
+            "reverse",
+            "draw2",
+            "wild",
+            "wild4",
+            "w4limit",
+            "nextchallenge"
+          ],
+          [
+            "skipEffect",
+            "reverseEffect",
+            "draw2Effect"
+          ],
+          [
+            "wildEffect",
+            "wild4Effect",
+            "challenge"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-4",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "合规",
+              "entities": [
+                "p1",
+                "hand1"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "其他玩家",
+              "entities": [
+                "others"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "违规",
+              "entities": [
+                "p2",
+                "penalty"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "p1",
+              "kind": "person",
+              "label": "玩家",
+              "tone": "success"
+            },
+            {
+              "id": "hand1",
+              "kind": "document",
+              "label": "手牌",
+              "tone": "warn"
+            },
+            {
+              "id": "others",
+              "kind": "group",
+              "label": "其他玩家",
+              "members": [
+                "neutral",
+                "neutral",
+                "neutral"
+              ]
+            },
+            {
+              "id": "p2",
+              "kind": "person",
+              "label": "玩家",
+              "tone": "error"
+            },
+            {
+              "id": "penalty",
+              "kind": "document",
+              "label": "罚摸2张",
+              "tone": "error"
+            }
+          ],
+          "tags": [
+            {
+              "id": "one1",
+              "entity": "hand1",
+              "text": "最后1张",
+              "tone": "warn"
+            },
+            {
+              "id": "one2",
+              "entity": "p2",
+              "text": "未喊UNO",
+              "tone": "error"
+            },
+            {
+              "id": "variant",
+              "entity": "penalty",
+              "text": "房规可变",
+              "tone": "neutral"
+            }
+          ],
+          "relations": [
+            {
+              "id": "call",
+              "from": "p1",
+              "to": "others",
+              "label": "喊UNO",
+              "tone": "success"
+            },
+            {
+              "id": "nocall",
+              "from": "p2",
+              "to": "others",
+              "label": "未喊",
+              "tone": "error"
+            },
+            {
+              "id": "discover",
+              "from": "others",
+              "to": "p2",
+              "label": "发现",
+              "tone": "warn"
+            },
+            {
+              "id": "punish",
+              "from": "p2",
+              "to": "penalty",
+              "label": "罚摸",
+              "tone": "error"
+            }
+          ],
+          "marks": [
+            {
+              "id": "tick",
+              "entity": "p1",
+              "kind": "tick"
+            },
+            {
+              "id": "cross",
+              "entity": "penalty",
+              "kind": "cross"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "p1",
+            "hand1",
+            "others",
+            "p2",
+            "penalty",
+            "one1",
+            "one2",
+            "variant"
+          ],
+          [
+            "call",
+            "nocall"
+          ],
+          [
+            "discover",
+            "punish",
+            "tick",
+            "cross"
+          ]
+        ]
+      }
+    ],
+    "canvases": [
+      {
+        "id": "uno-rules",
+        "steps": [
+          {
+            "stepRef": "step-reason-1",
+            "reveal": [
+              [
+                "deck",
+                "p1",
+                "hand",
+                "win"
+              ],
+              [
+                "colors",
+                "seven",
+                "first"
+              ],
+              [
+                "deal",
+                "hold"
+              ],
+              [
+                "finish",
+                "ok"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-2",
+            "reveal": [
+              [
+                "p",
+                "top",
+                "next"
+              ],
+              [
+                "top-rule"
+              ],
+              [
+                "match",
+                "wild-play",
+                "illegal",
+                "draw",
+                "drawplay",
+                "endturn"
+              ],
+              [
+                "top-ok"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-3",
+            "reveal": [
+              [
+                "skip",
+                "reverse",
+                "draw2",
+                "wild",
+                "wild4"
+              ],
+              [
+                "w4limit",
+                "nextchallenge"
+              ],
+              [
+                "skipEffect",
+                "reverseEffect",
+                "draw2Effect"
+              ],
+              [
+                "wildEffect",
+                "wild4Effect",
+                "challenge"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-4",
+            "reveal": [
+              [
+                "hand1",
+                "others",
+                "p2",
+                "penalty"
+              ],
+              [
+                "one1",
+                "one2",
+                "variant"
+              ],
+              [
+                "call",
+                "nocall"
+              ],
+              [
+                "discover",
+                "punish",
+                "tick",
+                "cross"
+              ]
+            ]
+          }
+        ],
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "牌组与手牌",
+              "entities": [
+                "deck",
+                "hand",
+                "hand1"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "玩家",
+              "entities": [
+                "p1",
+                "p",
+                "next",
+                "others",
+                "p2"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "牌桌与目标",
+              "entities": [
+                "top",
+                "win"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "功能牌",
+              "entities": [
+                "skip",
+                "reverse",
+                "draw2",
+                "wild",
+                "wild4"
+              ]
+            },
+            {
+              "id": "c5",
+              "title": "罚则",
+              "entities": [
+                "penalty"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "deck",
+              "kind": "document",
+              "label": "牌组108张/摸牌堆",
+              "tone": "primary"
+            },
+            {
+              "id": "p1",
+              "kind": "person",
+              "label": "玩家",
+              "tone": "neutral"
+            },
+            {
+              "id": "hand",
+              "kind": "document",
+              "label": "手牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "win",
+              "kind": "document",
+              "label": "出完手牌",
+              "tone": "success"
+            },
+            {
+              "id": "p",
+              "kind": "person",
+              "label": "出牌者",
+              "tone": "neutral"
+            },
+            {
+              "id": "top",
+              "kind": "document",
+              "label": "顶牌",
+              "tone": "primary"
+            },
+            {
+              "id": "next",
+              "kind": "person",
+              "label": "下家",
+              "tone": "neutral"
+            },
+            {
+              "id": "skip",
+              "kind": "document",
+              "label": "Skip",
+              "tone": "primary"
+            },
+            {
+              "id": "reverse",
+              "kind": "document",
+              "label": "Reverse",
+              "tone": "primary"
+            },
+            {
+              "id": "draw2",
+              "kind": "document",
+              "label": "Draw Two",
+              "tone": "warn"
+            },
+            {
+              "id": "wild",
+              "kind": "document",
+              "label": "Wild",
+              "tone": "primary"
+            },
+            {
+              "id": "wild4",
+              "kind": "document",
+              "label": "Wild Draw Four",
+              "tone": "warn"
+            },
+            {
+              "id": "hand1",
+              "kind": "document",
+              "label": "手牌",
+              "tone": "warn"
+            },
+            {
+              "id": "others",
+              "kind": "group",
+              "label": "其他玩家",
+              "tone": "neutral",
+              "members": [
+                "neutral",
+                "neutral",
+                "neutral"
+              ]
+            },
+            {
+              "id": "p2",
+              "kind": "person",
+              "label": "玩家",
+              "tone": "error"
+            },
+            {
+              "id": "penalty",
+              "kind": "document",
+              "label": "罚摸2张",
+              "tone": "error"
+            }
+          ],
+          "tags": [
+            {
+              "id": "colors",
+              "entity": "deck",
+              "text": "四色",
+              "tone": "neutral"
+            },
+            {
+              "id": "seven",
+              "entity": "hand",
+              "text": "7张",
+              "tone": "neutral"
+            },
+            {
+              "id": "first",
+              "entity": "win",
+              "text": "最先",
+              "tone": "success"
+            },
+            {
+              "id": "top-rule",
+              "entity": "top",
+              "text": "顶牌定可出",
+              "tone": "primary"
+            },
+            {
+              "id": "w4limit",
+              "entity": "wild4",
+              "text": "有限制",
+              "tone": "warn"
+            },
+            {
+              "id": "nextchallenge",
+              "entity": "next",
+              "text": "可质疑",
+              "tone": "warn"
+            },
+            {
+              "id": "one1",
+              "entity": "hand1",
+              "text": "最后1张",
+              "tone": "warn"
+            },
+            {
+              "id": "one2",
+              "entity": "p2",
+              "text": "未喊UNO",
+              "tone": "error"
+            },
+            {
+              "id": "variant",
+              "entity": "penalty",
+              "text": "房规可变",
+              "tone": "neutral"
+            }
+          ],
+          "relations": [
+            {
+              "id": "deal",
+              "from": "deck",
+              "to": "p1",
+              "label": "发7张",
+              "tone": "primary"
+            },
+            {
+              "id": "hold",
+              "from": "p1",
+              "to": "hand",
+              "label": "持有",
+              "tone": "neutral"
+            },
+            {
+              "id": "finish",
+              "from": "hand",
+              "to": "win",
+              "label": "先出完",
+              "tone": "success"
+            },
+            {
+              "id": "match",
+              "from": "p",
+              "to": "top",
+              "label": "匹配可出",
+              "tone": "success"
+            },
+            {
+              "id": "wild-play",
+              "from": "p",
+              "to": "top",
+              "label": "万能可出",
+              "tone": "success"
+            },
+            {
+              "id": "illegal",
+              "from": "p",
+              "to": "top",
+              "label": "不匹配",
+              "tone": "error",
+              "blocked": true
+            },
+            {
+              "id": "draw",
+              "from": "p",
+              "to": "deck",
+              "label": "无牌则摸",
+              "tone": "primary"
+            },
+            {
+              "id": "drawplay",
+              "from": "deck",
+              "to": "p",
+              "label": "摸到可出即出",
+              "tone": "success"
+            },
+            {
+              "id": "endturn",
+              "from": "p",
+              "to": "next",
+              "label": "否则轮到",
+              "tone": "neutral"
+            },
+            {
+              "id": "skipEffect",
+              "from": "skip",
+              "to": "next",
+              "label": "跳过",
+              "tone": "warn"
+            },
+            {
+              "id": "reverseEffect",
+              "from": "reverse",
+              "to": "next",
+              "label": "改方向",
+              "tone": "primary"
+            },
+            {
+              "id": "draw2Effect",
+              "from": "draw2",
+              "to": "next",
+              "label": "摸2跳过",
+              "tone": "warn"
+            },
+            {
+              "id": "wildEffect",
+              "from": "wild",
+              "to": "p",
+              "label": "指定颜色",
+              "tone": "primary"
+            },
+            {
+              "id": "wild4Effect",
+              "from": "wild4",
+              "to": "next",
+              "label": "摸4改色",
+              "tone": "warn"
+            },
+            {
+              "id": "challenge",
+              "from": "next",
+              "to": "p",
+              "label": "质疑",
+              "tone": "warn"
+            },
+            {
+              "id": "call",
+              "from": "p1",
+              "to": "others",
+              "label": "喊UNO",
+              "tone": "success"
+            },
+            {
+              "id": "nocall",
+              "from": "p2",
+              "to": "others",
+              "label": "未喊",
+              "tone": "error"
+            },
+            {
+              "id": "discover",
+              "from": "others",
+              "to": "p2",
+              "label": "发现",
+              "tone": "warn"
+            },
+            {
+              "id": "punish",
+              "from": "p2",
+              "to": "penalty",
+              "label": "罚摸",
+              "tone": "error"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok",
+              "entity": "win",
+              "kind": "tick"
+            },
+            {
+              "id": "top-ok",
+              "entity": "top",
+              "kind": "tick"
+            },
+            {
+              "id": "tick",
+              "entity": "p1",
+              "kind": "tick"
+            },
+            {
+              "id": "cross",
+              "entity": "penalty",
+              "kind": "cross"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "diagnostics": []
+}

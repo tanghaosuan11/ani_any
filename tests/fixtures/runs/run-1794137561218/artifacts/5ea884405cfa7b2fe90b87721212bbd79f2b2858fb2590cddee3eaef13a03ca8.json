@@ -1,0 +1,204 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "run-1794137561218",
+    "stageRunId": "1d8c19a7-f119-4998-949b-e4709cae70a3"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "6edfd27d65acd1bf65d8292d773f661d741d0ceb4e3abd4a718ada66889e0eaa",
+      "storageKey": "source-bundle/6edfd27d65acd1bf65d8292d773f661d741d0ceb4e3abd4a718ada66889e0eaa",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-6edfd27d65",
+    "concepts": [
+      {
+        "id": "c_sunlight",
+        "term": "太阳光",
+        "definition": "来自太阳的连续可见光谱，包含红、橙、黄、绿、蓝、紫等多种波长。",
+        "aliases": [
+          "白光"
+        ]
+      },
+      {
+        "id": "c_atmosphere",
+        "term": "大气分子",
+        "definition": "构成地球大气的氮气、氧气等分子，尺度远小于可见光波长。",
+        "aliases": [
+          "空气分子"
+        ]
+      },
+      {
+        "id": "c_rayleigh",
+        "term": "瑞利散射",
+        "definition": "当散射粒子远小于光波长时发生的弹性散射，散射强度近似与波长四次方成反比。",
+        "aliases": [
+          "Rayleigh scattering"
+        ]
+      },
+      {
+        "id": "c_blue",
+        "term": "蓝光",
+        "definition": "可见光谱中波长较短的一段光，约450至495纳米。",
+        "aliases": [
+          "短波可见光"
+        ]
+      },
+      {
+        "id": "c_violet",
+        "term": "紫光",
+        "definition": "可见光谱中波长最短的一段光，约380至450纳米。",
+        "aliases": [
+          "紫光波段"
+        ]
+      },
+      {
+        "id": "c_eye",
+        "term": "人眼视觉敏感度",
+        "definition": "人眼对不同波长光的感知强弱不同，明视觉下对蓝绿光较敏感，对紫光相对不敏感。",
+        "aliases": [
+          "视见函数"
+        ]
+      },
+      {
+        "id": "c_skyblue",
+        "term": "天空呈蓝色",
+        "definition": "晴空背景光以蓝色为主的视觉现象，由大气散射、太阳光谱和人眼感知共同决定。",
+        "aliases": [
+          "蓝天"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "cl1",
+        "text": "太阳光包含从红到紫的连续可见光谱。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl2",
+        "text": "大气分子的尺度远小于可见光波长，因此主要发生瑞利散射。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl3",
+        "text": "瑞利散射强度近似与光波长的四次方成反比。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "cl4",
+        "text": "蓝光比红光波长更短，因此被大气分子散射得更强。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl5",
+        "text": "紫光散射更强，但太阳光谱中紫光成分较少且人眼对紫光较不敏感，所以天空主要呈现蓝色而非明显紫色。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "causes",
+        "fromRef": "c_rayleigh",
+        "toRef": "c_skyblue"
+      },
+      {
+        "id": "r2",
+        "kind": "preferentially_scatters",
+        "fromRef": "c_rayleigh",
+        "toRef": "c_blue"
+      },
+      {
+        "id": "r3",
+        "kind": "enables",
+        "fromRef": "c_atmosphere",
+        "toRef": "c_rayleigh"
+      },
+      {
+        "id": "r4",
+        "kind": "contains",
+        "fromRef": "c_sunlight",
+        "toRef": "c_blue"
+      },
+      {
+        "id": "r5",
+        "kind": "modulates",
+        "fromRef": "c_eye",
+        "toRef": "c_skyblue"
+      },
+      {
+        "id": "r6",
+        "kind": "stronger_scattering_than",
+        "fromRef": "c_violet",
+        "toRef": "c_blue"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "天空的实际颜色还受气溶胶、云层、臭氧吸收、太阳高度和观测方向影响；本回答解释的是理想晴空条件。",
+        "severity": "info"
+      },
+      {
+        "id": "u2",
+        "note": "紫光散射更强但天空不显紫色，涉及太阳光谱能量分布与人眼视见函数的定量综合。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "why",
+      "domainPackId": "physics",
+      "contentKind": "narrative",
+      "audience": {
+        "language": "zh",
+        "level": "general"
+      },
+      "depth": "standard",
+      "requiredCapabilities": [
+        "physics_reasoning",
+        "science_explanation"
+      ]
+    },
+    "conclusion": {
+      "answer": "天空呈蓝色主要是瑞利散射：太阳光中的蓝光波长短，被大气分子散射到各方向的程度远强于红光，因此天空背景呈蓝色。",
+      "explanation": [
+        "太阳光包含连续可见光谱，其中蓝光波长较短、红光波长较长。",
+        "空气分子尺度远小于可见光波长，主要发生瑞利散射，散射强度约与波长的四次方成反比。",
+        "蓝光被大气分子向各个方向强烈散射，从天空各处进入人眼，所以晴空看起来是蓝色。",
+        "紫光虽然散射更强，但太阳光谱中紫光成分较少，且人眼对蓝光更敏感，因此主观看到的主要是蓝色。"
+      ],
+      "confidence": "high"
+    },
+    "modelProvenance": {
+      "provider": "model.chat.recording",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "7f8c360bc6ea",
+      "inputHash": "6edfd27d65acd1bf"
+    }
+  },
+  "diagnostics": []
+}

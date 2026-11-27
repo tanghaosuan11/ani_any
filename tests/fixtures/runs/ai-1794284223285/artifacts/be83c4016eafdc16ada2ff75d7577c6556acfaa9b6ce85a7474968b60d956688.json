@@ -1,0 +1,219 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "ai-1794284223285",
+    "stageRunId": "bf034e1c-56c2-4a49-8a79-952727f3f860"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "033d92d9ed8ec5c488292dfedc00ed9fc32e29985056901a4562c7d7347b5f7b",
+      "storageKey": "source-bundle/033d92d9ed8ec5c488292dfedc00ed9fc32e29985056901a4562c7d7347b5f7b",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-033d92d9ed",
+    "concepts": [
+      {
+        "id": "concept_series",
+        "term": "串联电路",
+        "definition": "元件首尾依次连接，通过各元件的电流相等。",
+        "aliases": [
+          "串联"
+        ]
+      },
+      {
+        "id": "concept_ohm",
+        "term": "欧姆定律",
+        "definition": "导体中的电流与电压成正比、与电阻成反比，即 I = U / R。",
+        "aliases": [
+          "I=U/R"
+        ]
+      },
+      {
+        "id": "concept_total_resistance",
+        "term": "串联总电阻",
+        "definition": "串联电路的总电阻等于各串联电阻之和，即 R总 = R1 + R2 + …。",
+        "aliases": [
+          "等效电阻"
+        ]
+      },
+      {
+        "id": "concept_current",
+        "term": "电流",
+        "definition": "单位时间内通过导体横截面的电荷量，在串联电路中处处相等。",
+        "aliases": [
+          "I"
+        ]
+      },
+      {
+        "id": "concept_voltage",
+        "term": "电压",
+        "definition": "电阻两端的电势差，可由 U = I R 计算。",
+        "aliases": [
+          "电压降",
+          "U"
+        ]
+      },
+      {
+        "id": "concept_resistor",
+        "term": "电阻",
+        "definition": "阻碍电流并通过其阻值影响电压分配的元件，单位为欧姆 Ω。",
+        "aliases": [
+          "R"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "c_total_resistance",
+        "text": "两个 2Ω 和 4Ω 电阻串联，总电阻为 R总 = 2Ω + 4Ω = 6Ω。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c_current",
+        "text": "由欧姆定律，电路电流为 I = U / R总 = 6V / 6Ω = 1A。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c_series_current",
+        "text": "串联电路中电流处处相等，因此 2Ω 和 4Ω 电阻中的电流均为 1A。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c_voltages",
+        "text": "各电阻两端电压为 U1 = I R1 = 1A × 2Ω = 2V，U2 = I R2 = 1A × 4Ω = 4V。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c_ohm_law",
+        "text": "欧姆定律给出 I = U / R，也可写成 U = I R，用于由电流和电阻求电压。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "rel_total_depends_series",
+        "kind": "depends",
+        "fromRef": "concept_total_resistance",
+        "toRef": "concept_series"
+      },
+      {
+        "id": "rel_current_depends_ohm",
+        "kind": "depends",
+        "fromRef": "concept_current",
+        "toRef": "concept_ohm"
+      },
+      {
+        "id": "rel_voltage_depends_ohm",
+        "kind": "depends",
+        "fromRef": "concept_voltage",
+        "toRef": "concept_ohm"
+      },
+      {
+        "id": "rel_series_contains_resistor",
+        "kind": "contains",
+        "fromRef": "concept_series",
+        "toRef": "concept_resistor"
+      },
+      {
+        "id": "rel_total_to_current",
+        "kind": "sequence",
+        "fromRef": "concept_total_resistance",
+        "toRef": "concept_current"
+      },
+      {
+        "id": "rel_current_to_voltage",
+        "kind": "sequence",
+        "fromRef": "concept_current",
+        "toRef": "concept_voltage"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u_ideal_assumption",
+        "note": "计算按理想情况处理，忽略电源内阻和导线电阻；若考虑内阻，端电压和电流会改变。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "solve",
+      "domainPackId": "physics.electricity",
+      "contentKind": "computed",
+      "audience": {
+        "language": "zh",
+        "level": "初中物理"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "电流为 1A；2Ω 电阻两端电压为 2V，4Ω 电阻两端电压为 4V。",
+      "explanation": [
+        "串联电路总电阻等于各电阻之和：R总 = 2Ω + 4Ω = 6Ω。",
+        "由欧姆定律 I = U / R总，得电流 I = 6V / 6Ω = 1A。",
+        "串联电路中电流处处相等，因此两个电阻中的电流均为 1A。",
+        "由 U = I R，得 U1 = 1A × 2Ω = 2V，U2 = 1A × 4Ω = 4V；且 2V + 4V = 6V，符合电源电压。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "c_total_resistance"
+        ],
+        [
+          "c_current"
+        ],
+        [
+          "c_series_current"
+        ],
+        [
+          "c_voltages"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "assessments": [
+      {
+        "spanId": "stem-1",
+        "verdict": "key",
+        "quote": "串联电路",
+        "reason": "串联电流处处相等且总电阻相加，是先用总电阻求电流、再求各电阻电压的关键条件。"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "84dd56752456",
+      "inputHash": "033d92d9ed8ec5c4"
+    }
+  },
+  "diagnostics": []
+}

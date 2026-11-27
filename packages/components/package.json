@@ -1,0 +1,19 @@
+{
+  "name": "@aniany/components",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./fingerprint": "./src/fingerprint.ts",
+    "./kit": "./src/visual-kit.ts",
+    "./snapshot": "./src/snapshot.ts"
+  },
+  "dependencies": {
+    "@aniany/contracts": "workspace:*",
+    "@aniany/core": "workspace:*",
+    "@aniany/figures": "workspace:*",
+    "zod": "^4.1.0"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "kind": "flow-plan",
+  "schemaVersion": "flow-plan/1",
+  "producer": {
+    "stageId": "flow-plan",
+    "contractVersion": "1",
+    "implementationVersion": "4",
+    "runId": "run-df8c73e2-b205-4517-8bd6-61ce8e1c4fab",
+    "stageRunId": "0e943405-502a-416f-bb81-c065af8013b2"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "61e35044462d4a7ff6be1ccb67111a002d7d05f28e6f1451573dc1006a7e3911",
+      "storageKey": "content-model/61e35044462d4a7ff6be1ccb67111a002d7d05f28e6f1451573dc1006a7e3911",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "flow-plan/1",
+    "id": "fp-69510c4fa2",
+    "chart": {
+      "nodes": [
+        {
+          "id": "setup",
+          "kind": "given",
+          "text": "108 张四色牌，每人发 7 张",
+          "detail": "先出完手牌的人获胜",
+          "stepRef": "step-reason-1",
+          "icon": "prepare"
+        },
+        {
+          "id": "play",
+          "kind": "step",
+          "text": "打出与顶牌同色、数字或符号相同的牌",
+          "detail": "也可以打出万能牌改变局面",
+          "stepRef": "step-reason-2",
+          "icon": "step"
+        },
+        {
+          "id": "none",
+          "kind": "decision",
+          "text": "没有可出的牌？摸一张",
+          "detail": "摸到能出就立即出，否则轮到下家",
+          "stepRef": "step-reason-2",
+          "icon": "branch"
+        },
+        {
+          "id": "action",
+          "kind": "step",
+          "text": "功能牌按效果结算，并可能指定颜色",
+          "detail": "Skip 跳过、Reverse 转向、+2 摸 2 张并跳过",
+          "stepRef": "step-reason-3",
+          "icon": "step"
+        },
+        {
+          "id": "uno",
+          "kind": "decision",
+          "text": "只剩 1 张时必须喊 UNO",
+          "detail": "未喊被发现通常罚摸 2 张",
+          "stepRef": "step-reason-4",
+          "icon": "check"
+        },
+        {
+          "id": "win",
+          "kind": "result",
+          "text": "手牌出完即获胜",
+          "detail": "不同版本或房规的罚则可能不同",
+          "stepRef": "step-conclusion",
+          "icon": "result"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "setup",
+          "to": "play",
+          "label": "发牌完毕"
+        },
+        {
+          "id": "e2",
+          "from": "play",
+          "to": "none",
+          "label": "轮到自己却出不了"
+        },
+        {
+          "id": "e3",
+          "from": "none",
+          "to": "action",
+          "label": "摸牌后轮到下家"
+        },
+        {
+          "id": "e4",
+          "from": "action",
+          "to": "uno",
+          "label": "手牌剩 1 张"
+        },
+        {
+          "id": "e5",
+          "from": "uno",
+          "to": "win",
+          "label": "最后一张出完"
+        }
+      ]
+    }
+  },
+  "diagnostics": []
+}

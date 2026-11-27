@@ -1,0 +1,126 @@
+{
+  "kind": "derivation-bundle",
+  "schemaVersion": "derivation-bundle/1",
+  "producer": {
+    "stageId": "derivation",
+    "contractVersion": "1",
+    "implementationVersion": "1",
+    "runId": "ai-1794230168045",
+    "stageRunId": "a90eb703-a03c-4d1d-a4cd-449c04c6d9c7"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "knowledge-pack",
+      "schemaVersion": "knowledge-pack/1",
+      "contentHash": "5a80a6520d7232a8f7207b6380b12fb007bff824993b11d5401ae3952565d5ac",
+      "storageKey": "knowledge-pack/5a80a6520d7232a8f7207b6380b12fb007bff824993b11d5401ae3952565d5ac",
+      "producerStageId": "knowledge"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "derivation-bundle/1",
+    "id": "db-1fb6ea81b2",
+    "sections": [
+      {
+        "id": "sec-1",
+        "title": "平衡位置",
+        "steps": [
+          {
+            "latex": "U_{\\rm eff}(\\theta)=-mgR\\cos\\theta-\\frac12 m\\Omega^2R^2\\sin^2\\theta",
+            "say": "在随圆环转动的参考系中，把重力势能与离心势能合并成有效势能。"
+          },
+          {
+            "latex": "U_{\\rm eff}'(\\theta)=mR\\sin\\theta\\,(g-\\Omega^2R\\cos\\theta)",
+            "say": "有效势能对角度的导数为零就是相对平衡条件，化简后得到两个因子的乘积。"
+          },
+          {
+            "latex": "\\sin\\theta=0",
+            "say": "第一个因子为零，得到最低点和最高点两个平衡位置，它们对任何转速都存在。"
+          },
+          {
+            "latex": "\\cos\\theta=\\frac{g}{\\Omega^2R}",
+            "say": "第二个因子为零给出侧向平衡位置，但余弦值必须落在允许范围内。"
+          },
+          {
+            "latex": "\\theta=\\pm\\arccos\\frac{g}{\\Omega^2R}\\quad(\\Omega>\\sqrt{g/R})",
+            "say": "因此只有当转速超过临界值时，才在左右两侧各出现一个平衡位置。"
+          }
+        ]
+      },
+      {
+        "id": "sec-2",
+        "title": "稳定性判断",
+        "steps": [
+          {
+            "latex": "U_{\\rm eff}''(\\theta)=mR\\left[g\\cos\\theta-\\Omega^2R\\cos 2\\theta\\right]",
+            "say": "对有效势能再求一次导数，得到判断各平衡位置稳定性的二阶导数。"
+          },
+          {
+            "latex": "U_{\\rm eff}''(\\pi)=-mR(g+\\Omega^2R)<0",
+            "say": "最高点处二阶导数恒为负，因此最高点始终不稳定。"
+          },
+          {
+            "latex": "U_{\\rm eff}''(0)=mR(g-\\Omega^2R)",
+            "say": "最低点处二阶导数的符号由转速和临界值的大小关系决定，低于临界时为正，高于临界时为负。"
+          },
+          {
+            "latex": "U_{\\rm eff}''(\\theta_0)=mR^2\\Omega^2\\sin^2\\theta_0>0",
+            "say": "侧向平衡位置处二阶导数为正，所以这些位置稳定。"
+          },
+          {
+            "latex": "\\Omega=\\sqrt{g/R}:\\quad U_{\\rm eff}''(0)=0",
+            "say": "临界转速时最低点的二阶判据失效，它是高阶稳定且线性频率为零。"
+          }
+        ]
+      },
+      {
+        "id": "sec-3",
+        "title": "小振动频率",
+        "steps": [
+          {
+            "latex": "\\omega^2=\\frac{g}{R}-\\Omega^2\\quad(\\Omega<\\sqrt{g/R})",
+            "say": "在最低点附近把有效势能作二次展开，得到稳定小振动的角频率平方。"
+          },
+          {
+            "latex": "\\omega^2=\\Omega^2\\sin^2\\theta_0=\\Omega^2-\\frac{g^2}{\\Omega^2R^2}",
+            "say": "在侧向平衡位置附近作二次展开，得到另一个稳定小振动的角频率平方。"
+          },
+          {
+            "latex": "\\omega=\\sqrt{\\frac{g}{R}-\\Omega^2}\\quad(\\Omega<\\sqrt{g/R}),\\qquad \\omega=\\sqrt{\\Omega^2-\\frac{g^2}{\\Omega^2R^2}}\\quad(\\Omega>\\sqrt{g/R})",
+            "say": "对两种稳定平衡分别取正根，就是各自附近小振动的角频率。"
+          }
+        ]
+      },
+      {
+        "id": "sec-4",
+        "title": "临界分岔",
+        "steps": [
+          {
+            "latex": "0<\\Omega<\\sqrt{\\frac{g}{R}}",
+            "say": "转速从零缓慢增大时，最初最低点是稳定平衡位置，而最高点始终不稳定。"
+          },
+          {
+            "latex": "\\Omega_c=\\sqrt{\\frac{g}{R}}",
+            "say": "当转速达到临界角速度时，最低点的稳定条件失效，系统发生叉式分岔。"
+          },
+          {
+            "latex": "\\Omega>\\sqrt{\\frac{g}{R}},\\quad \\theta=\\pm\\arccos\\frac{g}{\\Omega^2R}",
+            "say": "超过临界后，最低点失稳，左右对称地出现两个稳定的侧向平衡位置。"
+          },
+          {
+            "latex": "\\theta_0=\\arccos\\frac{g}{\\Omega^2R},\\quad \\theta_0\\to\\frac{\\pi}{2}\\ (\\Omega\\to\\infty)",
+            "say": "随转速继续增大，这两个平衡位置从最低点附近逐渐移向水平方向，最高点始终不稳定。"
+          }
+        ]
+      }
+    ]
+  },
+  "diagnostics": []
+}

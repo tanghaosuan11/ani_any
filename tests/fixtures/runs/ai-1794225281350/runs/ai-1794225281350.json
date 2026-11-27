@@ -1,0 +1,319 @@
+{
+  "runId": "ai-1794225281350",
+  "workflowId": "authoring",
+  "workflowVersion": "1",
+  "status": "completed",
+  "seedHash": "643c3cfff70649fb7b0f0bf83162b79c82faa68f640ad80b31b33dc165cd036e",
+  "stageRuns": [
+    {
+      "stageId": "source",
+      "stageRunId": "a843c2a9-069e-420f-87b5-4c72044271d9",
+      "status": "succeeded",
+      "contractVersion": "1",
+      "implementationVersion": "2",
+      "inputRefs": [],
+      "outputRef": {
+        "kind": "source-bundle",
+        "schemaVersion": "source-bundle/1",
+        "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+        "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+        "producerStageId": "source"
+      },
+      "cacheKey": "dc9fa06f0ee5ad6ab020be1feec05a97590f798ea41caaa09295ea2efb8489bc",
+      "attempts": 1,
+      "repairs": 0,
+      "startedAt": "2026-11-09T11:54:41.350Z",
+      "completedAt": "2026-11-09T11:54:41.351Z"
+    },
+    {
+      "stageId": "knowledge",
+      "stageRunId": "d87e0a24-392a-4a3c-b35b-a6952f00f47d",
+      "status": "succeeded",
+      "contractVersion": "1",
+      "implementationVersion": "2",
+      "inputRefs": [
+        {
+          "kind": "source-bundle",
+          "schemaVersion": "source-bundle/1",
+          "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+          "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+          "producerStageId": "source"
+        }
+      ],
+      "outputRef": {
+        "kind": "knowledge-pack",
+        "schemaVersion": "knowledge-pack/1",
+        "contentHash": "137683ee8b9df8743b53bbe3e579644dfba7f49139cb911d3b3aca0c83ced930",
+        "storageKey": "knowledge-pack/137683ee8b9df8743b53bbe3e579644dfba7f49139cb911d3b3aca0c83ced930",
+        "producerStageId": "knowledge"
+      },
+      "attempts": 1,
+      "repairs": 0,
+      "startedAt": "2026-11-09T11:54:41.353Z",
+      "completedAt": "2026-11-09T11:57:47.770Z"
+    },
+    {
+      "stageId": "content-model",
+      "stageRunId": "7d9020d1-3df8-4e4f-8a39-e07cbdc04cc8",
+      "status": "succeeded",
+      "contractVersion": "1",
+      "implementationVersion": "6",
+      "inputRefs": [
+        {
+          "kind": "knowledge-pack",
+          "schemaVersion": "knowledge-pack/1",
+          "contentHash": "137683ee8b9df8743b53bbe3e579644dfba7f49139cb911d3b3aca0c83ced930",
+          "storageKey": "knowledge-pack/137683ee8b9df8743b53bbe3e579644dfba7f49139cb911d3b3aca0c83ced930",
+          "producerStageId": "knowledge"
+        },
+        {
+          "kind": "source-bundle",
+          "schemaVersion": "source-bundle/1",
+          "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+          "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+          "producerStageId": "source"
+        }
+      ],
+      "outputRef": {
+        "kind": "content-model",
+        "schemaVersion": "content-model/1",
+        "contentHash": "abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+        "storageKey": "content-model/abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+        "producerStageId": "content-model"
+      },
+      "cacheKey": "461f9d7aeb21516eda7cb16ccf0f854524c916f3d0aa62fb7907f121a0434770",
+      "attempts": 1,
+      "repairs": 0,
+      "startedAt": "2026-11-09T11:57:47.772Z",
+      "completedAt": "2026-11-09T11:57:47.774Z"
+    },
+    {
+      "stageId": "figure-plan",
+      "stageRunId": "bcaac85e-f71c-45e5-9646-189dfda6e8f4",
+      "status": "succeeded",
+      "contractVersion": "1",
+      "implementationVersion": "1",
+      "inputRefs": [
+        {
+          "kind": "source-bundle",
+          "schemaVersion": "source-bundle/1",
+          "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+          "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+          "producerStageId": "source"
+        },
+        {
+          "kind": "content-model",
+          "schemaVersion": "content-model/1",
+          "contentHash": "abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+          "storageKey": "content-model/abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+          "producerStageId": "content-model"
+        }
+      ],
+      "outputRef": {
+        "kind": "figure-plan-bundle",
+        "schemaVersion": "figure-plan-bundle/1",
+        "contentHash": "309823ab39148b35657ad0a422bc1e7f5750757dc319f053cfcf3960b6436a97",
+        "storageKey": "figure-plan-bundle/309823ab39148b35657ad0a422bc1e7f5750757dc319f053cfcf3960b6436a97",
+        "producerStageId": "figure-plan"
+      },
+      "cacheKey": "8889a3bd31029c27ff56d35e4862c31193ae715511af98d5f40df1a7ec262ea2",
+      "attempts": 1,
+      "repairs": 0,
+      "startedAt": "2026-11-09T11:57:47.774Z",
+      "completedAt": "2026-11-09T11:57:47.775Z"
+    },
+    {
+      "stageId": "scenario",
+      "stageRunId": "7d1a63ae-7386-45f1-9fe1-50fb7723f3c1",
+      "status": "succeeded",
+      "contractVersion": "1",
+      "implementationVersion": "1",
+      "inputRefs": [
+        {
+          "kind": "content-model",
+          "schemaVersion": "content-model/1",
+          "contentHash": "abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+          "storageKey": "content-model/abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+          "producerStageId": "content-model"
+        }
+      ],
+      "outputRef": {
+        "kind": "scenario-bundle",
+        "schemaVersion": "scenario-bundle/1",
+        "contentHash": "16d573bc16db228140364a175ca980b0211aaea7859f0f798bdc7f6b45211355",
+        "storageKey": "scenario-bundle/16d573bc16db228140364a175ca980b0211aaea7859f0f798bdc7f6b45211355",
+        "producerStageId": "scenario"
+      },
+      "cacheKey": "d2754e0cd3d24a8b213debd8182da29bbd7fe8741f73f40eb31144199e59655c",
+      "attempts": 1,
+      "repairs": 0,
+      "startedAt": "2026-11-09T11:57:47.776Z",
+      "completedAt": "2026-11-09T12:00:20.304Z"
+    },
+    {
+      "stageId": "direction",
+      "stageRunId": "40dd05a5-51ef-4af9-9720-60cf76787129",
+      "status": "succeeded",
+      "contractVersion": "1",
+      "implementationVersion": "5",
+      "inputRefs": [
+        {
+          "kind": "content-model",
+          "schemaVersion": "content-model/1",
+          "contentHash": "abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+          "storageKey": "content-model/abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+          "producerStageId": "content-model"
+        }
+      ],
+      "outputRef": {
+        "kind": "direction-plan",
+        "schemaVersion": "direction-plan/1",
+        "contentHash": "f8c61daea3df0db4506168a509f7087a9db76f1f7591052c5ceb622cfe4e7bed",
+        "storageKey": "direction-plan/f8c61daea3df0db4506168a509f7087a9db76f1f7591052c5ceb622cfe4e7bed",
+        "producerStageId": "direction"
+      },
+      "cacheKey": "80438cbca1c1b3e8109fee53ef3158e7d105e7fde4e9fa8391308fd906e31b03",
+      "attempts": 1,
+      "repairs": 0,
+      "startedAt": "2026-11-09T12:00:20.307Z",
+      "completedAt": "2026-11-09T12:00:20.309Z"
+    },
+    {
+      "stageId": "composition",
+      "stageRunId": "3fde4705-ecdd-408a-9b9e-a7f1f42e475d",
+      "status": "succeeded",
+      "contractVersion": "1",
+      "implementationVersion": "8",
+      "inputRefs": [
+        {
+          "kind": "direction-plan",
+          "schemaVersion": "direction-plan/1",
+          "contentHash": "f8c61daea3df0db4506168a509f7087a9db76f1f7591052c5ceb622cfe4e7bed",
+          "storageKey": "direction-plan/f8c61daea3df0db4506168a509f7087a9db76f1f7591052c5ceb622cfe4e7bed",
+          "producerStageId": "direction"
+        },
+        {
+          "kind": "content-model",
+          "schemaVersion": "content-model/1",
+          "contentHash": "abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+          "storageKey": "content-model/abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+          "producerStageId": "content-model"
+        },
+        {
+          "kind": "figure-plan-bundle",
+          "schemaVersion": "figure-plan-bundle/1",
+          "contentHash": "309823ab39148b35657ad0a422bc1e7f5750757dc319f053cfcf3960b6436a97",
+          "storageKey": "figure-plan-bundle/309823ab39148b35657ad0a422bc1e7f5750757dc319f053cfcf3960b6436a97",
+          "producerStageId": "figure-plan"
+        },
+        {
+          "kind": "scenario-bundle",
+          "schemaVersion": "scenario-bundle/1",
+          "contentHash": "16d573bc16db228140364a175ca980b0211aaea7859f0f798bdc7f6b45211355",
+          "storageKey": "scenario-bundle/16d573bc16db228140364a175ca980b0211aaea7859f0f798bdc7f6b45211355",
+          "producerStageId": "scenario"
+        }
+      ],
+      "outputRef": {
+        "kind": "scene-representation",
+        "schemaVersion": "scene-representation/2",
+        "contentHash": "dca4289cc6e1218fab9c03cbcf584bd3eaf5dbf1960f75bce06f84ab93683aed",
+        "storageKey": "scene-representation/dca4289cc6e1218fab9c03cbcf584bd3eaf5dbf1960f75bce06f84ab93683aed",
+        "producerStageId": "composition"
+      },
+      "cacheKey": "4a9afb69fc58b61f78c7823dec47cee420d5029ade5cd86f0531d09e267ebd98",
+      "attempts": 1,
+      "repairs": 0,
+      "startedAt": "2026-11-09T12:00:20.310Z",
+      "completedAt": "2026-11-09T12:00:20.314Z"
+    },
+    {
+      "stageId": "compile",
+      "stageRunId": "009898fc-7f9f-4462-bdad-ae253cf58924",
+      "status": "succeeded",
+      "contractVersion": "1",
+      "implementationVersion": "1",
+      "inputRefs": [
+        {
+          "kind": "scene-representation",
+          "schemaVersion": "scene-representation/2",
+          "contentHash": "dca4289cc6e1218fab9c03cbcf584bd3eaf5dbf1960f75bce06f84ab93683aed",
+          "storageKey": "scene-representation/dca4289cc6e1218fab9c03cbcf584bd3eaf5dbf1960f75bce06f84ab93683aed",
+          "producerStageId": "composition"
+        }
+      ],
+      "outputRef": {
+        "kind": "compiled-artifact",
+        "schemaVersion": "compiled-artifact/3",
+        "contentHash": "6b0be67f12f898bb4392e1b62fe0aae05c04bfbff058b08a2bfc85224a145c06",
+        "storageKey": "compiled-artifact/6b0be67f12f898bb4392e1b62fe0aae05c04bfbff058b08a2bfc85224a145c06",
+        "producerStageId": "compile"
+      },
+      "cacheKey": "42c024a60f878d5918047fbcc2f5b3b4b7a82d8a3de80046815c0489f13349f3",
+      "attempts": 1,
+      "repairs": 0,
+      "startedAt": "2026-11-09T12:00:20.314Z",
+      "completedAt": "2026-11-09T12:00:20.331Z"
+    }
+  ],
+  "createdAt": "2026-11-09T11:54:41.350Z",
+  "updatedAt": "2026-11-09T12:00:20.332Z",
+  "outputs": {
+    "source": {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "producerStageId": "source"
+    },
+    "knowledge": {
+      "kind": "knowledge-pack",
+      "schemaVersion": "knowledge-pack/1",
+      "contentHash": "137683ee8b9df8743b53bbe3e579644dfba7f49139cb911d3b3aca0c83ced930",
+      "storageKey": "knowledge-pack/137683ee8b9df8743b53bbe3e579644dfba7f49139cb911d3b3aca0c83ced930",
+      "producerStageId": "knowledge"
+    },
+    "content-model": {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+      "storageKey": "content-model/abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+      "producerStageId": "content-model"
+    },
+    "figure-plan": {
+      "kind": "figure-plan-bundle",
+      "schemaVersion": "figure-plan-bundle/1",
+      "contentHash": "309823ab39148b35657ad0a422bc1e7f5750757dc319f053cfcf3960b6436a97",
+      "storageKey": "figure-plan-bundle/309823ab39148b35657ad0a422bc1e7f5750757dc319f053cfcf3960b6436a97",
+      "producerStageId": "figure-plan"
+    },
+    "scenario": {
+      "kind": "scenario-bundle",
+      "schemaVersion": "scenario-bundle/1",
+      "contentHash": "16d573bc16db228140364a175ca980b0211aaea7859f0f798bdc7f6b45211355",
+      "storageKey": "scenario-bundle/16d573bc16db228140364a175ca980b0211aaea7859f0f798bdc7f6b45211355",
+      "producerStageId": "scenario"
+    },
+    "direction": {
+      "kind": "direction-plan",
+      "schemaVersion": "direction-plan/1",
+      "contentHash": "f8c61daea3df0db4506168a509f7087a9db76f1f7591052c5ceb622cfe4e7bed",
+      "storageKey": "direction-plan/f8c61daea3df0db4506168a509f7087a9db76f1f7591052c5ceb622cfe4e7bed",
+      "producerStageId": "direction"
+    },
+    "composition": {
+      "kind": "scene-representation",
+      "schemaVersion": "scene-representation/2",
+      "contentHash": "dca4289cc6e1218fab9c03cbcf584bd3eaf5dbf1960f75bce06f84ab93683aed",
+      "storageKey": "scene-representation/dca4289cc6e1218fab9c03cbcf584bd3eaf5dbf1960f75bce06f84ab93683aed",
+      "producerStageId": "composition"
+    },
+    "compile": {
+      "kind": "compiled-artifact",
+      "schemaVersion": "compiled-artifact/3",
+      "contentHash": "6b0be67f12f898bb4392e1b62fe0aae05c04bfbff058b08a2bfc85224a145c06",
+      "storageKey": "compiled-artifact/6b0be67f12f898bb4392e1b62fe0aae05c04bfbff058b08a2bfc85224a145c06",
+      "producerStageId": "compile"
+    }
+  }
+}

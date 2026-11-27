@@ -1,0 +1,1071 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "run-d6838720-121f-4d50-9522-0fc913fd9616",
+    "stageRunId": "3d77fabd-04d1-4da8-b5ef-df8c01d54b3f"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "be6283a41f179261a64fa3722d347319a45bb748d751f2d016edf8bb234c5e49",
+      "storageKey": "content-model/be6283a41f179261a64fa3722d347319a45bb748d751f2d016edf8bb234c5e49",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-b9e02bdf2f",
+    "panels": [
+      {
+        "stepRef": "step-reason-2",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "太阳光",
+              "entities": [
+                "sunlight"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "大气",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "观察者",
+              "entities": [
+                "eye"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sunlight",
+              "kind": "document",
+              "label": "太阳光",
+              "tone": "neutral"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子",
+              "members": [
+                "primary",
+                "primary",
+                "primary"
+              ]
+            },
+            {
+              "id": "eye",
+              "kind": "person",
+              "label": "人眼"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t1",
+              "entity": "air",
+              "text": "远小于波长",
+              "tone": "primary"
+            },
+            {
+              "id": "t2",
+              "entity": "eye",
+              "text": "接收散射光",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r1",
+              "from": "sunlight",
+              "to": "air",
+              "label": "穿过大气"
+            },
+            {
+              "id": "r2",
+              "from": "air",
+              "to": "eye",
+              "label": "散射蓝光",
+              "tone": "success"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "sunlight",
+            "air"
+          ],
+          [
+            "eye",
+            "t1"
+          ],
+          [
+            "r1",
+            "r2",
+            "t2"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-4",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "大气",
+              "entities": [
+                "air2"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "散射光",
+              "entities": [
+                "blue2"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "观察者",
+              "entities": [
+                "eye2"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "air2",
+              "kind": "group",
+              "label": "大气分子",
+              "members": [
+                "primary",
+                "primary",
+                "primary"
+              ]
+            },
+            {
+              "id": "blue2",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "eye2",
+              "kind": "person",
+              "label": "人眼"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t3",
+              "entity": "air2",
+              "text": "各向散射",
+              "tone": "primary"
+            },
+            {
+              "id": "t4",
+              "entity": "blue2",
+              "text": "来自各方向",
+              "tone": "neutral"
+            },
+            {
+              "id": "t5",
+              "entity": "eye2",
+              "text": "看到蓝色",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r3",
+              "from": "air2",
+              "to": "blue2",
+              "label": "散射",
+              "tone": "primary"
+            },
+            {
+              "id": "r4",
+              "from": "blue2",
+              "to": "eye2",
+              "label": "进入眼睛",
+              "tone": "success"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "air2",
+            "blue2"
+          ],
+          [
+            "eye2",
+            "t3"
+          ],
+          [
+            "r3",
+            "r4",
+            "t4",
+            "t5"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-5",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "散射光",
+              "entities": [
+                "violet",
+                "blue3"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "观察者",
+              "entities": [
+                "eye3"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "violet",
+              "kind": "document",
+              "label": "紫光",
+              "tone": "warn"
+            },
+            {
+              "id": "blue3",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "eye3",
+              "kind": "person",
+              "label": "人眼"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t6",
+              "entity": "violet",
+              "text": "太阳中较少",
+              "tone": "warn"
+            },
+            {
+              "id": "t7",
+              "entity": "violet",
+              "text": "部分被吸收",
+              "tone": "warn"
+            },
+            {
+              "id": "t8",
+              "entity": "blue3",
+              "text": "感知更明显",
+              "tone": "success"
+            },
+            {
+              "id": "t9",
+              "entity": "eye3",
+              "text": "综合为蓝色",
+              "tone": "success"
+            },
+            {
+              "id": "t10",
+              "entity": "violet",
+              "text": "人眼不敏感",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r5",
+              "from": "violet",
+              "to": "eye3",
+              "label": "感知弱",
+              "tone": "warn"
+            },
+            {
+              "id": "r6",
+              "from": "blue3",
+              "to": "eye3",
+              "label": "感知强",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok5",
+              "entity": "blue3",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "violet",
+            "blue3"
+          ],
+          [
+            "eye3",
+            "t6",
+            "t7",
+            "t10"
+          ],
+          [
+            "r5",
+            "r6",
+            "t8",
+            "t9",
+            "ok5"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-6",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "长路径大气",
+              "entities": [
+                "air6"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "直射光",
+              "entities": [
+                "red6",
+                "blue6"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "观察者",
+              "entities": [
+                "eye6"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "air6",
+              "kind": "group",
+              "label": "大气分子",
+              "members": [
+                "primary",
+                "primary",
+                "primary"
+              ]
+            },
+            {
+              "id": "red6",
+              "kind": "document",
+              "label": "红光",
+              "tone": "success"
+            },
+            {
+              "id": "blue6",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "warn"
+            },
+            {
+              "id": "eye6",
+              "kind": "person",
+              "label": "人眼"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t11",
+              "entity": "air6",
+              "text": "路径更长",
+              "tone": "warn"
+            },
+            {
+              "id": "t12",
+              "entity": "red6",
+              "text": "偏红橙",
+              "tone": "success"
+            },
+            {
+              "id": "t13",
+              "entity": "eye6",
+              "text": "看到红橙",
+              "tone": "success"
+            },
+            {
+              "id": "t14",
+              "entity": "blue6",
+              "text": "大量散射",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r7",
+              "from": "air6",
+              "to": "blue6",
+              "label": "大量散射",
+              "tone": "warn"
+            },
+            {
+              "id": "r8",
+              "from": "red6",
+              "to": "eye6",
+              "label": "直射入眼",
+              "tone": "success"
+            },
+            {
+              "id": "r9",
+              "from": "blue6",
+              "to": "eye6",
+              "label": "难以到达",
+              "tone": "warn",
+              "blocked": true
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "air6",
+            "red6",
+            "blue6"
+          ],
+          [
+            "eye6",
+            "t11",
+            "t12"
+          ],
+          [
+            "r7",
+            "r8",
+            "r9",
+            "t13",
+            "t14"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-conclusion",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "太阳光",
+              "entities": [
+                "sun7"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "大气",
+              "entities": [
+                "air7"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "散射光",
+              "entities": [
+                "blue7",
+                "violet7"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "观察者",
+              "entities": [
+                "eye7",
+                "sky7"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sun7",
+              "kind": "document",
+              "label": "太阳光",
+              "tone": "neutral"
+            },
+            {
+              "id": "air7",
+              "kind": "group",
+              "label": "氮氧分子",
+              "members": [
+                "primary",
+                "primary",
+                "primary"
+              ]
+            },
+            {
+              "id": "blue7",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "violet7",
+              "kind": "document",
+              "label": "紫光",
+              "tone": "warn"
+            },
+            {
+              "id": "eye7",
+              "kind": "person",
+              "label": "人眼"
+            },
+            {
+              "id": "sky7",
+              "kind": "document",
+              "label": "天空呈蓝",
+              "tone": "success"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t15",
+              "entity": "sun7",
+              "text": "含各色光",
+              "tone": "neutral"
+            },
+            {
+              "id": "t16",
+              "entity": "air7",
+              "text": "短波散射强",
+              "tone": "primary"
+            },
+            {
+              "id": "t17",
+              "entity": "violet7",
+              "text": "较少且不敏感",
+              "tone": "warn"
+            },
+            {
+              "id": "t18",
+              "entity": "blue7",
+              "text": "各向散射",
+              "tone": "success"
+            },
+            {
+              "id": "t19",
+              "entity": "sky7",
+              "text": "天空呈蓝",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r10",
+              "from": "sun7",
+              "to": "air7",
+              "label": "进入大气"
+            },
+            {
+              "id": "r11",
+              "from": "air7",
+              "to": "blue7",
+              "label": "散射蓝光",
+              "tone": "success"
+            },
+            {
+              "id": "r12",
+              "from": "air7",
+              "to": "violet7",
+              "label": "散射紫光",
+              "tone": "warn"
+            },
+            {
+              "id": "r13",
+              "from": "blue7",
+              "to": "eye7",
+              "label": "进入眼睛",
+              "tone": "success"
+            },
+            {
+              "id": "r14",
+              "from": "violet7",
+              "to": "eye7",
+              "label": "感知弱",
+              "tone": "warn"
+            },
+            {
+              "id": "r15",
+              "from": "eye7",
+              "to": "sky7",
+              "label": "感知为蓝",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok7",
+              "entity": "sky7",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "sun7",
+            "air7",
+            "t15"
+          ],
+          [
+            "blue7",
+            "violet7",
+            "eye7",
+            "t16"
+          ],
+          [
+            "sky7",
+            "r10",
+            "r11",
+            "r12",
+            "t18",
+            "t17"
+          ],
+          [
+            "r13",
+            "r14",
+            "r15",
+            "t19",
+            "ok7"
+          ]
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "SCENARIO_CANVAS_FAILED",
+        "severity": "info",
+        "message": "画布合并失败，保留面板：AI SDK 请求超时（120000ms）"
+      }
+    ],
+    "canvases": [
+      {
+        "id": "sky-blue-rayleigh",
+        "steps": [
+          {
+            "stepRef": "step-reason-2",
+            "reveal": [
+              [
+                "sunlight",
+                "air"
+              ],
+              [
+                "eye",
+                "t1"
+              ],
+              [
+                "r1",
+                "r2",
+                "t2"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-4",
+            "reveal": [
+              [
+                "blue"
+              ],
+              [
+                "t3",
+                "t4",
+                "t5"
+              ],
+              [
+                "r3",
+                "r4"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-5",
+            "reveal": [
+              [
+                "violet"
+              ],
+              [
+                "t6",
+                "t7",
+                "t10"
+              ],
+              [
+                "t8",
+                "t9"
+              ],
+              [
+                "r5",
+                "r6",
+                "ok5"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-6",
+            "reveal": [
+              [
+                "red"
+              ],
+              [
+                "t11",
+                "t12"
+              ],
+              [
+                "r7",
+                "r8",
+                "r9",
+                "t13",
+                "t14"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-conclusion",
+            "reveal": [
+              [
+                "sky",
+                "t15"
+              ],
+              [
+                "t16",
+                "t17",
+                "t18"
+              ],
+              [
+                "r12",
+                "t19"
+              ],
+              [
+                "r15",
+                "ok7"
+              ]
+            ]
+          }
+        ],
+        "visual": {
+          "columns": [
+            {
+              "id": "c-sun",
+              "title": "太阳光/直射光",
+              "entities": [
+                "sunlight",
+                "red"
+              ]
+            },
+            {
+              "id": "c-air",
+              "title": "大气",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c-scatter",
+              "title": "散射光",
+              "entities": [
+                "blue",
+                "violet"
+              ]
+            },
+            {
+              "id": "c-observer",
+              "title": "观察者",
+              "entities": [
+                "eye"
+              ]
+            },
+            {
+              "id": "c-result",
+              "title": "感知结果",
+              "entities": [
+                "sky"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sunlight",
+              "kind": "document",
+              "label": "太阳光",
+              "tone": "neutral"
+            },
+            {
+              "id": "red",
+              "kind": "document",
+              "label": "红光",
+              "tone": "success"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子",
+              "tone": "primary",
+              "members": [
+                "primary",
+                "primary",
+                "primary"
+              ]
+            },
+            {
+              "id": "blue",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "violet",
+              "kind": "document",
+              "label": "紫光",
+              "tone": "warn"
+            },
+            {
+              "id": "eye",
+              "kind": "person",
+              "label": "人眼",
+              "tone": "neutral"
+            },
+            {
+              "id": "sky",
+              "kind": "document",
+              "label": "天空呈蓝",
+              "tone": "success"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t1",
+              "entity": "air",
+              "text": "远小于波长",
+              "tone": "primary"
+            },
+            {
+              "id": "t2",
+              "entity": "eye",
+              "text": "接收散射光",
+              "tone": "success"
+            },
+            {
+              "id": "t3",
+              "entity": "air",
+              "text": "各向散射",
+              "tone": "primary"
+            },
+            {
+              "id": "t4",
+              "entity": "blue",
+              "text": "来自各方向",
+              "tone": "neutral"
+            },
+            {
+              "id": "t5",
+              "entity": "eye",
+              "text": "看到蓝色",
+              "tone": "success"
+            },
+            {
+              "id": "t6",
+              "entity": "violet",
+              "text": "太阳中较少",
+              "tone": "warn"
+            },
+            {
+              "id": "t7",
+              "entity": "violet",
+              "text": "部分被吸收",
+              "tone": "warn"
+            },
+            {
+              "id": "t8",
+              "entity": "blue",
+              "text": "感知更明显",
+              "tone": "success"
+            },
+            {
+              "id": "t9",
+              "entity": "eye",
+              "text": "综合为蓝色",
+              "tone": "success"
+            },
+            {
+              "id": "t10",
+              "entity": "violet",
+              "text": "人眼不敏感",
+              "tone": "warn"
+            },
+            {
+              "id": "t11",
+              "entity": "air",
+              "text": "路径更长",
+              "tone": "warn"
+            },
+            {
+              "id": "t12",
+              "entity": "red",
+              "text": "偏红橙",
+              "tone": "success"
+            },
+            {
+              "id": "t13",
+              "entity": "eye",
+              "text": "看到红橙",
+              "tone": "success"
+            },
+            {
+              "id": "t14",
+              "entity": "blue",
+              "text": "大量散射",
+              "tone": "warn"
+            },
+            {
+              "id": "t15",
+              "entity": "sunlight",
+              "text": "含各色光",
+              "tone": "neutral"
+            },
+            {
+              "id": "t16",
+              "entity": "air",
+              "text": "短波散射强",
+              "tone": "primary"
+            },
+            {
+              "id": "t17",
+              "entity": "violet",
+              "text": "较少且不敏感",
+              "tone": "warn"
+            },
+            {
+              "id": "t18",
+              "entity": "blue",
+              "text": "各向散射",
+              "tone": "success"
+            },
+            {
+              "id": "t19",
+              "entity": "sky",
+              "text": "天空呈蓝",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r1",
+              "from": "sunlight",
+              "to": "air",
+              "label": "穿过大气",
+              "tone": "neutral"
+            },
+            {
+              "id": "r2",
+              "from": "air",
+              "to": "eye",
+              "label": "散射蓝光",
+              "tone": "success"
+            },
+            {
+              "id": "r3",
+              "from": "air",
+              "to": "blue",
+              "label": "散射蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "r4",
+              "from": "blue",
+              "to": "eye",
+              "label": "进入眼睛",
+              "tone": "success"
+            },
+            {
+              "id": "r5",
+              "from": "violet",
+              "to": "eye",
+              "label": "感知弱",
+              "tone": "warn"
+            },
+            {
+              "id": "r6",
+              "from": "blue",
+              "to": "eye",
+              "label": "感知强",
+              "tone": "success"
+            },
+            {
+              "id": "r7",
+              "from": "air",
+              "to": "blue",
+              "label": "大量散射",
+              "tone": "warn"
+            },
+            {
+              "id": "r8",
+              "from": "red",
+              "to": "eye",
+              "label": "直射入眼",
+              "tone": "success"
+            },
+            {
+              "id": "r9",
+              "from": "blue",
+              "to": "eye",
+              "label": "难以到达",
+              "tone": "warn",
+              "blocked": true
+            },
+            {
+              "id": "r12",
+              "from": "air",
+              "to": "violet",
+              "label": "散射紫光",
+              "tone": "warn"
+            },
+            {
+              "id": "r15",
+              "from": "eye",
+              "to": "sky",
+              "label": "感知为蓝",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok5",
+              "entity": "blue",
+              "kind": "tick"
+            },
+            {
+              "id": "ok7",
+              "entity": "sky",
+              "kind": "tick"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "SCENARIO_CANVAS_FAILED",
+      "severity": "info",
+      "message": "画布合并失败，保留面板：AI SDK 请求超时（120000ms）"
+    }
+  ]
+}

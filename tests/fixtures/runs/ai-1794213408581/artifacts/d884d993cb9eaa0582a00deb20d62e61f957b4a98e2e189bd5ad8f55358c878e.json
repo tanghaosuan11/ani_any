@@ -1,0 +1,207 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794213408581",
+    "stageRunId": "c5fad806-eda6-4d35-8eec-97764142e965"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "3feb93c37e8ab297962e1c194300b2aa20da22f7161b2b1da1f2514574bf00da",
+      "storageKey": "source-bundle/3feb93c37e8ab297962e1c194300b2aa20da22f7161b2b1da1f2514574bf00da",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-3feb93c37e",
+    "concepts": [
+      {
+        "id": "c-pv",
+        "term": "现值（P）",
+        "definition": "发生在时间起点的资金金额，本题为年初借入的 1200 万元。",
+        "aliases": [
+          "本金",
+          "P"
+        ]
+      },
+      {
+        "id": "c-i",
+        "term": "利率（i）",
+        "definition": "按年复利的年利率 4%。",
+        "aliases": [
+          "折现率"
+        ]
+      },
+      {
+        "id": "c-n",
+        "term": "计息期数（n）",
+        "definition": "借款期限 5 年，按年复利计息共 5 期。",
+        "aliases": [
+          "期限"
+        ]
+      },
+      {
+        "id": "c-crf",
+        "term": "资金回收系数（A/P, i, n）",
+        "definition": "将现值一次折算为各期期末等额年金的系数，等于 i(1+i)^n/[(1+i)^n−1]。",
+        "aliases": [
+          "资本回收系数",
+          "等额系列资金回收系数"
+        ]
+      },
+      {
+        "id": "c-annuity",
+        "term": "等额本息偿还",
+        "definition": "在利率不变的前提下，每期期末偿还相同金额，该金额同时覆盖当期利息和部分本金，使第 n 期末余额为零。",
+        "aliases": [
+          "等额年金偿还",
+          "按揭式偿还"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "cl1",
+        "text": "本题属于已知现值 P=1200 万元、利率 i=4%、期数 n=5，求等额年金的资金回收问题。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-2"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl2",
+        "text": "每年年末等额偿还金额 A = P·i(1+i)^n/[(1+i)^n−1] = 1200×0.224627 ≈ 269.553 万元。",
+        "evidenceRefs": [
+          "opt-A"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "cl3",
+        "text": "B 的 288 = 1200/5 + 1200×4%，是按“等额还本 + 固定利息”的算法，忽略了利息随本金余额递减。",
+        "evidenceRefs": [
+          "opt-B"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "cl4",
+        "text": "C 的 291.997 = 1200×(1.04)^5/5，是先求终值再平均分摊的算法，忽略了资金时间价值。",
+        "evidenceRefs": [
+          "opt-C"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "使用公式",
+        "fromRef": "c-annuity",
+        "toRef": "c-crf"
+      },
+      {
+        "id": "r2",
+        "kind": "包含参数",
+        "fromRef": "c-crf",
+        "toRef": "c-pv"
+      },
+      {
+        "id": "r3",
+        "kind": "包含参数",
+        "fromRef": "c-crf",
+        "toRef": "c-i"
+      },
+      {
+        "id": "r4",
+        "kind": "包含参数",
+        "fromRef": "c-crf",
+        "toRef": "c-n"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "D 项 330.588 的具体错误来源（可能为系数查错或期数误用）未逐一验证，但不影响选 A。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "solve",
+      "contentKind": "computed",
+      "audience": {
+        "language": "zh",
+        "level": "职业资格/工程经济类考试"
+      },
+      "depth": "standard",
+      "requiredCapabilities": [
+        "资金时间价值公式计算",
+        "等额系列资金回收系数",
+        "选择题干扰项辨析"
+      ]
+    },
+    "conclusion": {
+      "answer": "A. 269.553",
+      "explanation": [
+        "这是等额本息（资金回收）问题：借款现值 P=1200 万元，年利率 i=4%，期数 n=5，要求每年年末等额年金 A。",
+        "资金回收公式：A = P·i(1+i)^n/[(1+i)^n−1]，即 A = P×(A/P, i, n)。",
+        "代入数据：(1.04)^5 = 1.2166529，A = 1200×[0.04×1.2166529/(1.2166529−1)] = 1200×0.224627 ≈ 269.553 万元。",
+        "B=288 是“每年还本 1200/5=240 + 固定利息 48”的算法，忽略了利息随余额递减，不符合等额本息；C=291.997 是把终值 1200×1.04^5 简单除以 5，属于无视资金时间价值的错误；D 为系数或期数误用所得，不能用等额偿还公式验证。"
+      ],
+      "confidence": "high"
+    },
+    "assessments": [
+      {
+        "spanId": "stem-1",
+        "verdict": "key",
+        "quote": "每年年末等额偿还本息",
+        "reason": "“等额、年末”决定了应使用资金回收系数（A/P,i,n）而非一次支付或等额本金公式。"
+      },
+      {
+        "spanId": "opt-A",
+        "verdict": "correct",
+        "quote": "269.553",
+        "reason": "1200×0.04×1.04^5/(1.04^5−1)=269.553，符合资金回收公式。"
+      },
+      {
+        "spanId": "opt-B",
+        "verdict": "incorrect",
+        "quote": "288.000",
+        "reason": "1200/5+1200×4% 把每年利息固定为 48 万元，与利息随余额递减的事实矛盾。"
+      },
+      {
+        "spanId": "opt-C",
+        "verdict": "incorrect",
+        "quote": "291.997",
+        "reason": "1200×1.04^5/5 是先算终值再平均分摊，属于未折现的错误算法。"
+      },
+      {
+        "spanId": "opt-D",
+        "verdict": "incorrect",
+        "quote": "330.588",
+        "reason": "该值无法由正确的资金回收系数得出，属于系数误用。"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "7f8c360bc6ea",
+      "inputHash": "3feb93c37e8ab297"
+    }
+  },
+  "diagnostics": []
+}

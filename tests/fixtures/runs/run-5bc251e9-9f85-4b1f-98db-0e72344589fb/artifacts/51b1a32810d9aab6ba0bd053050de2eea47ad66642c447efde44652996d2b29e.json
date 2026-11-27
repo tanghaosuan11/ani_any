@@ -1,0 +1,327 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "15",
+    "runId": "run-5bc251e9-9f85-4b1f-98db-0e72344589fb",
+    "stageRunId": "fb343c33-58b3-4c8a-8aea-16e8ad5d4efe"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "4ed973235073c4f6eee4369037774773f17308e4fa061662bbdc5557ccf627f3",
+      "storageKey": "source-bundle/4ed973235073c4f6eee4369037774773f17308e4fa061662bbdc5557ccf627f3",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-4ed9732350",
+    "concepts": [
+      {
+        "id": "c1",
+        "term": "锂离子电池",
+        "definition": "以锂离子在正负极间嵌入/脱出实现充放电的二次电池，常见正极有磷酸铁锂、三元（镍钴锰）等。",
+        "aliases": [
+          "锂电池",
+          "Li-ion"
+        ]
+      },
+      {
+        "id": "c2",
+        "term": "铅酸电池",
+        "definition": "以铅及其氧化物为电极、稀硫酸为电解液的二次电池，技术成熟、成本低。",
+        "aliases": [
+          "铅蓄电池"
+        ]
+      },
+      {
+        "id": "c3",
+        "term": "钠离子电池",
+        "definition": "工作原理与锂离子电池类似，但载流离子为钠离子，正极多用层状氧化物、普鲁士蓝或聚阴离子材料。",
+        "aliases": [
+          "钠电池",
+          "Na-ion"
+        ]
+      },
+      {
+        "id": "c4",
+        "term": "能量密度",
+        "definition": "单位质量或单位体积储存的能量（Wh/kg 或 Wh/L），直接决定续航与设备重量。",
+        "aliases": [
+          "比能量"
+        ]
+      },
+      {
+        "id": "c5",
+        "term": "循环寿命",
+        "definition": "电池在容量衰减到规定阈值前可完成的充放电循环次数。",
+        "aliases": [
+          "循环次数"
+        ]
+      },
+      {
+        "id": "c6",
+        "term": "度电成本",
+        "definition": "综合考虑初始购置价格与循环寿命后，每千瓦时储能摊到的成本。",
+        "aliases": [
+          "成本",
+          "全生命周期成本"
+        ]
+      },
+      {
+        "id": "c7",
+        "term": "安全性（热失控）",
+        "definition": "电池在滥用或内部故障下是否容易起火、爆炸；锂离子有机电解液体系存在热失控链式反应风险。",
+        "aliases": [
+          "热失控",
+          "本征安全"
+        ]
+      },
+      {
+        "id": "c8",
+        "term": "低温性能",
+        "definition": "低温环境下容量保持率与充放电能力，受电解液电导率与界面阻抗影响。",
+        "aliases": [
+          "低温容量保持率"
+        ]
+      },
+      {
+        "id": "c9",
+        "term": "资源丰度与供应链",
+        "definition": "关键原料（锂、钴、镍、铅、钠）的地壳丰度、产地集中度与产业链成熟度。",
+        "aliases": [
+          "资源约束",
+          "产业链成熟度"
+        ]
+      },
+      {
+        "id": "c10",
+        "term": "环保与回收",
+        "definition": "电池中重金属与电解液的环境风险，以及回收体系的完善程度与回收率。",
+        "aliases": [
+          "回收率"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "k1",
+        "text": "锂离子电池能量密度最高，约 150–250 Wh/kg（磷酸铁锂偏低、三元偏高）。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "k2",
+        "text": "铅酸电池能量密度最低，约 30–50 Wh/kg，体积和重量大。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "k3",
+        "text": "钠离子电池能量密度居中，约 100–160 Wh/kg，低于锂离子但高于铅酸。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "k4",
+        "text": "铅酸电池原料便宜、工艺成熟，初始购置成本最低，回收体系最完善。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "k5",
+        "text": "锂离子电池循环寿命最长，磷酸铁锂体系可达数千次。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "k6",
+        "text": "铅酸电池循环寿命最短，通常约 300–500 次深循环。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "k7",
+        "text": "钠离子电池低温性能通常优于磷酸铁锂，铅酸电池低温容量衰减最明显。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "k8",
+        "text": "锂离子电池使用有机电解液，存在热失控风险，需要 BMS 与热管理保护。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "k9",
+        "text": "钠资源丰度高，钠离子电池理论成本低且可用铝集流体，但当前产业链不成熟、实际成本优势尚未完全体现。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "k10",
+        "text": "铅酸电池含铅和硫酸电解液，存在环境与健康风险，但回收率高；钠离子电池支持零电压运输，运输更安全。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "k11",
+        "text": "三者没有绝对优劣，选型取决于能量密度、成本、寿命、低温与安全等场景需求的权衡。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "depends",
+        "fromRef": "c4",
+        "toRef": "c1"
+      },
+      {
+        "id": "r2",
+        "kind": "depends",
+        "fromRef": "c6",
+        "toRef": "c9"
+      },
+      {
+        "id": "r3",
+        "kind": "causes",
+        "fromRef": "c9",
+        "toRef": "c6"
+      },
+      {
+        "id": "r4",
+        "kind": "contains",
+        "fromRef": "c1",
+        "toRef": "c7"
+      },
+      {
+        "id": "r5",
+        "kind": "contrasts",
+        "fromRef": "c1",
+        "toRef": "c3"
+      },
+      {
+        "id": "r6",
+        "kind": "contrasts",
+        "fromRef": "c2",
+        "toRef": "c1"
+      },
+      {
+        "id": "r7",
+        "kind": "contrasts",
+        "fromRef": "c2",
+        "toRef": "c3"
+      },
+      {
+        "id": "r8",
+        "kind": "depends",
+        "fromRef": "c8",
+        "toRef": "c3"
+      },
+      {
+        "id": "r9",
+        "kind": "depends",
+        "fromRef": "c10",
+        "toRef": "c2"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "能量密度、循环次数等数值随具体材料体系（磷酸铁锂/三元/层状氧化物等）差异很大，文中给的是常见区间，非某一型号实测值。",
+        "severity": "info"
+      },
+      {
+        "id": "u2",
+        "note": "钠离子电池处于产业化早期，成本与寿命数据仍在快速变化，结论可能随时间改变。",
+        "severity": "warning"
+      },
+      {
+        "id": "u3",
+        "note": "本回答无法获取实时原料价格与产品报价，成本排序只是基于资源与工艺的一般性判断。",
+        "severity": "warning"
+      }
+    ],
+    "frame": {
+      "intent": "compare",
+      "contentKind": "comparative",
+      "audience": {
+        "language": "zh",
+        "level": "general"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "三者没有绝对最优，差别在于取舍：锂离子电池能量密度最高、循环寿命最长，但成本高且存在热失控风险；铅酸电池最便宜、最成熟、回收体系最完善，但能量密度低、寿命短、笨重且含铅；钠离子电池资源丰富、成本潜力大、低温与安全表现较好，但能量密度偏低、产业链尚不成熟。粗略排序：能量密度 锂 > 钠 > 铅酸；成本（低到高）铅酸 < 钠（潜力）< 锂；循环寿命 锂 > 钠 > 铅酸；低温性能 钠 > 锂（磷酸铁锂）> 铅酸。",
+      "explanation": [
+        "能量密度决定了同样重量/体积能装多少电：锂离子约 150–250 Wh/kg，钠离子约 100–160 Wh/kg，铅酸仅 30–50 Wh/kg，所以续航要求高的场景基本只能选锂（或钠的部分替代）。",
+        "成本与资源：铅酸原料便宜、工艺成熟，度电成本最低；锂受锂、钴、镍价格与资源分布影响，成本波动大；钠资源丰度高，理论成本低，但目前产量小、产业链不成熟，实际价格优势还没完全体现。",
+        "寿命：锂离子（尤其磷酸铁锂）循环次数可达数千次；钠离子居中（约两千至数千次，随体系而异）；铅酸通常只有 300–500 次深循环，频繁深放电会明显缩短寿命。",
+        "安全与环境：铅酸是水系电解液，本征不易起火，但铅和电解液有污染风险（好在回收率很高）；锂离子用有机电解液，存在热失控风险，必须配 BMS 与热管理；钠离子可用铝集流体、支持零电压运输，安全与运输便利性较好。",
+        "低温性能：钠离子在 -20℃ 左右容量保持率通常优于磷酸铁锂，铅酸低温容量衰减最明显。",
+        "因此选型看场景：电动自行车/启停/储能备电看铅酸的低成本；电动车、消费电子、长寿命储能看锂；大规模储能、低速车、极寒场景看钠的潜力。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "k1",
+          "k2",
+          "k3"
+        ],
+        [
+          "k4",
+          "k9"
+        ],
+        [
+          "k5",
+          "k6"
+        ],
+        [
+          "k8",
+          "k10"
+        ],
+        [
+          "k7"
+        ],
+        [
+          "k11"
+        ]
+      ],
+      "confidence": "medium"
+    },
+    "modelProvenance": {
+      "provider": "model.chat.recording",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "45929e566f2c",
+      "inputHash": "4ed973235073c4f6"
+    }
+  },
+  "diagnostics": []
+}

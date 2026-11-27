@@ -1,0 +1,38 @@
+{
+  "kind": "flow-plan",
+  "schemaVersion": "flow-plan/1",
+  "producer": {
+    "stageId": "flow-plan",
+    "contractVersion": "1",
+    "implementationVersion": "4",
+    "runId": "run-d6838720-121f-4d50-9522-0fc913fd9616",
+    "stageRunId": "44756d9f-d4f3-4d0b-8a7f-e818657a14c0"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "be6283a41f179261a64fa3722d347319a45bb748d751f2d016edf8bb234c5e49",
+      "storageKey": "content-model/be6283a41f179261a64fa3722d347319a45bb748d751f2d016edf8bb234c5e49",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "flow-plan/1",
+    "id": "fp-b9e02bdf2f",
+    "diagnostics": [
+      {
+        "code": "FLOW_SKIPPED",
+        "severity": "info",
+        "message": "没有推导 / 计算 / 操作流程，不画流程图"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "FLOW_SKIPPED",
+      "severity": "info",
+      "message": "没有推导 / 计算 / 操作流程，不画流程图"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "kind": "derivation-bundle",
+  "schemaVersion": "derivation-bundle/1",
+  "producer": {
+    "stageId": "derivation",
+    "contractVersion": "1",
+    "implementationVersion": "3",
+    "runId": "ai-1794315407418",
+    "stageRunId": "88bfb60c-af62-47a6-a906-bc49ffdf6d27"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "31a7927e83c366e81ca344eb7efa76fc813a37fbe9d61486c4de8f96a0119805",
+      "storageKey": "source-bundle/31a7927e83c366e81ca344eb7efa76fc813a37fbe9d61486c4de8f96a0119805",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "knowledge-pack",
+      "schemaVersion": "knowledge-pack/1",
+      "contentHash": "303a122d40fb9bdc4a00cff57fa4891e89008cd58965854e7de8afc7ecf46fe0",
+      "storageKey": "knowledge-pack/303a122d40fb9bdc4a00cff57fa4891e89008cd58965854e7de8afc7ecf46fe0",
+      "producerStageId": "knowledge"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "derivation-bundle/1",
+    "id": "db-6e490d574f",
+    "sections": [
+      {
+        "id": "sec-1",
+        "title": "刹车位移",
+        "steps": [
+          {
+            "latex": "0=v_0-at",
+            "say": "取初速度方向为正，汽车停下时速度为零，由速度公式可求停车时间。",
+            "claimRefs": [
+              "claim-1"
+            ]
+          },
+          {
+            "latex": "t_{\\rm stop}=\\frac{v_0}{a}",
+            "say": "由停下时速度为零的条件，解出停车时间。",
+            "claimRefs": [
+              "claim-2"
+            ]
+          },
+          {
+            "latex": "t_{\\rm stop}=5\\,\\mathrm{s}",
+            "say": "代入初速度和加速度大小，得到停车时间为五秒。",
+            "claimRefs": [
+              "claim-2"
+            ]
+          },
+          {
+            "latex": "6\\,\\mathrm{s}>t_{\\rm stop}",
+            "say": "题给六秒大于停车时间，说明汽车在六秒内已经停止，之后位移不再增加。",
+            "claimRefs": [
+              "claim-3"
+            ]
+          },
+          {
+            "latex": "x=\\frac{v_0^2}{2a}",
+            "say": "汽车停止前做匀减速直线运动，可用速度与位移的关系求刹车总位移。",
+            "claimRefs": [
+              "claim-4"
+            ]
+          },
+          {
+            "latex": "x=50\\,\\mathrm{m}",
+            "say": "代入数据计算，六秒内位移就是刹车总位移，结果为五十米。",
+            "claimRefs": [
+              "claim-4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "diagnostics": []
+}

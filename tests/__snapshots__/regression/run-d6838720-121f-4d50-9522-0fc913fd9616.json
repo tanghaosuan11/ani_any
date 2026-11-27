@@ -1,0 +1,377 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "narrative",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "太阳光由不同波长的可见光组成，含蓝光和红光等。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "大气氮、氧等分子远小于可见光波长，太阳光穿过时发生瑞利散射。"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "瑞利散射强度约与波长四次方成反比，短波蓝光散射远强于长波红光。"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "被大气分子散射的蓝光从各方向进入眼睛，故天空呈蓝色。"
+      },
+      {
+        "id": "step-reason-5",
+        "kind": "reason",
+        "refs": 0,
+        "description": "紫光散射也强，但太阳光谱中紫光较少、大气吸收部分，且人眼对紫光敏感度低，综合感知偏蓝。"
+      },
+      {
+        "id": "step-reason-6",
+        "kind": "reason",
+        "refs": 0,
+        "description": "日出日落时阳光穿过大气路径更长，蓝光被大量散射，直射光偏红橙。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "天空呈蓝色主要是大气对太阳光的瑞利散射造成的：氮、氧等气体分子对短波蓝光的散射远强于长波红光，使"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：瑞利散射、大气分子、波长 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "瑞利散射：粒子尺度远小于入射光波长时发生的弹性散射，散射强度近似与波长四次方成反比。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "大气分子：大气中的氮气、氧气等分子，其尺度远小于可见光波长。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "波长：光波相邻波峰之间的距离；可见光中蓝光波长较短，红光波长较长。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "太阳光由不同波长的可见光组成，含蓝光和红光等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "大气氮、氧等分子远小于可见光波长，太阳光穿过时发生瑞利散射。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "瑞利散射强度约与波长四次方成反比，短波蓝光散射远强于长波红光。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "被大气分子散射的蓝光从各方向进入眼睛，故天空呈蓝色。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-5",
+          "step": "step-reason-5",
+          "narration": "紫光散射也强，但太阳光谱中紫光较少、大气吸收部分，且人眼对紫光敏感度低，综合感知偏蓝。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-6",
+          "step": "step-reason-6",
+          "narration": "日出日落时阳光穿过大气路径更长，蓝光被大量散射，直射光偏红橙。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "天空呈蓝色主要是大气对太阳光的瑞利散射造成的：氮、氧等气体分子对短波蓝光的散射远强于长波红光，使",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "guided-practice"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 21
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 8
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "flow",
+        "nodes": [
+          "n-beat-step-reason-1:objects",
+          "n-beat-step-reason-3:objects",
+          "scenario-beat-step-reason-2:scenario@overlay",
+          "scenario-beat-step-reason-4:scenario@overlay",
+          "scenario-beat-step-reason-5:scenario@overlay",
+          "scenario-beat-step-reason-6:scenario@overlay",
+          "scenario-beat-step-conclusion:scenario@overlay"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1"
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 61
+          },
+          {
+            "id": "beat-step-reason-3"
+          },
+          {
+            "id": "beat-step-reason-4",
+            "partChanges": 68
+          },
+          {
+            "id": "beat-step-reason-5",
+            "partChanges": 77
+          },
+          {
+            "id": "beat-step-reason-6",
+            "partChanges": 85
+          },
+          {
+            "id": "beat-step-conclusion",
+            "partChanges": 95
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 87560,
+    "timeline": {
+      "show": 157,
+      "tween": 43,
+      "hide": 281,
+      "narration": 13
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "schemaVersion": "reveal/1",
+        "feature": "interaction.reveal",
+        "payload": {
+          "trigger": "ui:entry-beat-step-relations-1",
+          "targets": [
+            "ui:reference-beat-step-relations-1"
+          ],
+          "freezeAt": 31900,
+          "dim": {
+            "nodeIds": [
+              "scene:scene-1",
+              "scene:scene-2"
+            ],
+            "opacity": 0.3
+          },
+          "hitAreas": {
+            "trigger": {
+              "x": 27,
+              "y": 27,
+              "width": 67,
+              "height": 67,
+              "space": "screen"
+            },
+            "targets": [
+              {
+                "x": 320,
+                "y": 180,
+                "width": 1280,
+                "height": 720,
+                "space": "screen"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ii-beat-step-conclusion-match",
+        "kind": "match",
+        "schemaVersion": "match/1",
+        "feature": "interaction.match",
+        "payload": {
+          "items": [
+            {
+              "id": "c_sunlight",
+              "label": "太阳光"
+            },
+            {
+              "id": "c_atmosphere",
+              "label": "大气分子"
+            },
+            {
+              "id": "c_rayleigh",
+              "label": "瑞利散射"
+            },
+            {
+              "id": "c_wavelength",
+              "label": "波长"
+            }
+          ],
+          "targets": [
+            {
+              "id": "c_wavelength-definition",
+              "label": "光波相邻波峰之间的距离；可见光中蓝光波长较短，红光波长较长。"
+            },
+            {
+              "id": "c_rayleigh-definition",
+              "label": "粒子尺度远小于入射光波长时发生的弹性散射，散射强度近似与波长四次方成反比。"
+            },
+            {
+              "id": "c_atmosphere-definition",
+              "label": "大气中的氮气、氧气等分子，其尺度远小于可见光波长。"
+            },
+            {
+              "id": "c_sunlight-definition",
+              "label": "来自太阳的电磁辐射，包含不同波长的可见光，混合后通常呈白色。"
+            }
+          ],
+          "correct": {
+            "c_sunlight": "c_sunlight-definition",
+            "c_atmosphere": "c_atmosphere-definition",
+            "c_rayleigh": "c_rayleigh-definition",
+            "c_wavelength": "c_wavelength-definition"
+          },
+          "pauseAt": 87560,
+          "label": "配对概念与定义"
+        }
+      }
+    ],
+    "sha256": "3f5e618deec28928"
+  }
+}

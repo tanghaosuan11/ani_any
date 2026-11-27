@@ -1,0 +1,45 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794284223285",
+    "stageRunId": "7d2c8255-9ede-4a24-aa40-daf59eb604d8"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-2dc688c2f1",
+    "request": {
+      "question": "一个电源电压为 6V 的串联电路中有两个电阻，分别为 2Ω 和 4Ω，求电路中的电流和每个电阻两端的电压。",
+      "language": "zh"
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "一个电源电压为 6V 的串联电路中有两个电阻，分别为 2Ω 和 4Ω，求电路中的电流和每个电阻两端的电压。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 53
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "一个电源电压为 6V 的串联电路中有两个电阻，分别为 2Ω 和 4Ω，求电路中的电流和每个电阻两端的电压。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 53
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

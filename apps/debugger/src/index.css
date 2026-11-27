@@ -1,0 +1,147 @@
+@import "tailwindcss" source(none);
+@source ".";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.982 0.002 250);
+  --foreground: oklch(0.235 0.015 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.235 0.015 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.235 0.015 258);
+  --primary: oklch(0.545 0.185 258);
+  --primary-foreground: oklch(0.995 0 0);
+  --secondary: oklch(0.965 0.005 255);
+  --secondary-foreground: oklch(0.235 0.015 258);
+  --muted: oklch(0.965 0.005 255);
+  --muted-foreground: oklch(0.53 0.02 258);
+  --accent: oklch(0.955 0.012 255);
+  --accent-foreground: oklch(0.235 0.015 258);
+  --destructive: oklch(0.575 0.2 26);
+  --border: oklch(0.905 0.007 255);
+  --input: oklch(0.905 0.007 255);
+  --ring: oklch(0.62 0.16 258);
+}
+
+.dark {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.92 0.004 286.32);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.552 0.016 285.938);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-border-strong: oklch(1 0 0 / 20%);
+  --color-ok: oklch(0.78 0.15 155);
+  --color-warn: oklch(0.82 0.13 85);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---- JSON 树 ---- */
+.json-node {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.json-body {
+  margin-left: 12px;
+  border-left: 1px solid var(--color-border);
+  padding-left: 9px;
+}
+.json-key { color: #1d4ed8; }
+.json-shape { color: var(--color-muted-foreground); }
+.json-string { color: #15803d; }
+.json-number { color: #b45309; }
+.json-bool { color: #7e22ce; }
+.json-null { color: var(--color-muted-foreground); }
+.json-more { color: var(--color-muted-foreground); margin: 2px 0; }
+.json-focus-target {
+  border-radius: 4px;
+  background: oklch(0.62 0.14 250 / 0.16);
+  box-shadow: inset 0 0 0 1px oklch(0.7 0.12 250 / 0.45);
+}
+
+/* ---- 图（figure-plan / flow-plan） ---- */
+.debugger-graph { display: block; width: 100%; height: auto; max-height: 560px; }
+.graph-node rect { fill: var(--color-secondary); stroke: var(--color-border-strong); stroke-width: 1.4; }
+.graph-node text { fill: var(--color-foreground); font-size: 12px; }
+.graph-node.kind-wrong rect { fill: rgba(242, 119, 122, 0.14); stroke: #8a3a44; }
+.graph-node.kind-result rect { fill: rgba(88, 207, 141, 0.14); stroke: #2f6f4a; }
+.graph-node.kind-decision rect { fill: rgba(227, 179, 65, 0.14); stroke: #8a6a2f; }
+.graph-node.kind-given rect { fill: rgba(106, 169, 255, 0.14); stroke: #3a5a7a; }
+.graph-edge { fill: none; stroke: #5d6579; stroke-width: 1.4; }
+.graph-arrow { fill: #5d6579; }
+.graph-edge-label { fill: var(--color-muted-foreground); font-size: 11px; }
+
+/* ---- 情景面板 ---- */
+.scenario-entity.tone-primary { border-color: #3a5a7a; }
+.scenario-entity.tone-success { border-color: #2f6f4a; }
+.scenario-entity.tone-warn { border-color: #8a6a2f; }
+.scenario-entity.tone-error { border-color: #8a3a44; }
+.scenario-tag.tone-warn { color: #e3b341; border-color: #6f5a2f; }
+.scenario-tag.tone-error { color: #f2777a; border-color: #7a3a44; }
+
+/* ---- 播放器叠加层 ---- */
+.overlay-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.overlay-safe { fill: none; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+.overlay-cross { stroke: #e3b341; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.overlay-label { fill: #e3b341; font-size: 14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.overlay-box { fill: none; stroke: #6a9fd8; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.overlay-box.kind-rect { stroke: #6ad89f; }
+.overlay-box.kind-ellipse { stroke: #e3c48f; }
+.overlay-box.kind-text { stroke: #6ac8ff; }
+.overlay-box.kind-image { stroke: #d7a1ff; }
+.overlay-box.kind-path { stroke: #ff9aa8; }
+.overlay-hit { fill: rgba(255, 154, 168, 0.10); stroke: #ff9aa8; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.overlay-hit.target { fill: rgba(143, 227, 176, 0.10); stroke: #8fe3b0; }
+.overlay-select { fill: rgba(194, 65, 12, 0.08); stroke: #c2410c; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.overlay-hover { fill: none; stroke: #15803d; stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }

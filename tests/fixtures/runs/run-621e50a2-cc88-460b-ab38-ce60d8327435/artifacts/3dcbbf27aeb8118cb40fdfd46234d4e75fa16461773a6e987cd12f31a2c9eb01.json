@@ -1,0 +1,121 @@
+{
+  "kind": "flow-plan",
+  "schemaVersion": "flow-plan/1",
+  "producer": {
+    "stageId": "flow-plan",
+    "contractVersion": "1",
+    "implementationVersion": "4",
+    "runId": "run-621e50a2-cc88-460b-ab38-ce60d8327435",
+    "stageRunId": "c2c6336b-45f0-43f7-bade-37cec502dc87"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "8514fe66aa49dc75df17eddffa58d3af433399d54df73ca06ffc30e008be0049",
+      "storageKey": "content-model/8514fe66aa49dc75df17eddffa58d3af433399d54df73ca06ffc30e008be0049",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "flow-plan/1",
+    "id": "fp-2c45dc32c9",
+    "chart": {
+      "nodes": [
+        {
+          "id": "d1",
+          "kind": "given",
+          "text": "起点在隋",
+          "stepRef": "step-reason-1",
+          "icon": "prepare"
+        },
+        {
+          "id": "d2",
+          "kind": "step",
+          "text": "唐朝是完善期",
+          "stepRef": "step-reason-2",
+          "icon": "step"
+        },
+        {
+          "id": "d3",
+          "kind": "step",
+          "text": "宋朝是发展期",
+          "stepRef": "step-reason-3",
+          "icon": "step"
+        },
+        {
+          "id": "d4",
+          "kind": "step",
+          "text": "明清是僵化期",
+          "stepRef": "step-reason-4",
+          "icon": "step"
+        },
+        {
+          "id": "d5",
+          "kind": "step",
+          "text": "终点在清末",
+          "stepRef": "step-reason-5",
+          "icon": "step"
+        },
+        {
+          "id": "d6",
+          "kind": "result",
+          "text": "评价线索",
+          "stepRef": "step-reason-6",
+          "icon": "result"
+        }
+      ],
+      "edges": [
+        {
+          "id": "de1",
+          "from": "d1",
+          "to": "d2"
+        },
+        {
+          "id": "de2",
+          "from": "d2",
+          "to": "d3"
+        },
+        {
+          "id": "de3",
+          "from": "d3",
+          "to": "d4"
+        },
+        {
+          "id": "de4",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "id": "de5",
+          "from": "d5",
+          "to": "d6"
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "FLOW_SKIPPED",
+        "severity": "info",
+        "message": "未注入模型，跳过流程图"
+      },
+      {
+        "code": "FLOW_DETERMINISTIC",
+        "severity": "info",
+        "message": "模型没有给出可用流程图，用步骤短名生成确定性流程"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "FLOW_SKIPPED",
+      "severity": "info",
+      "message": "未注入模型，跳过流程图"
+    },
+    {
+      "code": "FLOW_DETERMINISTIC",
+      "severity": "info",
+      "message": "模型没有给出可用流程图，用步骤短名生成确定性流程"
+    }
+  ]
+}

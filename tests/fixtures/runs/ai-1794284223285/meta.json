@@ -1,0 +1,8 @@
+{
+  "runId": "ai-1794284223285",
+  "source": "player",
+  "question": "一个电源电压为 6V 的串联电路中有两个电阻，分别为 2Ω 和 4Ω，求电路中的电流和每个电阻两端的电压。",
+  "createdAt": "2026-11-10T04:17:03.285Z",
+  "status": "completed",
+  "domain": "circuit"
+}

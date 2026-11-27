@@ -1,0 +1,418 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:succeeded",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:succeeded",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "computed",
+    "material": [
+      "stem",
+      "opt-A",
+      "opt-B",
+      "opt-C",
+      "opt-D"
+    ],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-stem-1",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "“等额、年末”决定了应使用资金回收系数（A/P,i,n）而非一次支付或等额本金公式。"
+      },
+      {
+        "id": "step-opt-A",
+        "kind": "assessment",
+        "verdict": "correct",
+        "subject": "A",
+        "refs": 1,
+        "description": "1200×0.04×1.04^5/(1.04^5−1)=269.553，符合资金回收公式。"
+      },
+      {
+        "id": "step-opt-B",
+        "kind": "assessment",
+        "verdict": "incorrect",
+        "subject": "B",
+        "refs": 1,
+        "description": "1200/5+1200×4% 把每年利息固定为 48 万元，与利息随余额递减的事实矛盾。"
+      },
+      {
+        "id": "step-opt-C",
+        "kind": "assessment",
+        "verdict": "incorrect",
+        "subject": "C",
+        "refs": 1,
+        "description": "1200×1.04^5/5 是先算终值再平均分摊，属于未折现的错误算法。"
+      },
+      {
+        "id": "step-opt-D",
+        "kind": "assessment",
+        "verdict": "incorrect",
+        "subject": "D",
+        "refs": 1,
+        "description": "该值无法由正确的资金回收系数得出，属于系数误用。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "subject": "A. 269.553",
+        "refs": 0,
+        "description": "1200×0.04×1.04^5/(1.04^5−1)=269.553，符合资金回收公式。"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：等额本息偿还、资金回收系数（A/P, i, n）、现值（P） 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "等额本息偿还：在利率不变的前提下，每期期末偿还相同金额，该金额同时覆盖当期利息和部分本金，使第 ",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "资金回收系数（A/P, i, n）：将现值一次折算为各期期末等额年金的系数，等于 i(1+i)^",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "现值（P）：发生在时间起点的资金金额，本题为年初借入的 1200 万元。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-stem-1",
+          "step": "step-stem-1",
+          "narration": "关键条件：“等额、年末”决定了应使用资金回收系数（A/P,i,n）而非一次支付或等额本金公式。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "key"
+          ],
+          "interactions": [
+            "check-understanding"
+          ]
+        },
+        {
+          "id": "beat-step-opt-A",
+          "step": "step-opt-A",
+          "narration": "A 正确：1200×0.04×1.04^5/(1.04^5−1)=269.553，符合资金回收公",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "correct"
+          ]
+        },
+        {
+          "id": "beat-step-opt-B",
+          "step": "step-opt-B",
+          "narration": "B 错误：1200/5+1200×4% 把每年利息固定为 48 万元，与利息随余额递减的事实矛盾",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "error"
+          ]
+        },
+        {
+          "id": "beat-step-opt-C",
+          "step": "step-opt-C",
+          "narration": "C 错误：1200×1.04^5/5 是先算终值再平均分摊，属于未折现的错误算法。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "error"
+          ]
+        },
+        {
+          "id": "beat-step-opt-D",
+          "step": "step-opt-D",
+          "narration": "D 错误：该值无法由正确的资金回收系数得出，属于系数误用。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "error"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "答案：A. 269.553。1200×0.04×1.04^5/(1.04^5−1)=269.55",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "answer"
+          ],
+          "revisit": 2
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 19
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 6
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "board-scene-2:board@board",
+          "mark-beat-step-stem-1-0:annotation^stem@37-47",
+          "mark-beat-step-opt-A-0:annotation^opt-A@0-7",
+          "mark-beat-step-opt-B-0:annotation^opt-B@0-7",
+          "mark-beat-step-opt-C-0:annotation^opt-C@0-7",
+          "mark-beat-step-opt-D-0:annotation^opt-D@0-7",
+          "mark-beat-step-conclusion-0:annotation^opt-A@label",
+          "mark-beat-step-opt-A-0-glyph:annotation^opt-A@label",
+          "mark-beat-step-opt-B-0-glyph:annotation^opt-B@label",
+          "mark-beat-step-opt-C-0-glyph:annotation^opt-C@label",
+          "mark-beat-step-opt-D-0-glyph:annotation^opt-D@label"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-stem-1"
+          },
+          {
+            "id": "beat-step-opt-A"
+          },
+          {
+            "id": "beat-step-opt-B"
+          },
+          {
+            "id": "beat-step-opt-C"
+          },
+          {
+            "id": "beat-step-opt-D"
+          },
+          {
+            "id": "beat-step-conclusion",
+            "emphasis": [
+              "mark-beat-step-stem-1-0",
+              "mark-beat-step-opt-A-0"
+            ]
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 101200,
+    "timeline": {
+      "show": 28,
+      "tween": 47,
+      "hide": 19,
+      "narration": 11
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "schemaVersion": "reveal/1",
+        "feature": "interaction.reveal",
+        "payload": {
+          "trigger": "ui:entry-beat-step-relations-1",
+          "targets": [
+            "ui:reference-beat-step-relations-1"
+          ],
+          "freezeAt": 52360,
+          "dim": {
+            "nodeIds": [
+              "scene:scene-1",
+              "scene:scene-2"
+            ],
+            "opacity": 0.3
+          },
+          "hitAreas": {
+            "trigger": {
+              "x": 27,
+              "y": 27,
+              "width": 67,
+              "height": 67,
+              "space": "screen"
+            },
+            "targets": [
+              {
+                "x": 320,
+                "y": 180,
+                "width": 1280,
+                "height": 720,
+                "space": "screen"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ii-beat-step-stem-1-choice",
+        "kind": "choice",
+        "schemaVersion": "choice/1",
+        "feature": "interaction.choice",
+        "payload": {
+          "options": [
+            {
+              "id": "opt-A",
+              "correct": true,
+              "hitArea": {
+                "x": 132,
+                "y": 414.04,
+                "width": 227.52000000000004,
+                "height": 40.31999999999999,
+                "space": "world"
+              },
+              "states": {
+                "selected": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-A:selected",
+                "correct": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-A:correct",
+                "wrong": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-A:wrong"
+              }
+            },
+            {
+              "id": "opt-B",
+              "correct": false,
+              "hitArea": {
+                "x": 132,
+                "y": 499,
+                "width": 227.52000000000004,
+                "height": 40.32000000000005,
+                "space": "world"
+              },
+              "states": {
+                "selected": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-B:selected",
+                "correct": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-B:correct",
+                "wrong": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-B:wrong"
+              }
+            },
+            {
+              "id": "opt-C",
+              "correct": false,
+              "hitArea": {
+                "x": 132,
+                "y": 583.96,
+                "width": 227.52000000000004,
+                "height": 40.32000000000005,
+                "space": "world"
+              },
+              "states": {
+                "selected": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-C:selected",
+                "correct": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-C:correct",
+                "wrong": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-C:wrong"
+              }
+            },
+            {
+              "id": "opt-D",
+              "correct": false,
+              "hitArea": {
+                "x": 132,
+                "y": 668.9200000000001,
+                "width": 227.52000000000004,
+                "height": 40.32000000000005,
+                "space": "world"
+              },
+              "states": {
+                "selected": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-D:selected",
+                "correct": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-D:correct",
+                "wrong": "scene-2:__choice:ii-beat-step-stem-1-choice:opt-D:wrong"
+              }
+            }
+          ],
+          "correct": [
+            "opt-A"
+          ],
+          "multiple": false,
+          "pauseAt": 52360
+        }
+      }
+    ],
+    "sha256": "125a224dac014dce"
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "1",
+    "runId": "ai-1794225281350",
+    "stageRunId": "7d1a63ae-7386-45f1-9fe1-50fb7723f3c1"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+      "storageKey": "content-model/abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-abf3dd6ce3",
+    "panels": [
+      {
+        "stepRef": "step-stem-1",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "转轴",
+              "entities": [
+                "axis"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "小环",
+              "entities": [
+                "p"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "几何量",
+              "entities": [
+                "rho"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "axis",
+              "kind": "institution",
+              "label": "竖直转轴",
+              "tone": "neutral"
+            },
+            {
+              "id": "p",
+              "kind": "person",
+              "label": "小环 P",
+              "tone": "primary"
+            },
+            {
+              "id": "rho",
+              "kind": "document",
+              "label": "ρ=R sinθ",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "angle",
+              "entity": "p",
+              "text": "角 θ",
+              "tone": "neutral"
+            },
+            {
+              "id": "source",
+              "entity": "rho",
+              "text": "离心项来源",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "rel-axis-p",
+              "from": "axis",
+              "to": "p",
+              "label": "到轴距离",
+              "tone": "neutral"
+            },
+            {
+              "id": "rel-p-rho",
+              "from": "p",
+              "to": "rho",
+              "label": "给出 ρ",
+              "tone": "neutral"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "axis",
+            "p"
+          ],
+          [
+            "angle",
+            "rel-axis-p"
+          ],
+          [
+            "rho",
+            "rel-p-rho",
+            "source"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-1",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "重力项",
+              "entities": [
+                "grav"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "离心项",
+              "entities": [
+                "cent"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "有效势能",
+              "entities": [
+                "ueff"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "grav",
+              "kind": "document",
+              "label": "−mgR cosθ",
+              "tone": "neutral"
+            },
+            {
+              "id": "cent",
+              "kind": "document",
+              "label": "−½mΩ²R²sin²θ",
+              "tone": "neutral"
+            },
+            {
+              "id": "ueff",
+              "kind": "document",
+              "label": "U_eff(θ)",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-grav",
+              "from": "grav",
+              "to": "ueff",
+              "label": "相加",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-cent",
+              "from": "cent",
+              "to": "ueff",
+              "label": "相加",
+              "tone": "neutral"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "grav",
+            "cent"
+          ],
+          [
+            "ueff"
+          ],
+          [
+            "r-grav",
+            "r-cent"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-2",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "平衡条件",
+              "entities": [
+                "eq"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "恒有解",
+              "entities": [
+                "bot",
+                "top"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "额外解",
+              "entities": [
+                "side"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "eq",
+              "kind": "document",
+              "label": "sinθ(g−Ω²R cosθ)=0",
+              "tone": "primary"
+            },
+            {
+              "id": "bot",
+              "kind": "document",
+              "label": "θ=0",
+              "tone": "neutral"
+            },
+            {
+              "id": "top",
+              "kind": "document",
+              "label": "θ=π",
+              "tone": "neutral"
+            },
+            {
+              "id": "side",
+              "kind": "document",
+              "label": "±θ0",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "tag-side",
+              "entity": "side",
+              "text": "Ω≥Ω_c",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-bot",
+              "from": "eq",
+              "to": "bot",
+              "label": "sinθ=0",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-top",
+              "from": "eq",
+              "to": "top",
+              "label": "sinθ=0",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-side",
+              "from": "eq",
+              "to": "side",
+              "label": "额外解",
+              "tone": "primary"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "eq"
+          ],
+          [
+            "bot",
+            "top"
+          ],
+          [
+            "side",
+            "tag-side"
+          ],
+          [
+            "r-bot",
+            "r-top",
+            "r-side"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-3",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "最高点",
+              "entities": [
+                "top"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "底点低Ω",
+              "entities": [
+                "bot-low"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "底点高Ω",
+              "entities": [
+                "bot-high"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "侧向点",
+              "entities": [
+                "side"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "top",
+              "kind": "document",
+              "label": "θ=π",
+              "tone": "error"
+            },
+            {
+              "id": "bot-low",
+              "kind": "document",
+              "label": "θ=0",
+              "tone": "success"
+            },
+            {
+              "id": "bot-high",
+              "kind": "document",
+              "label": "θ=0",
+              "tone": "error"
+            },
+            {
+              "id": "side",
+              "kind": "document",
+              "label": "±θ0",
+              "tone": "success"
+            }
+          ],
+          "tags": [
+            {
+              "id": "tag-top",
+              "entity": "top",
+              "text": "恒不稳定",
+              "tone": "error"
+            },
+            {
+              "id": "tag-bot-low",
+              "entity": "bot-low",
+              "text": "Ω<Ωc 稳定",
+              "tone": "success"
+            },
+            {
+              "id": "tag-bot-high",
+              "entity": "bot-high",
+              "text": "Ω>Ωc 失稳",
+              "tone": "error"
+            },
+            {
+              "id": "tag-side",
+              "entity": "side",
+              "text": "Ω>Ωc 稳定",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "m-top",
+              "entity": "top",
+              "kind": "cross"
+            },
+            {
+              "id": "m-bot-low",
+              "entity": "bot-low",
+              "kind": "tick"
+            },
+            {
+              "id": "m-bot-high",
+              "entity": "bot-high",
+              "kind": "cross"
+            },
+            {
+              "id": "m-side",
+              "entity": "side",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "top",
+            "bot-low",
+            "bot-high",
+            "side"
+          ],
+          [
+            "tag-top",
+            "tag-bot-low",
+            "tag-bot-high",
+            "tag-side"
+          ],
+          [
+            "m-top",
+            "m-bot-low",
+            "m-bot-high",
+            "m-side"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-5",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "Ω<Ωc",
+              "entities": [
+                "b1"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "Ω=Ωc",
+              "entities": [
+                "crit"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "Ω>Ωc",
+              "entities": [
+                "b2",
+                "side",
+                "horiz"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "b1",
+              "kind": "document",
+              "label": "θ=0",
+              "tone": "success"
+            },
+            {
+              "id": "crit",
+              "kind": "document",
+              "label": "θ=0",
+              "tone": "warn"
+            },
+            {
+              "id": "b2",
+              "kind": "document",
+              "label": "θ=0",
+              "tone": "error"
+            },
+            {
+              "id": "side",
+              "kind": "document",
+              "label": "±θ0",
+              "tone": "success"
+            },
+            {
+              "id": "horiz",
+              "kind": "document",
+              "label": "水平直径",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t1",
+              "entity": "b1",
+              "text": "稳定",
+              "tone": "success"
+            },
+            {
+              "id": "t2",
+              "entity": "crit",
+              "text": "临界",
+              "tone": "warn"
+            },
+            {
+              "id": "t3",
+              "entity": "b2",
+              "text": "失稳",
+              "tone": "error"
+            },
+            {
+              "id": "t4",
+              "entity": "side",
+              "text": "稳定",
+              "tone": "success"
+            },
+            {
+              "id": "t5",
+              "entity": "horiz",
+              "text": "Ω→∞",
+              "tone": "neutral"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-bif",
+              "from": "crit",
+              "to": "side",
+              "label": "分岔",
+              "tone": "primary"
+            },
+            {
+              "id": "r-move",
+              "from": "side",
+              "to": "horiz",
+              "label": "趋于水平",
+              "tone": "primary"
+            }
+          ],
+          "marks": [
+            {
+              "id": "m1",
+              "entity": "b1",
+              "kind": "tick"
+            },
+            {
+              "id": "m2",
+              "entity": "b2",
+              "kind": "cross"
+            },
+            {
+              "id": "m3",
+              "entity": "side",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "b1",
+            "crit"
+          ],
+          [
+            "t1",
+            "t2",
+            "m1"
+          ],
+          [
+            "b2",
+            "side",
+            "t3",
+            "t4",
+            "m2",
+            "m3"
+          ],
+          [
+            "horiz",
+            "t5",
+            "r-bif",
+            "r-move"
+          ]
+        ]
+      }
+    ]
+  },
+  "diagnostics": []
+}

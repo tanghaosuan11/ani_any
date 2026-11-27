@@ -1,0 +1,23 @@
+{
+  "name": "@aniany/workflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./build": "./src/build.ts"
+  },
+  "dependencies": {
+    "@aniany/authoring": "workspace:*",
+    "@aniany/contracts": "workspace:*",
+    "@aniany/engine": "workspace:*",
+    "@aniany/horizontal": "workspace:*",
+    "@aniany/models": "workspace:*",
+    "@aniany/pipeline": "workspace:*",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@aniany/domains": "workspace:*"
+  }
+}

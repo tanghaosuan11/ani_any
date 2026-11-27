@@ -1,0 +1,115 @@
+{
+  "kind": "flow-plan",
+  "schemaVersion": "flow-plan/1",
+  "producer": {
+    "stageId": "flow-plan",
+    "contractVersion": "1",
+    "implementationVersion": "4",
+    "runId": "run-785847c0-a05a-46bc-9a48-7c1f5377a22d",
+    "stageRunId": "d75a13a9-c4df-44bd-bffa-f81fc1a88324"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "611777341e075d37c654d4a772c13500cd1b9d38b7f56d0effe058f2e7eacb04",
+      "storageKey": "content-model/611777341e075d37c654d4a772c13500cd1b9d38b7f56d0effe058f2e7eacb04",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "flow-plan/1",
+    "id": "fp-99e67df324",
+    "chart": {
+      "nodes": [
+        {
+          "id": "deck",
+          "kind": "given",
+          "text": "准备UNO牌组108张，分红黄绿蓝",
+          "detail": "含数字0~9、功能牌、4张变色与4张变色+4",
+          "stepRef": "step-reason-1",
+          "icon": "prepare"
+        },
+        {
+          "id": "deal",
+          "kind": "given",
+          "text": "洗牌后每人发7张，翻开顶牌作弃牌堆",
+          "detail": "功能/万能起始牌按牌面处理或重翻",
+          "stepRef": "step-reason-2",
+          "icon": "card"
+        },
+        {
+          "id": "match",
+          "kind": "decision",
+          "text": "有可出的牌吗？看颜色、数字或符号",
+          "detail": "万能牌可出并指定颜色，+4另有限制",
+          "stepRef": "step-reason-3",
+          "icon": "check"
+        },
+        {
+          "id": "play",
+          "kind": "step",
+          "text": "出匹配牌；功能牌按牌面生效",
+          "detail": "跳过/反转/+2；万能指定色；+4摸4并指定色",
+          "stepRef": "step-reason-3",
+          "icon": "step"
+        },
+        {
+          "id": "draw",
+          "kind": "step",
+          "text": "不能出就摸一张，能出可立即打出",
+          "detail": "否则轮到下家；摸完一般不能再出",
+          "stepRef": "step-reason-4",
+          "icon": "draw"
+        },
+        {
+          "id": "result",
+          "kind": "result",
+          "text": "剩1张喊UNO；出完按余牌计分",
+          "detail": "数字按面值、功能牌20分、万能牌50分",
+          "stepRef": "step-reason-6",
+          "icon": "result"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "deck",
+          "to": "deal",
+          "label": "牌组就绪"
+        },
+        {
+          "id": "e2",
+          "from": "deal",
+          "to": "match",
+          "label": "轮到出牌"
+        },
+        {
+          "id": "e3",
+          "from": "match",
+          "to": "play",
+          "label": "能出"
+        },
+        {
+          "id": "e4",
+          "from": "match",
+          "to": "draw",
+          "label": "不能出"
+        },
+        {
+          "id": "e5",
+          "from": "play",
+          "to": "result",
+          "label": "先出完手牌"
+        },
+        {
+          "id": "e6",
+          "from": "draw",
+          "to": "result",
+          "label": "直到有人出完"
+        }
+      ]
+    }
+  },
+  "diagnostics": []
+}

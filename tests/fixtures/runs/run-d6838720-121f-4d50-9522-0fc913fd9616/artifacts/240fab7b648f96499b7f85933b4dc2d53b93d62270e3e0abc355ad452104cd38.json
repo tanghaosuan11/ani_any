@@ -1,0 +1,48 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "3",
+    "runId": "run-d6838720-121f-4d50-9522-0fc913fd9616",
+    "stageRunId": "e9aac78c-9d55-4ac8-ad33-48ac34ac12ac"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-656d9a7199",
+    "request": {
+      "question": "为什么天空是蓝色的？",
+      "mode": "lesson",
+      "presentation": "visual",
+      "language": "zh",
+      "assets": []
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "为什么天空是蓝色的？",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 10
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "为什么天空是蓝色的？",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 10
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

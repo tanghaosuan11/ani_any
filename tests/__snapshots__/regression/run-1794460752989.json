@@ -1,0 +1,352 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "narrative",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "起点在隋代：隋文帝废九品中正、以分科考试选拔人才，隋炀帝大业元年设进士科，标志科举制正式形成。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "唐代是完善期：常科以进士、明经为主，进士科最受重视，武则天时增设殿试与武举，考试科目与层级趋于完"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "宋代是改革期：确立解试—省试—殿试三级考试，殿试成为常制，并用糊名（弥封）、誊录防弊，录取规模明"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "明清是定型与僵化期：乡试、会试、殿试层层递进，八股文成为固定文体，考试内容以四书五经及朱熹注为准"
+      },
+      {
+        "id": "step-reason-5",
+        "kind": "reason",
+        "refs": 0,
+        "description": "终点在清末：1905年（光绪三十一年）清廷废除科举，科举制退出历史舞台。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "科举制可按「隋创立—唐完善—宋改革—明清定型并走向僵化—清末废止」五个阶段梳理成时间轴：隋文帝以"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：科举制、进士科、八股文 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "科举制：中国古代通过分科考试公开选拔官员的制度，隋代创立，1905年废止。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "进士科：科举中最受重视的常科，隋炀帝大业元年始设，以诗赋、策论等取士。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "八股文：明清科举规定的固定文体，按破题、承题等八部分行文，明成化年间定型。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "起点在隋代：隋文帝废九品中正、以分科考试选拔人才，隋炀帝大业元年设进士科，标志科举制正式形成。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "唐代是完善期：常科以进士、明经为主，进士科最受重视，武则天时增设殿试与武举，考试科目与层级趋于完",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "宋代是改革期：确立解试—省试—殿试三级考试，殿试成为常制，并用糊名（弥封）、誊录防弊，录取规模明",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "明清是定型与僵化期：乡试、会试、殿试层层递进，八股文成为固定文体，考试内容以四书五经及朱熹注为准",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-5",
+          "step": "step-reason-5",
+          "narration": "终点在清末：1905年（光绪三十一年）清廷废除科举，科举制退出历史舞台。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "科举制可按「隋创立—唐完善—宋改革—明清定型并走向僵化—清末废止」五个阶段梳理成时间轴：隋文帝以",
+          "sentences": 5,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "guided-practice"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "flow",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 24
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 11
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "center",
+        "nodes": [
+          "timeline-scene-2:timeline"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1",
+            "partChanges": 6
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-3",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-4",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-5",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-conclusion"
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 113080,
+    "timeline": {
+      "show": 28,
+      "tween": 61,
+      "hide": 29,
+      "narration": 14
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "schemaVersion": "reveal/1",
+        "feature": "interaction.reveal",
+        "payload": {
+          "trigger": "ui:entry-beat-step-relations-1",
+          "targets": [
+            "ui:reference-beat-step-relations-1"
+          ],
+          "freezeAt": 38060,
+          "dim": {
+            "nodeIds": [
+              "scene:scene-1",
+              "scene:scene-2"
+            ],
+            "opacity": 0.3
+          },
+          "hitAreas": {
+            "trigger": {
+              "x": 27,
+              "y": 27,
+              "width": 67,
+              "height": 67,
+              "space": "screen"
+            },
+            "targets": [
+              {
+                "x": 320,
+                "y": 180,
+                "width": 1280,
+                "height": 720,
+                "space": "screen"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ii-beat-step-conclusion-match",
+        "kind": "match",
+        "schemaVersion": "match/1",
+        "feature": "interaction.match",
+        "payload": {
+          "items": [
+            {
+              "id": "keju",
+              "label": "科举制"
+            },
+            {
+              "id": "jinshi",
+              "label": "进士科"
+            },
+            {
+              "id": "jiupin",
+              "label": "九品中正制"
+            },
+            {
+              "id": "xiangshi",
+              "label": "乡试"
+            }
+          ],
+          "targets": [
+            {
+              "id": "xiangshi-definition",
+              "label": "明清科举的地方级考试，考中者称举人。"
+            },
+            {
+              "id": "jiupin-definition",
+              "label": "魏晋南北朝以门第评定人才的选官制度，科举制兴起后被取代。"
+            },
+            {
+              "id": "jinshi-definition",
+              "label": "科举中最受重视的常科，隋炀帝大业元年始设，以诗赋、策论等取士。"
+            },
+            {
+              "id": "keju-definition",
+              "label": "中国古代通过分科考试公开选拔官员的制度，隋代创立，1905年废止。"
+            }
+          ],
+          "correct": {
+            "keju": "keju-definition",
+            "jinshi": "jinshi-definition",
+            "jiupin": "jiupin-definition",
+            "xiangshi": "xiangshi-definition"
+          },
+          "pauseAt": 113080,
+          "label": "配对概念与定义"
+        }
+      }
+    ],
+    "sha256": "44377216f237c0c3"
+  }
+}

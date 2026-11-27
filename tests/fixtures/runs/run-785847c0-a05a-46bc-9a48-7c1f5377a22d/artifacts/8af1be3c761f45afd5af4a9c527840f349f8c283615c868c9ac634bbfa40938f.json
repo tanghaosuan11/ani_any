@@ -1,0 +1,48 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "3",
+    "runId": "run-785847c0-a05a-46bc-9a48-7c1f5377a22d",
+    "stageRunId": "2b4cb699-3de4-47df-a5e1-b4785b849b46"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-41d6985884",
+    "request": {
+      "question": "UNO 怎么玩？",
+      "mode": "lesson",
+      "presentation": "visual",
+      "language": "zh",
+      "assets": []
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "UNO 怎么玩？",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 8
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "UNO 怎么玩？",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 8
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

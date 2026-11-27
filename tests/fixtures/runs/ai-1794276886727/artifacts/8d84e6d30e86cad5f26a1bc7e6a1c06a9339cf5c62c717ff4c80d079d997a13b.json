@@ -1,0 +1,173 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "4",
+    "runId": "ai-1794276886727",
+    "stageRunId": "41a8407a-78a9-4fcf-b5f8-d317c0d8eed8"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "f66ebff80ccb74cf6ba5c629cfb4c159a1bbba0fb6422acf57b150fd72f1b8bc",
+      "storageKey": "source-bundle/f66ebff80ccb74cf6ba5c629cfb4c159a1bbba0fb6422acf57b150fd72f1b8bc",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-f66ebff80c",
+    "concepts": [
+      {
+        "id": "sunlight",
+        "term": "太阳光",
+        "definition": "来自太阳的电磁辐射，包含多种波长的可见光。",
+        "aliases": [
+          "白光",
+          "可见光"
+        ]
+      },
+      {
+        "id": "atmosphere_molecules",
+        "term": "大气分子",
+        "definition": "构成地球大气的微小分子，其尺度远小于可见光波长。",
+        "aliases": [
+          "空气分子"
+        ]
+      },
+      {
+        "id": "rayleigh_scattering",
+        "term": "瑞利散射",
+        "definition": "粒子尺度远小于入射光波长时发生的弹性散射，散射强度强烈依赖波长。",
+        "aliases": [
+          "分子散射"
+        ]
+      },
+      {
+        "id": "wavelength",
+        "term": "波长",
+        "definition": "光波相邻波峰之间的距离，不同颜色可见光对应不同波长。",
+        "aliases": []
+      },
+      {
+        "id": "blue_light",
+        "term": "蓝光",
+        "definition": "可见光中波长较短、靠近蓝端的部分。",
+        "aliases": []
+      },
+      {
+        "id": "sky_blue",
+        "term": "天空呈蓝色",
+        "definition": "观察者看到天空背景主要呈蓝色的现象。",
+        "aliases": [
+          "蓝天"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "太阳光包含多种波长的可见光，其中包括蓝光。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c2",
+        "text": "大气分子尺度远小于可见光波长，因此太阳光在大气中会发生瑞利散射。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c3",
+        "text": "瑞利散射强度近似与波长的四次方成反比。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c4",
+        "text": "蓝光波长较短，因此比红光等长波长光被大气分子散射得更强。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c5",
+        "text": "被散射到天空各方向的蓝光进入人眼，使天空背景呈现蓝色。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "contains",
+        "fromRef": "sunlight",
+        "toRef": "blue_light"
+      },
+      {
+        "id": "r2",
+        "kind": "causes",
+        "fromRef": "atmosphere_molecules",
+        "toRef": "rayleigh_scattering"
+      },
+      {
+        "id": "r3",
+        "kind": "depends",
+        "fromRef": "rayleigh_scattering",
+        "toRef": "wavelength"
+      },
+      {
+        "id": "r4",
+        "kind": "causes",
+        "fromRef": "rayleigh_scattering",
+        "toRef": "sky_blue"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "紫光波长更短、瑞利散射更强，但天空不显紫色还涉及人眼对紫光敏感度较低及大气吸收等因素，本回答未展开。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "why",
+      "domainPackId": "physics",
+      "contentKind": "narrative",
+      "audience": {
+        "language": "zh",
+        "level": "general"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "天空呈蓝色主要是因为大气分子对太阳光中短波长蓝光的瑞利散射远强于长波长光，散射到各方向的蓝光进入人眼。",
+      "explanation": [
+        "太阳光包含从红光到蓝紫光的连续可见光谱，并非单一颜色。",
+        "大气分子尺度远小于可见光波长，太阳光穿过大气时会发生瑞利散射。",
+        "瑞利散射强度近似与波长的四次方成反比，因此波长较短的蓝光比红光被散射得更强。",
+        "被大气分子散射到天空各个方向的蓝光进入观察者眼睛，使天空背景呈现蓝色。"
+      ],
+      "confidence": "high"
+    },
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "b270e4ffc01d",
+      "inputHash": "f66ebff80ccb74cf"
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "figure-plan-bundle",
+  "schemaVersion": "figure-plan-bundle/1",
+  "producer": {
+    "stageId": "figure-plan",
+    "contractVersion": "1",
+    "implementationVersion": "1",
+    "runId": "run-1794137561218",
+    "stageRunId": "952409e2-519e-40e1-8429-911a2b5d9d78"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "6edfd27d65acd1bf65d8292d773f661d741d0ceb4e3abd4a718ada66889e0eaa",
+      "storageKey": "source-bundle/6edfd27d65acd1bf65d8292d773f661d741d0ceb4e3abd4a718ada66889e0eaa",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "e83c224427027beb24220cbb4acaf88113ad0b33ab0f5fa095f05f0a8b521313",
+      "storageKey": "content-model/e83c224427027beb24220cbb4acaf88113ad0b33ab0f5fa095f05f0a8b521313",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "figure-plan-bundle/1",
+    "id": "figure-plan-fbf8b0d5e3",
+    "domain": "physics",
+    "plans": [],
+    "diagnostics": [
+      {
+        "code": "FIGURE_PLAN_SKIPPED",
+        "severity": "warning",
+        "message": "未注入 figureModel，跳过 FigurePlan 生成"
+      }
+    ]
+  },
+  "diagnostics": []
+}

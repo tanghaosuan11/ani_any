@@ -1,0 +1,41 @@
+{
+  "kind": "figure-plan-bundle",
+  "schemaVersion": "figure-plan-bundle/1",
+  "producer": {
+    "stageId": "figure-plan",
+    "contractVersion": "1",
+    "implementationVersion": "1",
+    "runId": "ai-1794225281350",
+    "stageRunId": "bcaac85e-f71c-45e5-9646-189dfda6e8f4"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+      "storageKey": "content-model/abf3dd6ce34c69901a841893fe4e4e1f1a68b513733bca1169447ed6f98dfde8",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "figure-plan-bundle/1",
+    "id": "figure-plan-1cd3feef50",
+    "domain": "classical_mechanics.rotating_frame",
+    "plans": [],
+    "diagnostics": [
+      {
+        "code": "FIGURE_PLAN_SKIPPED",
+        "severity": "warning",
+        "message": "未注入 figureModel，跳过 FigurePlan 生成"
+      }
+    ]
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,311 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "15",
+    "runId": "run-785847c0-a05a-46bc-9a48-7c1f5377a22d",
+    "stageRunId": "f76ad657-cdf8-4039-b6ee-879918c33c64"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "8af1be3c761f45afd5af4a9c527840f349f8c283615c868c9ac634bbfa40938f",
+      "storageKey": "source-bundle/8af1be3c761f45afd5af4a9c527840f349f8c283615c868c9ac634bbfa40938f",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-8af1be3c76",
+    "concepts": [
+      {
+        "id": "k1",
+        "term": "UNO 牌组",
+        "definition": "标准 108 张牌：四色（红黄绿蓝）数字牌与功能牌，外加万能牌与万能+4牌。",
+        "aliases": [
+          "UNO 牌",
+          "卡牌构成"
+        ]
+      },
+      {
+        "id": "k2",
+        "term": "出牌匹配原则",
+        "definition": "打出的牌须与弃牌堆顶牌颜色相同、数字相同或符号相同，或使用万能牌改变颜色。",
+        "aliases": [
+          "同色同数同符号",
+          "匹配规则"
+        ]
+      },
+      {
+        "id": "k3",
+        "term": "功能牌",
+        "definition": "跳过（Skip）、反转（Reverse）、+2（Draw Two）等改变回合顺序或迫使对手摸牌的牌。",
+        "aliases": [
+          "行动牌",
+          "action card"
+        ]
+      },
+      {
+        "id": "k4",
+        "term": "万能牌（Wild / Wild Draw Four）",
+        "definition": "可指定下一轮颜色的黑色牌，其中 +4 还使下家摸 4 张，并受“手中无同色牌才能出”的争议规则约束。",
+        "aliases": [
+          "变色牌",
+          "wild"
+        ]
+      },
+      {
+        "id": "k5",
+        "term": "喊 UNO",
+        "definition": "当出牌后手中仅剩 1 张时必须宣布“UNO”，否则被抓到罚摸 2 张。",
+        "aliases": [
+          "UNO 宣言"
+        ]
+      },
+      {
+        "id": "k6",
+        "term": "计分与获胜",
+        "definition": "一局结束后按其他玩家手中剩余牌计分，数字牌按面值、功能牌 20 分、万能牌 50 分，累计达到约定分数者获胜。",
+        "aliases": [
+          "结算",
+          "积分"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "标准 UNO 牌共 108 张，含红黄绿蓝四色数字牌与功能牌，以及 4 张 Wild 和 4 张 Wild Draw Four。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c2",
+        "text": "开局每人发 7 张牌，翻开牌堆顶一张作为弃牌堆起始牌，由起始玩家的下家开始出牌。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c3",
+        "text": "出牌须与弃牌堆顶牌颜色、数字或符号之一相同，万能牌可指定颜色。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c4",
+        "text": "无牌可出时摸一张，摸到的牌若可出可立即打出，否则轮到下家。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c5",
+        "text": "Skip 使下家跳过一回合，Reverse 反转出牌方向，+2 使下家摸两张并跳过回合，Wild Draw Four 使下家摸四张并由出牌者指定颜色。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c6",
+        "text": "手中只剩 1 张牌时必须喊“UNO”，未喊且被他人指出则罚摸 2 张。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c7",
+        "text": "有人出完手牌即本局结束，其他玩家按剩余牌计分，数字牌按面值、功能牌 20 分、万能牌 50 分，通常累计 500 分获胜。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c8",
+        "text": "用户询问的是 UNO 的玩法，属于规则学习类问题。",
+        "evidenceRefs": [
+          "stem",
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "contains",
+        "fromRef": "k1",
+        "toRef": "k3"
+      },
+      {
+        "id": "r2",
+        "kind": "contains",
+        "fromRef": "k1",
+        "toRef": "k4"
+      },
+      {
+        "id": "r3",
+        "kind": "depends",
+        "fromRef": "k2",
+        "toRef": "k1"
+      },
+      {
+        "id": "r4",
+        "kind": "sequence",
+        "fromRef": "k2",
+        "toRef": "k5"
+      },
+      {
+        "id": "r5",
+        "kind": "sequence",
+        "fromRef": "k5",
+        "toRef": "k6"
+      },
+      {
+        "id": "r6",
+        "kind": "causes",
+        "fromRef": "k5",
+        "toRef": "k6"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "各地 house rule 差异较多（如 +2 是否可叠加、+4 是否只能手中无同色牌时出、摸牌后能否立即出），需在开局前与同桌约定。",
+        "severity": "warning"
+      },
+      {
+        "id": "u2",
+        "note": "计分阈值（常见 500 分）与部分细节属官方说明与通行玩法，可能因版本或地区不同。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "explain",
+      "contentKind": "procedural",
+      "audience": {
+        "language": "zh",
+        "level": "beginner"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "UNO 是一款比谁先出完手牌的匹配类卡牌游戏：每人发 7 张牌，按顺序轮流出牌，出的牌必须与桌面弃牌堆顶牌颜色相同、数字相同或符号相同，也可以出万能牌；没有可出的牌就摸一张，摸到能出的可以立刻打出，否则轮到下家。手里只剩 1 张牌时必须喊“UNO”，忘了喊且被抓到要罚摸 2 张；先出完手牌者赢下该局并按剩余牌计分，通常先累计到 500 分者获胜。",
+      "explanation": [
+        "认识牌组：标准 UNO 牌共 108 张，分红、黄、绿、蓝四色；每色有数字 0~9 以及跳过（Skip）、反转（Reverse）、+2（Draw Two）等功能牌，另有 4 张变色牌（Wild）和 4 张变色+4（Wild Draw Four）。",
+        "开局：洗牌后每人发 7 张，其余牌作为牌堆；翻开牌堆顶一张作为弃牌堆的起始牌，若翻开的是功能牌或万能牌，通常按牌面效果处理或重新翻一张，之后由起始玩家的下家开始出牌。",
+        "出牌：轮到你时，打出的牌要与弃牌堆顶牌颜色相同、数字相同或符号相同；万能牌可以随时出并指定颜色（+4 除外，它有额外限制）。",
+        "摸牌与过牌：没有可出的牌就摸一张，摸到的牌若符合条件可以立即打出，否则保留并轮到下家；部分玩法允许即使有牌可出也选择摸牌，但摸完一般不能再出。",
+        "功能牌效果：跳过使下家失去一回合；反转改变出牌方向（两人局中相当于跳过）；+2 让下家摸 2 张并失去回合；Wild 指定新颜色；Wild Draw Four 让下家摸 4 张并指定颜色。",
+        "喊 UNO 与结算：出到只剩 1 张牌时必须喊“UNO”，未喊且被其他玩家指出则罚摸 2 张；有人出完手牌即本局结束，其他人按手中牌计分（数字牌按面值，功能牌 20 分，万能牌 50 分），累计到约定分数（常见 500 分）者获胜。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "c1"
+        ],
+        [
+          "c2"
+        ],
+        [
+          "c3"
+        ],
+        [
+          "c4"
+        ],
+        [
+          "c5"
+        ],
+        [
+          "c6",
+          "c7"
+        ]
+      ],
+      "confidence": "medium"
+    },
+    "explanationUnits": [
+      {
+        "id": "u1",
+        "text": "牌组：标准UNO共108张，分红黄绿蓝四色，每色有数字0~9和跳过、反转、+2等功能牌，另有4张变色牌和4张变色+4。",
+        "claimRefs": [
+          "c1"
+        ],
+        "relationRefs": [],
+        "role": "definition"
+      },
+      {
+        "id": "u2",
+        "text": "开局：洗牌后每人发7张，其余作牌堆；翻开顶牌作弃牌堆起始牌，若为功能牌或万能牌通常按牌面处理或重翻，之后由起始玩家下家出牌。",
+        "claimRefs": [
+          "c2"
+        ],
+        "relationRefs": [],
+        "role": "mechanism"
+      },
+      {
+        "id": "u3",
+        "text": "出牌：须与弃牌堆顶牌颜色、数字或符号之一相同；万能牌可随时出并指定颜色，+4另有额外限制。",
+        "claimRefs": [
+          "c3"
+        ],
+        "relationRefs": [],
+        "role": "mechanism"
+      },
+      {
+        "id": "u4",
+        "text": "摸牌与过牌：无牌可出就摸一张，摸到可出可立即打出，否则轮到下家；部分玩法允许有牌也摸，但摸完一般不能再出。",
+        "claimRefs": [
+          "c4"
+        ],
+        "relationRefs": [],
+        "role": "mechanism"
+      },
+      {
+        "id": "u5",
+        "text": "功能牌：跳过使下家失去一回合；反转改变方向（两人局相当于跳过）；+2让下家摸2张并失去回合；Wild指定新颜色；Wild Draw Four让下家摸4张并指定颜色。",
+        "claimRefs": [
+          "c5"
+        ],
+        "relationRefs": [],
+        "role": "mechanism"
+      },
+      {
+        "id": "u6",
+        "text": "喊UNO与结算：只剩1张必须喊“UNO”，未喊且被指出罚摸2张；有人出完即结束，其他人按手中牌计分：数字按面值、功能牌20分、万能牌50分，累计到约定分数（常见500分）者胜。",
+        "claimRefs": [
+          "c6",
+          "c7"
+        ],
+        "relationRefs": [],
+        "role": "conclusion"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.recording",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "45929e566f2c",
+      "explanationUnitsPromptVersion": "a1/4",
+      "inputHash": "8af1be3c761f45af"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "KNOWLEDGE_CONFIDENCE_CAPPED",
+      "severity": "info",
+      "message": "存在 warning 级不确定项，结论置信度从 high 降为 medium"
+    }
+  ]
+}

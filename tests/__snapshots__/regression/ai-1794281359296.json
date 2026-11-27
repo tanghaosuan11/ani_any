@@ -1,0 +1,838 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "computed",
+    "material": [
+      "stem"
+    ],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-given",
+        "kind": "given",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-sec-1-1",
+        "kind": "derivation",
+        "formula": "U(\\theta)=-mgR\\cos\\theta-\\frac12m\\Omega^2R^2\\sin^2\\theta",
+        "refs": 0,
+        "description": "在随圆环转动的参考系中，写出小环的有效势能，其中包含重力项和离心项。"
+      },
+      {
+        "id": "step-sec-1-2",
+        "kind": "derivation",
+        "formula": "\\frac{dU}{d\\theta}=mR\\sin\\theta(g-\\Omega^2R\\cos\\theta)",
+        "refs": 0,
+        "description": "对圆心角求一阶导数，用来寻找相对平衡位置。"
+      },
+      {
+        "id": "step-sec-1-3",
+        "kind": "derivation",
+        "formula": "mR\\sin\\theta(g-\\Omega^2R\\cos\\theta)=0",
+        "refs": 0,
+        "description": "相对平衡要求有效势能的一阶导数为零，于是得到平衡条件。"
+      },
+      {
+        "id": "step-sec-1-4",
+        "kind": "derivation",
+        "formula": "\\sin\\theta=0",
+        "refs": 0,
+        "description": "平衡条件中正弦为零的一支对应最低点和最高点两个位置。"
+      },
+      {
+        "id": "step-sec-1-5",
+        "kind": "derivation",
+        "formula": "\\cos\\theta=\\frac{g}{\\Omega^2R}",
+        "refs": 0,
+        "description": "当角速度超过临界值时，余弦条件还给出两个关于竖直轴对称的斜位平衡位置。"
+      },
+      {
+        "id": "step-sec-1-6",
+        "kind": "derivation",
+        "formula": "\\Omega_c=\\sqrt{\\frac{g}{R}}",
+        "refs": 0,
+        "description": "出现两个斜位平衡的临界角速度由重力与离心作用匹配得到。"
+      },
+      {
+        "id": "step-sec-2-1",
+        "kind": "derivation",
+        "formula": "U''(\\theta)=mR[g\\cos\\theta-\\Omega^2R\\cos(2\\theta)]",
+        "refs": 0,
+        "description": "求有效势能的二阶导数，用它的正负判断各平衡位置的稳定性。"
+      },
+      {
+        "id": "step-sec-2-2",
+        "kind": "derivation",
+        "formula": "U''(0)=mR(g-\\Omega^2R)",
+        "refs": 0,
+        "description": "在最低点代入后，低速时为正而稳定，超过临界后转负而失稳。"
+      },
+      {
+        "id": "step-sec-2-3",
+        "kind": "derivation",
+        "formula": "U''(\\pi)=-mR(g+\\Omega^2R)",
+        "refs": 0,
+        "description": "在最高点代入后恒为负，因此始终不稳定。"
+      },
+      {
+        "id": "step-sec-2-4",
+        "kind": "derivation",
+        "formula": "U''(\\theta_0)=mR^2\\left(\\Omega^2-\\frac{g^2}{\\Omega^2R^2}\\right)",
+        "refs": 0,
+        "description": "在两个斜位平衡位置代入后，超过临界时为正，因此它们是稳定的。"
+      },
+      {
+        "id": "step-sec-2-5",
+        "kind": "derivation",
+        "formula": "U^{(4)}(0)=mR(4\\Omega^2R-g)",
+        "refs": 0,
+        "description": "临界时最低点的二阶判据失效，但四阶量仍为正，所以它是四阶极小。"
+      },
+      {
+        "id": "step-sec-3-1",
+        "kind": "derivation",
+        "formula": "mR^2\\ddot{\\delta\\theta}+U''(\\theta_{\\rm eq})\\delta\\theta=0",
+        "refs": 0,
+        "description": "在稳定平衡位置附近令圆心角有小偏离，把运动方程线性化。"
+      },
+      {
+        "id": "step-sec-3-2",
+        "kind": "derivation",
+        "formula": "\\omega^2=\\frac{U''(\\theta_{\\rm eq})}{mR^2}",
+        "refs": 0,
+        "description": "线性化后，小振动角频率的平方由二阶导数除以转动惯量对应量给出。"
+      },
+      {
+        "id": "step-sec-3-3",
+        "kind": "derivation",
+        "formula": "\\omega^2=\\frac{g}{R}-\\Omega^2",
+        "refs": 0,
+        "description": "在最低点稳定时，角频率平方等于重力项与离心项之差。"
+      },
+      {
+        "id": "step-sec-3-4",
+        "kind": "derivation",
+        "formula": "\\omega=\\sqrt{\\frac{g}{R}-\\Omega^2}",
+        "refs": 0,
+        "description": "取正平方根，得到低速时最低点附近的小振动角频率。"
+      },
+      {
+        "id": "step-sec-3-5",
+        "kind": "derivation",
+        "formula": "\\omega^2=\\Omega^2-\\frac{g^2}{\\Omega^2R^2}",
+        "refs": 0,
+        "description": "在两个稳定斜位附近，角频率平方由角速度项与重力修正项之差给出。"
+      },
+      {
+        "id": "step-sec-3-6",
+        "kind": "derivation",
+        "formula": "\\omega=\\sqrt{\\Omega^2-\\frac{g^2}{\\Omega^2R^2}}",
+        "refs": 0,
+        "description": "取正平方根，得到高速时斜位附近的小振动角频率；这个角频率也可写成角速度与斜位偏角正弦的乘积。"
+      },
+      {
+        "id": "step-sec-4-1",
+        "kind": "derivation",
+        "formula": "\\theta=0",
+        "refs": 0,
+        "description": "角速度从零开始缓慢增大时，小环先在最低点保持稳定。"
+      },
+      {
+        "id": "step-sec-4-2",
+        "kind": "derivation",
+        "formula": "\\Omega_c=\\sqrt{\\frac{g}{R}}",
+        "refs": 0,
+        "description": "临界角速度由重力与离心作用的平衡条件给出。"
+      },
+      {
+        "id": "step-sec-4-3",
+        "kind": "derivation",
+        "formula": "\\Omega>\\Omega_c",
+        "refs": 0,
+        "description": "超过临界角速度后，最低点失稳。"
+      },
+      {
+        "id": "step-sec-4-4",
+        "kind": "derivation",
+        "formula": "\\theta=\\pm\\arccos\\frac{g}{\\Omega^2R}",
+        "refs": 0,
+        "description": "与此同时，两个关于竖直轴对称的斜位平衡位置出现并成为稳定位置。"
+      },
+      {
+        "id": "step-sec-4-5",
+        "kind": "derivation",
+        "formula": "\\lim_{\\Omega\\to\\Omega_c^+}\\arccos\\frac{g}{\\Omega^2R}=0",
+        "refs": 0,
+        "description": "在临界点右侧，这两个斜位从最低点连续分岔出来，属于超临界叉式分岔。"
+      },
+      {
+        "id": "step-sec-4-6",
+        "kind": "derivation",
+        "formula": "\\lim_{\\Omega\\to\\infty}\\arccos\\frac{g}{\\Omega^2R}=\\frac{\\pi}{2}",
+        "refs": 0,
+        "description": "角速度继续增大时，两个稳定位置逐渐接近水平直径，斜位角趋近九十度。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "取 Ω_c=√(g/R)。平衡位置为 θ=0、θ=π；当 Ω>Ω_c 时另有 θ=±θ0，其中 "
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-given",
+          "step": "step-given",
+          "narration": "先看题目。本题要求：平衡位置、稳定性判定、小振动频率、临界与分岔。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "reveal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：有效势能、重力势能、离心势能 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "有效势能：在转动参考系中把离心惯性力并入势能后得到的等效势能，用于判断相对平衡与稳定性。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "重力势能：取圆心为零点时，小环的重力势能为 -mgR cosθ。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "离心势能：转动参考系中离心惯性力对应的势能为 -1/2 mΩ²ρ²，其中 ρ 为到转轴的距离。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-1-1",
+          "step": "step-sec-1-1",
+          "narration": "在随圆环转动的参考系中，写出小环的有效势能，其中包含重力项和离心项。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-2",
+          "step": "step-sec-1-2",
+          "narration": "对圆心角求一阶导数，用来寻找相对平衡位置。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-3",
+          "step": "step-sec-1-3",
+          "narration": "相对平衡要求有效势能的一阶导数为零，于是得到平衡条件。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-4",
+          "step": "step-sec-1-4",
+          "narration": "平衡条件中正弦为零的一支对应最低点和最高点两个位置。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-5",
+          "step": "step-sec-1-5",
+          "narration": "当角速度超过临界值时，余弦条件还给出两个关于竖直轴对称的斜位平衡位置。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-6",
+          "step": "step-sec-1-6",
+          "narration": "出现两个斜位平衡的临界角速度由重力与离心作用匹配得到。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-2-1",
+          "step": "step-sec-2-1",
+          "narration": "求有效势能的二阶导数，用它的正负判断各平衡位置的稳定性。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-2-2",
+          "step": "step-sec-2-2",
+          "narration": "在最低点代入后，低速时为正而稳定，超过临界后转负而失稳。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-2-3",
+          "step": "step-sec-2-3",
+          "narration": "在最高点代入后恒为负，因此始终不稳定。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-2-4",
+          "step": "step-sec-2-4",
+          "narration": "在两个斜位平衡位置代入后，超过临界时为正，因此它们是稳定的。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-2-5",
+          "step": "step-sec-2-5",
+          "narration": "临界时最低点的二阶判据失效，但四阶量仍为正，所以它是四阶极小。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-5",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-3-1",
+          "step": "step-sec-3-1",
+          "narration": "在稳定平衡位置附近令圆心角有小偏离，把运动方程线性化。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-3-2",
+          "step": "step-sec-3-2",
+          "narration": "线性化后，小振动角频率的平方由二阶导数除以转动惯量对应量给出。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-3-3",
+          "step": "step-sec-3-3",
+          "narration": "在最低点稳定时，角频率平方等于重力项与离心项之差。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-3-4",
+          "step": "step-sec-3-4",
+          "narration": "取正平方根，得到低速时最低点附近的小振动角频率。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-3-5",
+          "step": "step-sec-3-5",
+          "narration": "在两个稳定斜位附近，角频率平方由角速度项与重力修正项之差给出。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-3-6",
+          "step": "step-sec-3-6",
+          "narration": "取正平方根，得到高速时斜位附近的小振动角频率；这个角频率也可写成角速度与斜位偏角正弦的乘积。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-6",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-4-1",
+          "step": "step-sec-4-1",
+          "narration": "角速度从零开始缓慢增大时，小环先在最低点保持稳定。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-4-2",
+          "step": "step-sec-4-2",
+          "narration": "临界角速度由重力与离心作用的平衡条件给出。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-4-3",
+          "step": "step-sec-4-3",
+          "narration": "超过临界角速度后，最低点失稳。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-4-4",
+          "step": "step-sec-4-4",
+          "narration": "与此同时，两个关于竖直轴对称的斜位平衡位置出现并成为稳定位置。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-4-5",
+          "step": "step-sec-4-5",
+          "narration": "在临界点右侧，这两个斜位从最低点连续分岔出来，属于超临界叉式分岔。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-4-6",
+          "step": "step-sec-4-6",
+          "narration": "角速度继续增大时，两个稳定位置逐渐接近水平直径，斜位角趋近九十度。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-7",
+      "role": "summarize",
+      "beats": [
+        {
+          "id": "beat-step-conclusion-1",
+          "step": "step-conclusion",
+          "narration": "最后回顾各问的结论。出现两个斜位平衡的临界角速度由重力与离心作用匹配得到。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion-2",
+          "step": "step-conclusion",
+          "narration": "临界时最低点的二阶判据失效，但四阶量仍为正，所以它是四阶极小。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion-3",
+          "step": "step-conclusion",
+          "narration": "取正平方根，得到高速时斜位附近的小振动角频率；这个角频率也可写成角速度与斜位偏角正弦的乘积。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion-4",
+          "step": "step-conclusion",
+          "narration": "角速度继续增大时，两个稳定位置逐渐接近水平直径，斜位角趋近九十度。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "board-scene-1:board@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-given"
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "reference-scene-2:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 24
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 11
+          }
+        ]
+      },
+      {
+        "id": "scene-3",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-3:text@title",
+          "n-beat-step-sec-1-1:equation",
+          "n-beat-step-sec-1-2:equation",
+          "n-beat-step-sec-1-3:equation",
+          "n-beat-step-sec-1-4:equation",
+          "n-beat-step-sec-1-5:equation",
+          "n-beat-step-sec-1-6:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-1-1"
+          },
+          {
+            "id": "beat-step-sec-1-2"
+          },
+          {
+            "id": "beat-step-sec-1-3"
+          },
+          {
+            "id": "beat-step-sec-1-4"
+          },
+          {
+            "id": "beat-step-sec-1-5"
+          },
+          {
+            "id": "beat-step-sec-1-6"
+          }
+        ]
+      },
+      {
+        "id": "scene-4",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-4:text@title",
+          "n-beat-step-sec-2-1:equation",
+          "n-beat-step-sec-2-2:equation",
+          "n-beat-step-sec-2-3:equation",
+          "n-beat-step-sec-2-4:equation",
+          "n-beat-step-sec-2-5:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-2-1"
+          },
+          {
+            "id": "beat-step-sec-2-2"
+          },
+          {
+            "id": "beat-step-sec-2-3"
+          },
+          {
+            "id": "beat-step-sec-2-4"
+          },
+          {
+            "id": "beat-step-sec-2-5"
+          }
+        ]
+      },
+      {
+        "id": "scene-5",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-5:text@title",
+          "n-beat-step-sec-3-1:equation",
+          "n-beat-step-sec-3-2:equation",
+          "n-beat-step-sec-3-3:equation",
+          "n-beat-step-sec-3-4:equation",
+          "n-beat-step-sec-3-5:equation",
+          "n-beat-step-sec-3-6:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-3-1"
+          },
+          {
+            "id": "beat-step-sec-3-2"
+          },
+          {
+            "id": "beat-step-sec-3-3"
+          },
+          {
+            "id": "beat-step-sec-3-4"
+          },
+          {
+            "id": "beat-step-sec-3-5"
+          },
+          {
+            "id": "beat-step-sec-3-6"
+          }
+        ]
+      },
+      {
+        "id": "scene-6",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-6:text@title",
+          "n-beat-step-sec-4-1:equation",
+          "n-beat-step-sec-4-2:equation",
+          "n-beat-step-sec-4-3:equation",
+          "n-beat-step-sec-4-4:equation",
+          "n-beat-step-sec-4-5:equation",
+          "n-beat-step-sec-4-6:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-4-1"
+          },
+          {
+            "id": "beat-step-sec-4-2"
+          },
+          {
+            "id": "beat-step-sec-4-3"
+          },
+          {
+            "id": "beat-step-sec-4-4"
+          },
+          {
+            "id": "beat-step-sec-4-5"
+          },
+          {
+            "id": "beat-step-sec-4-6"
+          }
+        ]
+      },
+      {
+        "id": "scene-7",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-7:text@title",
+          "n-beat-step-conclusion-1:equation",
+          "n-beat-step-conclusion-2:equation",
+          "n-beat-step-conclusion-3:equation",
+          "n-beat-step-conclusion-4:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-conclusion-1"
+          },
+          {
+            "id": "beat-step-conclusion-2"
+          },
+          {
+            "id": "beat-step-conclusion-3"
+          },
+          {
+            "id": "beat-step-conclusion-4"
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "material-beat-step-given:board",
+      "entry-beat-step-given:entry",
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 206800,
+    "timeline": {
+      "show": 229,
+      "narration": 36,
+      "hide": 30,
+      "tween": 67,
+      "move": 48
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-given-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-given",
+        "targets": [
+          "ui:material-beat-step-given"
+        ],
+        "freezeAt": 12100,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2",
+            "scene:scene-3",
+            "scene:scene-4",
+            "scene:scene-5",
+            "scene:scene-6",
+            "scene:scene-7"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 321,
+              "y": 241,
+              "width": 1279,
+              "height": 598,
+              "space": "screen"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 45760,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2",
+            "scene:scene-3",
+            "scene:scene-4",
+            "scene:scene-5",
+            "scene:scene-6",
+            "scene:scene-7"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 121,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "a14ddc068e3d6533"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "3",
+    "runId": "ai-1794230168045",
+    "stageRunId": "66b0a467-2dbd-4626-a18b-6d732be07e36"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-1431a2373d",
+    "concepts": [
+      {
+        "id": "bead_on_rotating_hoop",
+        "term": "光滑旋转圆环上的小环",
+        "definition": "质量 m 的小环 P 套在半径 R 的光滑圆环上，可沿环无摩擦滑动；圆环所在平面绕一条竖直直径以恒定角速度 Ω 转动。",
+        "aliases": [
+          "旋转圆环上的珠子",
+          "bead on rotating hoop"
+        ]
+      },
+      {
+        "id": "theta_coordinate",
+        "term": "圆心角 θ",
+        "definition": "从圆环最低点量起的圆心角；θ=0 为最低点，θ=π 为最高点，取 θ∈(-π,π]。",
+        "aliases": [
+          "θ 坐标"
+        ]
+      },
+      {
+        "id": "rotating_frame",
+        "term": "旋转参考系",
+        "definition": "随圆环绕竖直直径以恒定角速度 Ω 转动的非惯性参考系。",
+        "aliases": [
+          "转动参考系"
+        ]
+      },
+      {
+        "id": "centrifugal_potential",
+        "term": "离心势能",
+        "definition": "小环到转轴的距离为 ρ=R|sinθ|，在旋转系中离心势能贡献为 -½mΩ²R²sin²θ。",
+        "aliases": [
+          "离心势"
+        ]
+      },
+      {
+        "id": "effective_potential",
+        "term": "有效势能",
+        "definition": "把离心势能并入重力势能后的等效势能：U_eff(θ)=-mgRcosθ-½mΩ²R²sin²θ（可加常数）。",
+        "aliases": [
+          "等效势能"
+        ]
+      },
+      {
+        "id": "equilibrium_condition",
+        "term": "相对平衡条件",
+        "definition": "小环相对圆环静止时满足 U_eff'(θ)=0，即 mRsinθ(g-Ω²Rcosθ)=0。",
+        "aliases": [
+          "平衡方程"
+        ]
+      },
+      {
+        "id": "stability_criterion",
+        "term": "平衡稳定性判据",
+        "definition": "由有效势能二阶导数判断：U_eff''(θ)>0 为稳定，U_eff''(θ)<0 为不稳定；等于零时需高阶分析。",
+        "aliases": [
+          "二阶导数判据"
+        ]
+      },
+      {
+        "id": "critical_omega",
+        "term": "临界角速度 Ω_c",
+        "definition": "Ω_c=√(g/R)，是 θ=0 稳定性改变以及左右对称平衡分支出现的分岔点。",
+        "aliases": [
+          "临界转速"
+        ]
+      },
+      {
+        "id": "side_equilibrium",
+        "term": "对称侧向平衡位置",
+        "definition": "当 Ω>Ω_c 时出现的平衡位置 θ=±θ0，其中 cosθ0=g/(Ω²R)。",
+        "aliases": [
+          "侧向平衡点",
+          "分岔平衡点"
+        ]
+      },
+      {
+        "id": "small_oscillation_frequency",
+        "term": "小振动角频率",
+        "definition": "在稳定平衡位置附近线性化得到 θ''+ω²δθ=0 中的 ω。",
+        "aliases": [
+          "线性振动频率"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim_setup",
+        "text": "圆环平面绕竖直直径以恒定角速度 Ω 转动，小环无摩擦地套在半径 R 的圆环上，位置用从最低点量起的 θ 描述。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-2",
+          "stem-3"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "claim_effective_potential",
+        "text": "旋转系中的有效势能为 U_eff(θ)=-mgRcosθ-½mΩ²R²sin²θ。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-3",
+          "stem-4"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_equilibria",
+        "text": "相对平衡位置由 sinθ(g-Ω²Rcosθ)=0 给出：θ=0 与 θ=π 恒为平衡；当 Ω>√(g/R) 时另有 θ=±arccos(g/(Ω²R))。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-3",
+          "stem-4",
+          "stem-5"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_stability",
+        "text": "θ=π 始终不稳定；Ω<√(g/R) 时 θ=0 稳定，Ω>√(g/R) 时 θ=0 不稳定；Ω>√(g/R) 时侧向平衡 θ=±θ0 稳定。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-3",
+          "stem-4",
+          "stem-6"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_frequencies",
+        "text": "最低点附近小振动角频率为 ω=√(g/R-Ω²)（Ω<√(g/R)）；侧向平衡附近 ω²=Ω²sin²θ0=Ω²-g²/(Ω²R²)。",
+        "evidenceRefs": [
+          "stem-2",
+          "stem-3",
+          "stem-7"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_transition",
+        "text": "Ω 从 0 缓慢增大时，先稳定在最低点；到 Ω_c=√(g/R) 发生叉式分岔；随后最低点失稳，侧向稳定平衡点 ±θ0 从 0 分离并趋近 ±π/2。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-3",
+          "stem-4",
+          "stem-8"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_critical_stability",
+        "text": "在 Ω=Ω_c 时 θ=0 的二阶导数为零，但四阶项为正，因此为高阶稳定，线性小振动频率为零。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-3",
+          "stem-4"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      }
+    ],
+    "relations": [
+      {
+        "id": "rel_eff_includes_centrifugal",
+        "kind": "includes",
+        "fromRef": "effective_potential",
+        "toRef": "centrifugal_potential"
+      },
+      {
+        "id": "rel_equilibrium_from_eff",
+        "kind": "derived_from",
+        "fromRef": "equilibrium_condition",
+        "toRef": "effective_potential"
+      },
+      {
+        "id": "rel_stability_from_eff",
+        "kind": "derived_from",
+        "fromRef": "stability_criterion",
+        "toRef": "effective_potential"
+      },
+      {
+        "id": "rel_critical_threshold_side",
+        "kind": "threshold_for",
+        "fromRef": "critical_omega",
+        "toRef": "side_equilibrium"
+      },
+      {
+        "id": "rel_side_frequency",
+        "kind": "determines",
+        "fromRef": "side_equilibrium",
+        "toRef": "small_oscillation_frequency"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "unc_critical_linear",
+        "note": "Ω=Ω_c 时 θ=0 的线性频率为零，稳定性需由四阶项判断；本解按有效势能四阶展开判为高阶稳定。",
+        "severity": "info"
+      },
+      {
+        "id": "unc_top_identification",
+        "note": "θ=-π 与 θ=π 表示同一最高点；题设区间只取 θ=π。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "solve",
+      "domainPackId": "mechanics-rotating-frame",
+      "contentKind": "computed",
+      "audience": {
+        "language": "zh",
+        "level": "university"
+      },
+      "depth": "deep",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "设 Ω_c=√(g/R)。相对平衡由 sinθ(g-Ω²R cosθ)=0 给出：θ=0、θ=π 恒为平衡；当 Ω>Ω_c 另有 θ=±arccos(g/(Ω²R))。稳定性：Ω<Ω_c 时 θ=0 稳定、θ=π 不稳定；Ω>Ω_c 时 θ=0 不稳定、θ=π 不稳定，而 ±θ0（θ0=arccos(g/(Ω²R))）稳定；Ω=Ω_c 时 θ=0 为高阶稳定且线性频率为零。小振动：Ω<Ω_c 在 θ=0 附近 ω=√(g/R-Ω²)；Ω>Ω_c 在 ±θ0 附近 ω=Ω√(1-(g/(Ω²R))²)=√(Ω²-g²/(Ω²R²))。Ω 从 0 增大：先稳定在最低点；到 Ω_c=√(g/R) 发生叉式分岔；随后最低点失稳，出现对称稳定平衡点 ±θ0，θ0 随 Ω 增大从 0 趋向 π/2；最高点始终不稳定。",
+      "explanation": [
+        "在随圆环转动的参考系中，离心势能为 -½mΩ²R²sin²θ，与重力势能 -mgRcosθ 合并得 U_eff(θ)=-mgRcosθ-½mΩ²R²sin²θ。",
+        "相对平衡条件 U_eff'(θ)=mRsinθ(g-Ω²Rcosθ)=0，故 sinθ=0 给出 θ=0、θ=π；当 Ω²≥g/R 时又可由 cosθ=g/(Ω²R) 给出侧向平衡。",
+        "稳定性由 U_eff''(θ) 判断：θ=π 处恒为负；θ=0 处为 mR(g-Ω²R)，故 Ω<√(g/R) 时稳定、Ω>√(g/R) 时不稳定；侧向平衡处 U_eff''>0。",
+        "线性化得小振动频率：最低点附近 ω²=g/R-Ω²；侧向平衡附近 ω²=Ω²sin²θ0=Ω²-g²/(Ω²R²)。",
+        "临界角速度为 Ω_c=√(g/R)，此时 θ=0 与侧向平衡合并，发生叉式分岔；超过临界后最低点失稳，小环稳定在左右对称位置。"
+      ],
+      "confidence": "high"
+    },
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "7f8c360bc6ea",
+      "inputHash": "1431a2373db37589"
+    }
+  },
+  "diagnostics": []
+}

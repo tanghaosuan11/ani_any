@@ -1,0 +1,19 @@
+{
+  "name": "@aniany/renderer-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@aniany/contracts": "workspace:*",
+    "@aniany/core": "workspace:*",
+    "@aniany/runtime": "workspace:*",
+    "katex": "^0.19.1"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.0"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "kind": "flow-plan",
+  "schemaVersion": "flow-plan/1",
+  "producer": {
+    "stageId": "flow-plan",
+    "contractVersion": "1",
+    "implementationVersion": "1",
+    "runId": "ai-1794315407418",
+    "stageRunId": "d5aa8d1b-ed92-451f-a993-11fac563840d"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "c20bca91d0cc9f9b57a9e4b5a0f497a4f43b133d710ccaf2486a053df3c08276",
+      "storageKey": "content-model/c20bca91d0cc9f9b57a9e4b5a0f497a4f43b133d710ccaf2486a053df3c08276",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "flow-plan/1",
+    "id": "fp-c20bca91d0",
+    "chart": {
+      "nodes": [
+        {
+          "id": "g",
+          "kind": "given",
+          "text": "初速 20 m/s，减速 4 m/s²，6 s 内位移",
+          "stepRef": "step-given"
+        },
+        {
+          "id": "t",
+          "kind": "step",
+          "text": "停车时间 t停 = 20/4 = 5 s",
+          "stepRef": "step-sec-1-3"
+        },
+        {
+          "id": "q",
+          "kind": "decision",
+          "text": "6 s 超过停车时间 5 s 吗？",
+          "stepRef": "step-sec-1-4"
+        },
+        {
+          "id": "w",
+          "kind": "wrong",
+          "text": "直接代 t = 6 s 得 48 m；5 s 后已停",
+          "stepRef": "step-sec-1-4"
+        },
+        {
+          "id": "x",
+          "kind": "step",
+          "text": "x = 20²/(2·4) = 50 m",
+          "stepRef": "step-sec-1-6"
+        },
+        {
+          "id": "r",
+          "kind": "result",
+          "text": "6 s 内位移 = 50 m",
+          "stepRef": "step-conclusion"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "g",
+          "to": "t",
+          "label": "先求停车时间"
+        },
+        {
+          "id": "e2",
+          "from": "t",
+          "to": "q",
+          "label": "与 6 s 比较"
+        },
+        {
+          "id": "e3",
+          "from": "q",
+          "to": "w",
+          "label": "只代 6 s 会错"
+        },
+        {
+          "id": "e4",
+          "from": "q",
+          "to": "x",
+          "label": "超过 5 s 算到停"
+        },
+        {
+          "id": "e5",
+          "from": "x",
+          "to": "r",
+          "label": "即为 6 s 内位移"
+        }
+      ]
+    }
+  },
+  "diagnostics": []
+}

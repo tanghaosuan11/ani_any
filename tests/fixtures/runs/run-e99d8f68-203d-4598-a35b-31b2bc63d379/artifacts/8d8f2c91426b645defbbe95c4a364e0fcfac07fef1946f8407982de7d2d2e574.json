@@ -1,0 +1,46 @@
+{
+  "kind": "derivation-bundle",
+  "schemaVersion": "derivation-bundle/1",
+  "producer": {
+    "stageId": "derivation",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "run-e99d8f68-203d-4598-a35b-31b2bc63d379",
+    "stageRunId": "162fd2d5-c5b6-4085-9e93-039929474fe2"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "e1c7df8a882b2e922d3e71acb95962d7962c0e05d8fafd6dd58a42f0cb6f851b",
+      "storageKey": "source-bundle/e1c7df8a882b2e922d3e71acb95962d7962c0e05d8fafd6dd58a42f0cb6f851b",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "knowledge-pack",
+      "schemaVersion": "knowledge-pack/1",
+      "contentHash": "49933b5852ec3c88d31b649177fb0e6dfa81e4cf3a2fa99f4fcaaf1d506bd8ec",
+      "storageKey": "knowledge-pack/49933b5852ec3c88d31b649177fb0e6dfa81e4cf3a2fa99f4fcaaf1d506bd8ec",
+      "producerStageId": "knowledge"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "derivation-bundle/1",
+    "id": "db-d91e8d2ee8",
+    "sections": [],
+    "diagnostics": [
+      {
+        "code": "DERIVATION_SKIPPED",
+        "severity": "info",
+        "message": "未注入模型，跳过推导生成"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DERIVATION_SKIPPED",
+      "severity": "info",
+      "message": "未注入模型，跳过推导生成"
+    }
+  ]
+}

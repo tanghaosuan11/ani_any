@@ -1,0 +1,129 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794276963620",
+    "stageRunId": "1d974264-399e-4362-973b-a88dce2b59c6"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-6780efde27",
+    "request": {
+      "question": "天一市威远县法院一审以诈骗罪判处高某有期徒刑4年,高某上诉。天一市中级法院审理后认为,本案一审判决定性准确,但认定诈骗数额较低,高某实际满足诈骗数额达特别巨大的标准,依法应判处十年以上有期徒刑。受上诉不加刑原则的限制,天一市中级法院二审裁定驳回高某上诉,维持原判。此后,天一市中院决定对高某诈骗案再审,撤销原一审判决和二审裁定,关于本案处理,下列选项正确的是? 收起 A 若本案有重大社会影响，天一市中级法院重审时可由审判员和人民陪审员组成七人合议庭 B 天一市中级法院应另行组成合议庭进行审理 C 只有检察院一并提起再审抗诉的，天一市中级法院重审后才能对高某判决十年以上有期徒刑 D 本案再审可由天一市中级法院院长决定启动",
+      "language": "zh"
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "天一市威远县法院一审以诈骗罪判处高某有期徒刑4年,高某上诉。天一市中级法院审理后认为,本案一审判决定性准确,但认定诈骗数额较低,高某实际满足诈骗数额达特别巨大的标准,依法应判处十年以上有期徒刑。受上诉不加刑原则的限制,天一市中级法院二审裁定驳回高某上诉,维持原判。此后,天一市中院决定对高某诈骗案再审,撤销原一审判决和二审裁定,关于本案处理,下列选项正确的是? 收起",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 183
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "天一市威远县法院一审以诈骗罪判处高某有期徒刑4年,高某上诉。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 30
+      },
+      {
+        "id": "stem-2",
+        "kind": "sentence",
+        "text": "天一市中级法院审理后认为,本案一审判决定性准确,但认定诈骗数额较低,高某实际满足诈骗数额达特别巨大的标准,依法应判处十年以上有期徒刑。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 30,
+        "end": 97
+      },
+      {
+        "id": "stem-3",
+        "kind": "sentence",
+        "text": "受上诉不加刑原则的限制,天一市中级法院二审裁定驳回高某上诉,维持原判。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 97,
+        "end": 132
+      },
+      {
+        "id": "stem-4",
+        "kind": "sentence",
+        "text": "此后,天一市中院决定对高某诈骗案再审,撤销原一审判决和二审裁定,关于本案处理,下列选项正确的是?",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 132,
+        "end": 180
+      },
+      {
+        "id": "stem-5",
+        "kind": "sentence",
+        "text": "收起",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 181,
+        "end": 183
+      },
+      {
+        "id": "opt-A",
+        "kind": "option",
+        "label": "A",
+        "text": "若本案有重大社会影响，天一市中级法院重审时可由审判员和人民陪审员组成七人合议庭",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 186,
+        "end": 225
+      },
+      {
+        "id": "opt-B",
+        "kind": "option",
+        "label": "B",
+        "text": "天一市中级法院应另行组成合议庭进行审理",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 228,
+        "end": 247
+      },
+      {
+        "id": "opt-C",
+        "kind": "option",
+        "label": "C",
+        "text": "只有检察院一并提起再审抗诉的，天一市中级法院重审后才能对高某判决十年以上有期徒刑",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 250,
+        "end": 290
+      },
+      {
+        "id": "opt-D",
+        "kind": "option",
+        "label": "D",
+        "text": "本案再审可由天一市中级法院院长决定启动",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 293,
+        "end": 312
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

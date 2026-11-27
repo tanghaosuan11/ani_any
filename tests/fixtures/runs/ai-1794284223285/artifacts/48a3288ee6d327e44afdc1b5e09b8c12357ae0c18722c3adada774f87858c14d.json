@@ -1,0 +1,39 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "3",
+    "runId": "ai-1794284223285",
+    "stageRunId": "91fbc7a9-20fb-4a7f-b8f3-1b1c3258e1c7"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "f06d7208f15d37b88aafcab3a9902fa93ee0d8dbe9f35599f3f74b598713f358",
+      "storageKey": "content-model/f06d7208f15d37b88aafcab3a9902fa93ee0d8dbe9f35599f3f74b598713f358",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-f06d7208f1",
+    "panels": [],
+    "diagnostics": [
+      {
+        "code": "SCENARIO_SKIPPED",
+        "severity": "info",
+        "message": "未注入模型，跳过情景生成"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "SCENARIO_SKIPPED",
+      "severity": "info",
+      "message": "未注入模型，跳过情景生成"
+    }
+  ]
+}

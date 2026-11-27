@@ -1,0 +1,164 @@
+{
+  "kind": "figure-plan-bundle",
+  "schemaVersion": "figure-plan-bundle/1",
+  "producer": {
+    "stageId": "figure-plan",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794284223285",
+    "stageRunId": "92fe7837-0880-4c65-a12e-bf7bb26a6dc3"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "033d92d9ed8ec5c488292dfedc00ed9fc32e29985056901a4562c7d7347b5f7b",
+      "storageKey": "source-bundle/033d92d9ed8ec5c488292dfedc00ed9fc32e29985056901a4562c7d7347b5f7b",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "f06d7208f15d37b88aafcab3a9902fa93ee0d8dbe9f35599f3f74b598713f358",
+      "storageKey": "content-model/f06d7208f15d37b88aafcab3a9902fa93ee0d8dbe9f35599f3f74b598713f358",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "figure-plan-bundle/1",
+    "id": "figure-plan-29cc9c5cdf",
+    "domain": "circuit",
+    "plans": [
+      {
+        "plan": {
+          "schemaVersion": "figure-plan/1",
+          "domain": "circuit",
+          "archetype": "schematic",
+          "entities": [
+            {
+              "id": "b1",
+              "role": "battery",
+              "symbol": "battery",
+              "label": "电源 6 V",
+              "data": {
+                "voltage": 6,
+                "unit": "V"
+              },
+              "style": {
+                "stroke": "accent.primary",
+                "fill": "accent.primary"
+              }
+            },
+            {
+              "id": "r1",
+              "role": "resistor",
+              "symbol": "resistor",
+              "label": "R₁ = 2 Ω",
+              "data": {
+                "resistance": 2,
+                "unit": "Ω"
+              },
+              "style": {
+                "stroke": "accent.secondary",
+                "fill": "accent.secondary"
+              }
+            },
+            {
+              "id": "r2",
+              "role": "resistor",
+              "symbol": "resistor",
+              "label": "R₂ = 4 Ω",
+              "data": {
+                "resistance": 4,
+                "unit": "Ω"
+              },
+              "style": {
+                "stroke": "accent.secondary",
+                "fill": "accent.secondary"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "w1",
+              "from": {
+                "entity": "b1",
+                "port": "a"
+              },
+              "to": {
+                "entity": "r1",
+                "port": "a"
+              },
+              "kind": "wire",
+              "style": {
+                "stroke": "stroke.primary"
+              }
+            },
+            {
+              "id": "w2",
+              "from": {
+                "entity": "r1",
+                "port": "b"
+              },
+              "to": {
+                "entity": "r2",
+                "port": "a"
+              },
+              "kind": "wire",
+              "style": {
+                "stroke": "stroke.primary"
+              }
+            },
+            {
+              "id": "w3",
+              "from": {
+                "entity": "r2",
+                "port": "b"
+              },
+              "to": {
+                "entity": "b1",
+                "port": "b"
+              },
+              "kind": "wire",
+              "style": {
+                "stroke": "stroke.primary"
+              }
+            }
+          ],
+          "annotations": [
+            {
+              "id": "a1",
+              "target": {
+                "entity": "r1"
+              },
+              "text": "U₁ = 2 V",
+              "placement": "above"
+            },
+            {
+              "id": "a2",
+              "target": {
+                "entity": "r2"
+              },
+              "text": "U₂ = 4 V",
+              "placement": "above"
+            },
+            {
+              "id": "a3",
+              "target": {
+                "entity": "b1"
+              },
+              "text": "I = 1 A",
+              "placement": "right"
+            }
+          ],
+          "layout": {
+            "mode": "rail",
+            "direction": "horizontal"
+          }
+        }
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

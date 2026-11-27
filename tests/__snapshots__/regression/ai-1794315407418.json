@@ -1,0 +1,480 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "computed",
+    "material": [
+      "stem"
+    ],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-given",
+        "kind": "given",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-stem-1",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "由此得停车时间 5 s，短于题给 6 s，必须先判断汽车是否已经停止。"
+      },
+      {
+        "id": "step-stem-2",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "6 s 超过停车时间 5 s，位移应取到停止时刻为止。"
+      },
+      {
+        "id": "step-sec-1-1",
+        "kind": "derivation",
+        "formula": "0=v_0-at",
+        "refs": 0,
+        "description": "取初速度方向为正，汽车停下时速度为零，由速度公式可求停车时间。"
+      },
+      {
+        "id": "step-sec-1-2",
+        "kind": "derivation",
+        "formula": "t_{\\rm stop}=\\frac{v_0}{a}",
+        "refs": 0,
+        "description": "由停下时速度为零的条件，解出停车时间。"
+      },
+      {
+        "id": "step-sec-1-3",
+        "kind": "derivation",
+        "formula": "t_{\\rm stop}=5\\,\\mathrm{s}",
+        "refs": 0,
+        "description": "代入初速度和加速度大小，得到停车时间为五秒。"
+      },
+      {
+        "id": "step-sec-1-4",
+        "kind": "derivation",
+        "formula": "6\\,\\mathrm{s}>t_{\\rm stop}",
+        "refs": 0,
+        "description": "题给六秒大于停车时间，说明汽车在六秒内已经停止，之后位移不再增加。"
+      },
+      {
+        "id": "step-sec-1-5",
+        "kind": "derivation",
+        "formula": "x=\\frac{v_0^2}{2a}",
+        "refs": 0,
+        "description": "汽车停止前做匀减速直线运动，可用速度与位移的关系求刹车总位移。"
+      },
+      {
+        "id": "step-sec-1-6",
+        "kind": "derivation",
+        "formula": "x=50\\,\\mathrm{m}",
+        "refs": 0,
+        "description": "代入数据计算，六秒内位移就是刹车总位移，结果为五十米。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "50 m（汽车在 5 s 时已停止，6 s 内位移就是刹车总位移）"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-given",
+          "step": "step-given",
+          "narration": "先看题目。本题要求：刹车位移。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "reveal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：停车时间 t_stop、初速度 v0、加速度大小 a 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "停车时间 t_stop：从刹车开始到速度减为 0 所需的时间，t_stop=v0/a。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "初速度 v0：刹车开始时的速度，本题为 20 m/s。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "加速度大小 a：匀减速运动中速度变化率的大小，本题为 4 m/s²。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-stem-1",
+          "step": "step-stem-1",
+          "narration": "关键条件：由此得停车时间 5 s，短于题给 6 s，必须先判断汽车是否已经停止。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "key"
+          ]
+        },
+        {
+          "id": "beat-step-stem-2",
+          "step": "step-stem-2",
+          "narration": "关键条件：6 s 超过停车时间 5 s，位移应取到停止时刻为止。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "key"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-1-1",
+          "step": "step-sec-1-1",
+          "narration": "取初速度方向为正，汽车停下时速度为零，由速度公式可求停车时间。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-2",
+          "step": "step-sec-1-2",
+          "narration": "由停下时速度为零的条件，解出停车时间。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-3",
+          "step": "step-sec-1-3",
+          "narration": "代入初速度和加速度大小，得到停车时间为五秒。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-4",
+          "step": "step-sec-1-4",
+          "narration": "题给六秒大于停车时间，说明汽车在六秒内已经停止，之后位移不再增加。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-5",
+          "step": "step-sec-1-5",
+          "narration": "汽车停止前做匀减速直线运动，可用速度与位移的关系求刹车总位移。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-6",
+          "step": "step-sec-1-6",
+          "narration": "代入数据计算，六秒内位移就是刹车总位移，结果为五十米。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-5",
+      "role": "summarize",
+      "beats": [
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "最后回顾各问的结论。代入数据计算，六秒内位移就是刹车总位移，结果为五十米。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "board-scene-1:board@board",
+          "flow-scene-1:flowchart@aside"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-given",
+            "partChanges": 13
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "reference-scene-2:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 19
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 6
+          }
+        ]
+      },
+      {
+        "id": "scene-3",
+        "template": "board",
+        "nodes": [
+          "board-scene-3:board@board",
+          "mark-beat-step-stem-1-0:annotation^stem@19-45",
+          "mark-beat-step-stem-2-0:annotation^stem@46-54"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-stem-1"
+          },
+          {
+            "id": "beat-step-stem-2"
+          }
+        ]
+      },
+      {
+        "id": "scene-4",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-4:text@title",
+          "flow-scene-4:flowchart@aside",
+          "n-beat-step-sec-1-1:equation",
+          "n-beat-step-sec-1-2:equation",
+          "n-beat-step-sec-1-3:equation",
+          "n-beat-step-sec-1-4:equation",
+          "n-beat-step-sec-1-5:equation",
+          "n-beat-step-sec-1-6:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-1-1",
+            "partChanges": 11
+          },
+          {
+            "id": "beat-step-sec-1-2"
+          },
+          {
+            "id": "beat-step-sec-1-3",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-sec-1-4",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-sec-1-5"
+          },
+          {
+            "id": "beat-step-sec-1-6",
+            "partChanges": 1
+          }
+        ]
+      },
+      {
+        "id": "scene-5",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-5:text@title",
+          "flow-scene-5:flowchart@aside",
+          "n-beat-step-conclusion:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-conclusion",
+            "partChanges": 3
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "material-beat-step-given:board",
+      "entry-beat-step-given:entry",
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 90640,
+    "timeline": {
+      "show": 73,
+      "tween": 115,
+      "hide": 48,
+      "narration": 16,
+      "move": 7
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-given-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-given",
+        "targets": [
+          "ui:material-beat-step-given"
+        ],
+        "freezeAt": 10780,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2",
+            "scene:scene-3",
+            "scene:scene-4",
+            "scene:scene-5"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 324,
+              "y": 438,
+              "width": 1272,
+              "height": 204,
+              "space": "screen"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 41580,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2",
+            "scene:scene-3",
+            "scene:scene-4",
+            "scene:scene-5"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 121,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "2898fd41abd4720c"
+  }
+}

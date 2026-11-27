@@ -1,0 +1,41 @@
+{
+  "kind": "figure-plan-bundle",
+  "schemaVersion": "figure-plan-bundle/1",
+  "producer": {
+    "stageId": "figure-plan",
+    "contractVersion": "1",
+    "implementationVersion": "1",
+    "runId": "ai-1794220888460",
+    "stageRunId": "4978d3f0-2922-4222-a76d-e86171e6ccb0"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "4c7b944bed72004fd3dae2afa67b64b0366a6e220d37b667be07f8bcb2118b7c",
+      "storageKey": "source-bundle/4c7b944bed72004fd3dae2afa67b64b0366a6e220d37b667be07f8bcb2118b7c",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "20f9297c9a1ef612e928f2099dcf0280885da59820085bc7d0b39774a667e3c9",
+      "storageKey": "content-model/20f9297c9a1ef612e928f2099dcf0280885da59820085bc7d0b39774a667e3c9",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "figure-plan-bundle/1",
+    "id": "figure-plan-1a38e692e3",
+    "domain": "legal-cn-criminal-procedure",
+    "plans": [],
+    "diagnostics": [
+      {
+        "code": "FIGURE_PLAN_SKIPPED",
+        "severity": "warning",
+        "message": "未注入 figureModel，跳过 FigurePlan 生成"
+      }
+    ]
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "apps/*/src",
+    "apps/*/*.ts",
+    "tests",
+    "scripts"
+  ],
+  "exclude": [
+    "apps/player-mobile",
+    "apps/debugger",
+    "apps/component-editor"
+  ]
+}

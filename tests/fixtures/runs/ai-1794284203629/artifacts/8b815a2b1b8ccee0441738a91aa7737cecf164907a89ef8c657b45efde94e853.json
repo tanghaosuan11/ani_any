@@ -1,0 +1,45 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794284203629",
+    "stageRunId": "d4dc7bf2-475c-467e-8b38-c6da53f63ea9"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-3cae89e76b",
+    "request": {
+      "question": "解方程 3x - 5 = 10",
+      "language": "zh"
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "解方程 3x - 5 = 10",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 15
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "解方程 3x - 5 = 10",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 15
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

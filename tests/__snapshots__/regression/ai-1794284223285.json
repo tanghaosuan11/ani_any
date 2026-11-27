@@ -1,0 +1,195 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "computed",
+    "material": [
+      "stem"
+    ],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-given",
+        "kind": "given",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-stem-1",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "串联电流处处相等且总电阻相加，是先用总电阻求电流、再求各电阻电压的关键条件。"
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "串联电路总电阻等于各电阻之和：R总 = 2Ω + 4Ω = 6Ω。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "由欧姆定律 I = U / R总，得电流 I = 6V / 6Ω = 1A。"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "串联电路中电流处处相等，因此两个电阻中的电流均为 1A。"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "由 U = I R，得 U1 = 1A × 2Ω = 2V，U2 = 1A × 4Ω = 4V；"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "电流为 1A；2Ω 电阻两端电压为 2V，4Ω 电阻两端电压为 4V。"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-given",
+          "step": "step-given",
+          "narration": "先看题目。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.diagram.circuit"
+          ]
+        },
+        {
+          "id": "beat-step-stem-1",
+          "step": "step-stem-1",
+          "narration": "关键条件：串联电流处处相等且总电阻相加，是先用总电阻求电流、再求各电阻电压的关键条件。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.diagram.circuit"
+          ],
+          "annotations": [
+            "key"
+          ]
+        },
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "串联电路总电阻等于各电阻之和：R总 = 2Ω + 4Ω = 6Ω。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.diagram.circuit"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "由欧姆定律 I = U / R总，得电流 I = 6V / 6Ω = 1A。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.diagram.circuit"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "串联电路中电流处处相等，因此两个电阻中的电流均为 1A。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.diagram.circuit"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "由 U = I R，得 U1 = 1A × 2Ω = 2V，U2 = 1A × 4Ω = 4V；",
+          "sentences": 2,
+          "capabilities": [
+            "visual.diagram.circuit"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "电流为 1A；2Ω 电阻两端电压为 2V，4Ω 电阻两端电压为 4V。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.diagram.circuit"
+          ],
+          "revisit": 1
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "center",
+        "nodes": [
+          "n-beat-step-reason-1:diagram"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-given"
+          },
+          {
+            "id": "beat-step-stem-1"
+          },
+          {
+            "id": "beat-step-reason-1"
+          },
+          {
+            "id": "beat-step-reason-2"
+          },
+          {
+            "id": "beat-step-reason-3"
+          },
+          {
+            "id": "beat-step-reason-4"
+          },
+          {
+            "id": "beat-step-conclusion"
+          }
+        ]
+      }
+    ],
+    "ui": []
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 53460,
+    "timeline": {
+      "show": 2,
+      "narration": 9,
+      "hide": 1
+    },
+    "interactions": [],
+    "sha256": "5b90f3285850ed7c"
+  }
+}

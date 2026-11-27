@@ -1,0 +1,718 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "computed",
+    "material": [
+      "stem"
+    ],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-given",
+        "kind": "given",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-sec-1-1",
+        "kind": "derivation",
+        "formula": "U_{\\rm eff}(\\theta)=-mgR\\cos\\theta-\\frac12 m\\Omega^2R^2\\sin^2\\theta",
+        "refs": 0,
+        "description": "在随圆环转动的参考系中，把重力势能与离心势能合并成有效势能。"
+      },
+      {
+        "id": "step-sec-1-2",
+        "kind": "derivation",
+        "formula": "U_{\\rm eff}'(\\theta)=mR\\sin\\theta\\,(g-\\Omega^2R\\cos\\theta)",
+        "refs": 0,
+        "description": "有效势能对角度的导数为零就是相对平衡条件，化简后得到两个因子的乘积。"
+      },
+      {
+        "id": "step-sec-1-3",
+        "kind": "derivation",
+        "formula": "\\sin\\theta=0",
+        "refs": 0,
+        "description": "第一个因子为零，得到最低点和最高点两个平衡位置，它们对任何转速都存在。"
+      },
+      {
+        "id": "step-sec-1-4",
+        "kind": "derivation",
+        "formula": "\\cos\\theta=\\frac{g}{\\Omega^2R}",
+        "refs": 0,
+        "description": "第二个因子为零给出侧向平衡位置，但余弦值必须落在允许范围内。"
+      },
+      {
+        "id": "step-sec-1-5",
+        "kind": "derivation",
+        "formula": "\\theta=\\pm\\arccos\\frac{g}{\\Omega^2R}\\quad(\\Omega>\\sqrt{g/R})",
+        "refs": 0,
+        "description": "因此只有当转速超过临界值时，才在左右两侧各出现一个平衡位置。"
+      },
+      {
+        "id": "step-sec-2-1",
+        "kind": "derivation",
+        "formula": "U_{\\rm eff}''(\\theta)=mR\\left[g\\cos\\theta-\\Omega^2R\\cos 2\\theta\\right]",
+        "refs": 0,
+        "description": "对有效势能再求一次导数，得到判断各平衡位置稳定性的二阶导数。"
+      },
+      {
+        "id": "step-sec-2-2",
+        "kind": "derivation",
+        "formula": "U_{\\rm eff}''(\\pi)=-mR(g+\\Omega^2R)<0",
+        "refs": 0,
+        "description": "最高点处二阶导数恒为负，因此最高点始终不稳定。"
+      },
+      {
+        "id": "step-sec-2-3",
+        "kind": "derivation",
+        "formula": "U_{\\rm eff}''(0)=mR(g-\\Omega^2R)",
+        "refs": 0,
+        "description": "最低点处二阶导数的符号由转速和临界值的大小关系决定，低于临界时为正，高于临界时为负。"
+      },
+      {
+        "id": "step-sec-2-4",
+        "kind": "derivation",
+        "formula": "U_{\\rm eff}''(\\theta_0)=mR^2\\Omega^2\\sin^2\\theta_0>0",
+        "refs": 0,
+        "description": "侧向平衡位置处二阶导数为正，所以这些位置稳定。"
+      },
+      {
+        "id": "step-sec-2-5",
+        "kind": "derivation",
+        "formula": "\\Omega=\\sqrt{g/R}:\\quad U_{\\rm eff}''(0)=0",
+        "refs": 0,
+        "description": "临界转速时最低点的二阶判据失效，它是高阶稳定且线性频率为零。"
+      },
+      {
+        "id": "step-sec-3-1",
+        "kind": "derivation",
+        "formula": "\\omega^2=\\frac{g}{R}-\\Omega^2\\quad(\\Omega<\\sqrt{g/R})",
+        "refs": 0,
+        "description": "在最低点附近把有效势能作二次展开，得到稳定小振动的角频率平方。"
+      },
+      {
+        "id": "step-sec-3-2",
+        "kind": "derivation",
+        "formula": "\\omega^2=\\Omega^2\\sin^2\\theta_0=\\Omega^2-\\frac{g^2}{\\Omega^2R^2}",
+        "refs": 0,
+        "description": "在侧向平衡位置附近作二次展开，得到另一个稳定小振动的角频率平方。"
+      },
+      {
+        "id": "step-sec-3-3",
+        "kind": "derivation",
+        "formula": "\\omega=\\sqrt{\\frac{g}{R}-\\Omega^2}\\quad(\\Omega<\\sqrt{g/R}),\\qquad \\omega=\\sqrt{\\Omega^2-\\frac{g^2}{\\Omega^2R^2}}\\quad(\\Omega>\\sqrt{g/R})",
+        "refs": 0,
+        "description": "对两种稳定平衡分别取正根，就是各自附近小振动的角频率。"
+      },
+      {
+        "id": "step-sec-4-1",
+        "kind": "derivation",
+        "formula": "0<\\Omega<\\sqrt{\\frac{g}{R}}",
+        "refs": 0,
+        "description": "转速从零缓慢增大时，最初最低点是稳定平衡位置，而最高点始终不稳定。"
+      },
+      {
+        "id": "step-sec-4-2",
+        "kind": "derivation",
+        "formula": "\\Omega_c=\\sqrt{\\frac{g}{R}}",
+        "refs": 0,
+        "description": "当转速达到临界角速度时，最低点的稳定条件失效，系统发生叉式分岔。"
+      },
+      {
+        "id": "step-sec-4-3",
+        "kind": "derivation",
+        "formula": "\\Omega>\\sqrt{\\frac{g}{R}},\\quad \\theta=\\pm\\arccos\\frac{g}{\\Omega^2R}",
+        "refs": 0,
+        "description": "超过临界后，最低点失稳，左右对称地出现两个稳定的侧向平衡位置。"
+      },
+      {
+        "id": "step-sec-4-4",
+        "kind": "derivation",
+        "formula": "\\theta_0=\\arccos\\frac{g}{\\Omega^2R},\\quad \\theta_0\\to\\frac{\\pi}{2}\\ (\\Omega\\to\\infty)",
+        "refs": 0,
+        "description": "随转速继续增大，这两个平衡位置从最低点附近逐渐移向水平方向，最高点始终不稳定。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "设 Ω_c=√(g/R)。相对平衡由 sinθ(g-Ω²R cosθ)=0 给出：θ=0、θ=π"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-given",
+          "step": "step-given",
+          "narration": "先看题目。本题要求：平衡位置、稳定性判断、小振动频率、临界分岔。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "reveal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：有效势能、离心势能、相对平衡条件 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "有效势能：把离心势能并入重力势能后的等效势能：U_eff(θ)=-mgRcosθ-½mΩ²R²s",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "离心势能：小环到转轴的距离为 ρ=R|sinθ|，在旋转系中离心势能贡献为 -½mΩ²R²sin",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "相对平衡条件：小环相对圆环静止时满足 U_eff'(θ)=0，即 mRsinθ(g-Ω²Rcos",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-1-1",
+          "step": "step-sec-1-1",
+          "narration": "在随圆环转动的参考系中，把重力势能与离心势能合并成有效势能。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-2",
+          "step": "step-sec-1-2",
+          "narration": "有效势能对角度的导数为零就是相对平衡条件，化简后得到两个因子的乘积。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-3",
+          "step": "step-sec-1-3",
+          "narration": "第一个因子为零，得到最低点和最高点两个平衡位置，它们对任何转速都存在。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-4",
+          "step": "step-sec-1-4",
+          "narration": "第二个因子为零给出侧向平衡位置，但余弦值必须落在允许范围内。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-1-5",
+          "step": "step-sec-1-5",
+          "narration": "因此只有当转速超过临界值时，才在左右两侧各出现一个平衡位置。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-2-1",
+          "step": "step-sec-2-1",
+          "narration": "对有效势能再求一次导数，得到判断各平衡位置稳定性的二阶导数。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-2-2",
+          "step": "step-sec-2-2",
+          "narration": "最高点处二阶导数恒为负，因此最高点始终不稳定。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-2-3",
+          "step": "step-sec-2-3",
+          "narration": "最低点处二阶导数的符号由转速和临界值的大小关系决定，低于临界时为正，高于临界时为负。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-2-4",
+          "step": "step-sec-2-4",
+          "narration": "侧向平衡位置处二阶导数为正，所以这些位置稳定。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-2-5",
+          "step": "step-sec-2-5",
+          "narration": "临界转速时最低点的二阶判据失效，它是高阶稳定且线性频率为零。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-5",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-3-1",
+          "step": "step-sec-3-1",
+          "narration": "在最低点附近把有效势能作二次展开，得到稳定小振动的角频率平方。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-3-2",
+          "step": "step-sec-3-2",
+          "narration": "在侧向平衡位置附近作二次展开，得到另一个稳定小振动的角频率平方。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-3-3",
+          "step": "step-sec-3-3",
+          "narration": "对两种稳定平衡分别取正根，就是各自附近小振动的角频率。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-6",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-sec-4-1",
+          "step": "step-sec-4-1",
+          "narration": "转速从零缓慢增大时，最初最低点是稳定平衡位置，而最高点始终不稳定。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-4-2",
+          "step": "step-sec-4-2",
+          "narration": "当转速达到临界角速度时，最低点的稳定条件失效，系统发生叉式分岔。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-4-3",
+          "step": "step-sec-4-3",
+          "narration": "超过临界后，最低点失稳，左右对称地出现两个稳定的侧向平衡位置。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-sec-4-4",
+          "step": "step-sec-4-4",
+          "narration": "随转速继续增大，这两个平衡位置从最低点附近逐渐移向水平方向，最高点始终不稳定。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-7",
+      "role": "summarize",
+      "beats": [
+        {
+          "id": "beat-step-conclusion-1",
+          "step": "step-conclusion",
+          "narration": "最后回顾各问的结论。因此只有当转速超过临界值时，才在左右两侧各出现一个平衡位置。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion-2",
+          "step": "step-conclusion",
+          "narration": "临界转速时最低点的二阶判据失效，它是高阶稳定且线性频率为零。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion-3",
+          "step": "step-conclusion",
+          "narration": "对两种稳定平衡分别取正根，就是各自附近小振动的角频率。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion-4",
+          "step": "step-conclusion",
+          "narration": "随转速继续增大，这两个平衡位置从最低点附近逐渐移向水平方向，最高点始终不稳定。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "board-scene-1:board@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-given"
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "reference-scene-2:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 22
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 9
+          }
+        ]
+      },
+      {
+        "id": "scene-3",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-3:text@title",
+          "n-beat-step-sec-1-1:equation",
+          "n-beat-step-sec-1-2:equation",
+          "n-beat-step-sec-1-3:equation",
+          "n-beat-step-sec-1-4:equation",
+          "n-beat-step-sec-1-5:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-1-1"
+          },
+          {
+            "id": "beat-step-sec-1-2"
+          },
+          {
+            "id": "beat-step-sec-1-3"
+          },
+          {
+            "id": "beat-step-sec-1-4"
+          },
+          {
+            "id": "beat-step-sec-1-5"
+          }
+        ]
+      },
+      {
+        "id": "scene-4",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-4:text@title",
+          "n-beat-step-sec-2-1:equation",
+          "n-beat-step-sec-2-2:equation",
+          "n-beat-step-sec-2-3:equation",
+          "n-beat-step-sec-2-4:equation",
+          "n-beat-step-sec-2-5:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-2-1"
+          },
+          {
+            "id": "beat-step-sec-2-2"
+          },
+          {
+            "id": "beat-step-sec-2-3"
+          },
+          {
+            "id": "beat-step-sec-2-4"
+          },
+          {
+            "id": "beat-step-sec-2-5"
+          }
+        ]
+      },
+      {
+        "id": "scene-5",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-5:text@title",
+          "n-beat-step-sec-3-1:equation",
+          "n-beat-step-sec-3-2:equation",
+          "n-beat-step-sec-3-3:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-3-1"
+          },
+          {
+            "id": "beat-step-sec-3-2"
+          },
+          {
+            "id": "beat-step-sec-3-3"
+          }
+        ]
+      },
+      {
+        "id": "scene-6",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-6:text@title",
+          "n-beat-step-sec-4-1:equation",
+          "n-beat-step-sec-4-2:equation",
+          "n-beat-step-sec-4-3:equation",
+          "n-beat-step-sec-4-4:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-sec-4-1"
+          },
+          {
+            "id": "beat-step-sec-4-2"
+          },
+          {
+            "id": "beat-step-sec-4-3"
+          },
+          {
+            "id": "beat-step-sec-4-4"
+          }
+        ]
+      },
+      {
+        "id": "scene-7",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-7:text@title",
+          "n-beat-step-conclusion-1:equation",
+          "n-beat-step-conclusion-2:equation",
+          "n-beat-step-conclusion-3:equation",
+          "n-beat-step-conclusion-4:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-conclusion-1"
+          },
+          {
+            "id": "beat-step-conclusion-2"
+          },
+          {
+            "id": "beat-step-conclusion-3"
+          },
+          {
+            "id": "beat-step-conclusion-4"
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "material-beat-step-given:board",
+      "entry-beat-step-given:entry",
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 189640,
+    "timeline": {
+      "show": 262,
+      "narration": 28,
+      "hide": 28,
+      "tween": 59,
+      "move": 56
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-given-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-given",
+        "targets": [
+          "ui:material-beat-step-given"
+        ],
+        "freezeAt": 12320,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2",
+            "scene:scene-3",
+            "scene:scene-4",
+            "scene:scene-5",
+            "scene:scene-6",
+            "scene:scene-7"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 321,
+              "y": 241,
+              "width": 1279,
+              "height": 598,
+              "space": "screen"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 53900,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2",
+            "scene:scene-3",
+            "scene:scene-4",
+            "scene:scene-5",
+            "scene:scene-6",
+            "scene:scene-7"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 121,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "2bb39b0af0e11ec3"
+  }
+}

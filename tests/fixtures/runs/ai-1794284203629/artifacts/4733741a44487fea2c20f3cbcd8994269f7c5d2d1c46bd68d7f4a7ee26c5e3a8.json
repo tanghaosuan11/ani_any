@@ -1,0 +1,181 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "ai-1794284203629",
+    "stageRunId": "eca45e55-e69a-40d4-868b-18f5c0c37873"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "8b815a2b1b8ccee0441738a91aa7737cecf164907a89ef8c657b45efde94e853",
+      "storageKey": "source-bundle/8b815a2b1b8ccee0441738a91aa7737cecf164907a89ef8c657b45efde94e853",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-8b815a2b1b",
+    "concepts": [
+      {
+        "id": "c_linear",
+        "term": "一元一次方程",
+        "definition": "只含一个未知数，且未知数次数为 1 的整式方程，例如 3x - 5 = 10。",
+        "aliases": [
+          "线性方程"
+        ]
+      },
+      {
+        "id": "c_equality",
+        "term": "等式性质",
+        "definition": "等式两边同时加上、减去、乘或除以同一个数（除数不为 0），等式仍成立。"
+      },
+      {
+        "id": "c_add",
+        "term": "两边同加 5",
+        "definition": "把方程 3x - 5 = 10 两边同时加 5，得到 3x = 15。",
+        "aliases": [
+          "移项"
+        ]
+      },
+      {
+        "id": "c_div",
+        "term": "两边同除以 3",
+        "definition": "把方程 3x = 15 两边同时除以 3，得到 x = 5。"
+      },
+      {
+        "id": "c_solution",
+        "term": "方程的解",
+        "definition": "使方程左右两边相等的未知数的值。"
+      },
+      {
+        "id": "c_verify",
+        "term": "代入验证",
+        "definition": "将求得的解代入原方程，检查左右两边是否相等。"
+      }
+    ],
+    "claims": [
+      {
+        "id": "cl1",
+        "text": "3x - 5 = 10 是一元一次方程。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl2",
+        "text": "方程两边同时加 5，得 3x = 15。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "cl3",
+        "text": "方程两边同时除以 3，得 x = 5。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "cl4",
+        "text": "x = 5 代回原方程成立：3×5−5=10。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "depends",
+        "fromRef": "c_add",
+        "toRef": "c_equality"
+      },
+      {
+        "id": "r2",
+        "kind": "depends",
+        "fromRef": "c_div",
+        "toRef": "c_equality"
+      },
+      {
+        "id": "r3",
+        "kind": "sequence",
+        "fromRef": "c_add",
+        "toRef": "c_div"
+      },
+      {
+        "id": "r4",
+        "kind": "depends",
+        "fromRef": "c_solution",
+        "toRef": "c_equality"
+      },
+      {
+        "id": "r5",
+        "kind": "depends",
+        "fromRef": "c_verify",
+        "toRef": "c_solution"
+      }
+    ],
+    "uncertainties": [],
+    "frame": {
+      "intent": "solve",
+      "contentKind": "computed",
+      "audience": {
+        "language": "zh",
+        "level": "middle-school"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "x = 5",
+      "explanation": [
+        "方程两边同时加 5，得 3x = 15。",
+        "方程两边同时除以 3（3≠0），得 x = 5。",
+        "代回验证：3×5−5=10，成立。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "cl2"
+        ],
+        [
+          "cl3"
+        ],
+        [
+          "cl4"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "assessments": [
+      {
+        "spanId": "stem-1",
+        "verdict": "key",
+        "quote": "3x - 5 = 10",
+        "reason": "一元一次方程，需通过等式两边同加 5、再同除以 3 求解。"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "84dd56752456",
+      "inputHash": "8b815a2b1b8ccee0"
+    }
+  },
+  "diagnostics": []
+}

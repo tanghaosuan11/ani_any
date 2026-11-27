@@ -1,0 +1,293 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "comparative",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "比较电池不能只看单一指标，应综合能量密度、循环寿命、成本、安全性、低温性能和产业链成熟度。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "锂电池的主要优势是能量密度高、循环寿命较长；主要短板是成本较高，且热失控风险需要BMS和热管理来"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "铅酸电池的主要优势是成本低、技术成熟、回收体系较完善；主要短板是能量密度低、体积重量大、循环寿命"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "钠离子电池的主要优势是钠资源丰富、成本潜力大、低温和安全性相对有优势；主要短板是能量密度通常低于"
+      },
+      {
+        "id": "step-reason-5",
+        "kind": "reason",
+        "refs": 0,
+        "description": "因此应按场景选型：便携式设备、电动汽车等重视比能量时倾向锂电；启停、低速车、低成本储能等重视价格"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "总体看：锂电池能量密度高、循环寿命较长，适合对重量和体积敏感的场合，但成本较高且需要更完善的热管"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：锂电池、铅酸电池、钠离子电池 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "锂电池：以锂离子在正负极之间迁移实现充放电的一类电池，常见有磷酸铁锂、三元等体系。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "铅酸电池：以铅及其氧化物和硫酸电解液为基础的传统蓄电池，技术成熟、成本较低。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "钠离子电池：以钠离子在正负极之间迁移实现充放电的新型电池体系，资源和成本潜力受关注。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "比较电池不能只看单一指标，应综合能量密度、循环寿命、成本、安全性、低温性能和产业链成熟度。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "锂电池的主要优势是能量密度高、循环寿命较长；主要短板是成本较高，且热失控风险需要BMS和热管理来",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "铅酸电池的主要优势是成本低、技术成熟、回收体系较完善；主要短板是能量密度低、体积重量大、循环寿命",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "钠离子电池的主要优势是钠资源丰富、成本潜力大、低温和安全性相对有优势；主要短板是能量密度通常低于",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-5",
+          "step": "step-reason-5",
+          "narration": "因此应按场景选型：便携式设备、电动汽车等重视比能量时倾向锂电；启停、低速车、低成本储能等重视价格",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "总体看：锂电池能量密度高、循环寿命较长，适合对重量和体积敏感的场合，但成本较高且需要更完善的热管",
+          "sentences": 4,
+          "capabilities": [
+            "visual.steps"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "compare",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 23
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 8
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "center",
+        "nodes": [
+          "compare-scene-2:compare"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1",
+            "partChanges": 6
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-3",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-4",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-5",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-conclusion"
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 135080,
+    "timeline": {
+      "show": 26,
+      "tween": 55,
+      "hide": 27,
+      "narration": 18
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 40920,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "5bef3f5c5e7ac2a9"
+  }
+}

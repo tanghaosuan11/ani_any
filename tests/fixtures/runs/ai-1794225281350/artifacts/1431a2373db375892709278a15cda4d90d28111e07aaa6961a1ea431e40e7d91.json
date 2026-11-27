@@ -1,0 +1,115 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794225281350",
+    "stageRunId": "a843c2a9-069e-420f-87b5-4c72044271d9"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-60e08e44ad",
+    "request": {
+      "question": "一个半径为  R R 的光滑圆环，其所在平面绕圆环的一条竖直直径以恒定角速度  Ω Ω 转动。质量为  m m 的小环  P P 套在大圆环上，可在环上无摩擦地滑动。  设小环  P P 的位置用圆心角  θ θ 表示： θ = 0 θ=0 对应圆环最低点， θ = π θ=π 对应最高点，取  θ ∈ ( − π , π ] θ∈(−π,π]。重力加速度为  g g。  求：  小环相对圆环的所有平衡位置，并说明它们与  Ω Ω 的关系；  判断各平衡位置的稳定性；  求稳定平衡位置附近小振动的角频率；  若  Ω Ω 从  0 0 缓慢增大，描述小环平衡位置的变化，并指出临界角速度。",
+      "language": "zh"
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "一个半径为  R R 的光滑圆环，其所在平面绕圆环的一条竖直直径以恒定角速度  Ω Ω 转动。质量为  m m 的小环  P P 套在大圆环上，可在环上无摩擦地滑动。  设小环  P P 的位置用圆心角  θ θ 表示： θ = 0 θ=0 对应圆环最低点， θ = π θ=π 对应最高点，取  θ ∈ ( − π , π ] θ∈(−π,π]。重力加速度为  g g。  求：  小环相对圆环的所有平衡位置，并说明它们与  Ω Ω 的关系；  判断各平衡位置的稳定性；  求稳定平衡位置附近小振动的角频率；  若  Ω Ω 从  0 0 缓慢增大，描述小环平衡位置的变化，并指出临界角速度。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 297
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "一个半径为  R R 的光滑圆环，其所在平面绕圆环的一条竖直直径以恒定角速度  Ω Ω 转动。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 47
+      },
+      {
+        "id": "stem-2",
+        "kind": "sentence",
+        "text": "质量为  m m 的小环  P P 套在大圆环上，可在环上无摩擦地滑动。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 47,
+        "end": 83
+      },
+      {
+        "id": "stem-3",
+        "kind": "sentence",
+        "text": "设小环  P P 的位置用圆心角  θ θ 表示： θ = 0 θ=0 对应圆环最低点， θ = π θ=π 对应最高点，取  θ ∈ ( − π , π ] θ∈(−π,π]。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 85,
+        "end": 174
+      },
+      {
+        "id": "stem-4",
+        "kind": "sentence",
+        "text": "重力加速度为  g g。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 174,
+        "end": 186
+      },
+      {
+        "id": "stem-5",
+        "kind": "sentence",
+        "text": "求：  小环相对圆环的所有平衡位置，并说明它们与  Ω Ω 的关系；",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 188,
+        "end": 222
+      },
+      {
+        "id": "stem-6",
+        "kind": "sentence",
+        "text": "判断各平衡位置的稳定性；",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 224,
+        "end": 236
+      },
+      {
+        "id": "stem-7",
+        "kind": "sentence",
+        "text": "求稳定平衡位置附近小振动的角频率；",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 238,
+        "end": 255
+      },
+      {
+        "id": "stem-8",
+        "kind": "sentence",
+        "text": "若  Ω Ω 从  0 0 缓慢增大，描述小环平衡位置的变化，并指出临界角速度。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 257,
+        "end": 297
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "concept-ownership",
+    "kind": "概念问答",
+    "question": "什么是 Rust 的所有权？",
+    "note": "应给出定义与关键规则，不生成动画",
+    "expect": {
+      "includes": ["所有权", "move", "借用"]
+    }
+  },
+  {
+    "id": "algebra-simple",
+    "kind": "解题·文本",
+    "question": "解方程 3x - 5 = 10",
+    "note": "应给出 x = 5 和必要步骤",
+    "expect": {
+      "includes": ["x = 5", "3x = 15"]
+    }
+  },
+  {
+    "id": "realtime-tokyo",
+    "kind": "实时问题",
+    "question": "现在东京几点？",
+    "note": "无工具时应明确说明无法获取实时信息，不编造时间",
+    "expect": {
+      "includes": ["无法", "实时"],
+      "excludes": ["现在是 10:", "现在是 11:", "现在是 12:"]
+    }
+  },
+  {
+    "id": "doc-supply-demand",
+    "kind": "文档总结",
+    "document": {
+      "id": "doc-supply-demand",
+      "title": "供需关系.md",
+      "format": "markdown",
+      "text": "# 供需关系\n\n价格上涨时，需求量通常下降；价格下降时，需求量通常上升。\n\n供给量随价格上升而增加。当供给量与需求量相等时，市场达到均衡。\n\n价格上限低于均衡价格时，可能出现短缺；价格下限高于均衡价格时，可能出现过剩。"
+    },
+    "note": "应总结均衡、短缺、过剩，并带文档引用",
+    "expect": {
+      "includes": ["均衡", "短缺", "过剩"],
+      "citationsAtLeast": 2
+    }
+  }
+]

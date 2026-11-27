@@ -1,0 +1,304 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "computed",
+    "material": [
+      "stem"
+    ],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-stem-2",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "题给的 6 s 大于汽车停下所需时间 5 s，因此只能计算到 5 s 的位移，并直接决定答案是 "
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "规定初速度方向为正方向，则加速度 a = -4 m/s²，并先判断汽车何时停下。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "汽车速度减到零所需时间 t停 = v0/|a| = 20/4 = 5 s。"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "题求 6 s 内位移，而 6 s > 5 s，所以汽车在 5 s 时已经停止，之后保持静止，位移"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "因此只计算前 5 s 的位移：x = v0t停 + ½at停² = 20×5 + ½×(-4)×"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "刹车后 6 秒内汽车的位移为 50 m，方向与初速度方向相同。"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：刹车停止时间、初速度、刹车加速度 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "刹车停止时间：速度由 v0 减到 0 所需时间，t停 = v0/|a|。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "初速度：刹车开始时的速度，题中为 20 m/s，方向取为正方向。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "刹车加速度：题中加速度大小为 4 m/s²；因与初速度方向相反，取 a = -4 m/s²。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-stem-2",
+          "step": "step-stem-2",
+          "narration": "关键条件：题给的 6 s 大于汽车停下所需时间 5 s，因此只能计算到 5 s 的位移，并直接决",
+          "sentences": 1,
+          "capabilities": [
+            "visual.plot"
+          ],
+          "annotations": [
+            "key"
+          ]
+        },
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "规定初速度方向为正方向，则加速度 a = -4 m/s²，并先判断汽车何时停下。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "汽车速度减到零所需时间 t停 = v0/|a| = 20/4 = 5 s。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "题求 6 s 内位移，而 6 s > 5 s，所以汽车在 5 s 时已经停止，之后保持静止，位移",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "因此只计算前 5 s 的位移：x = v0t停 + ½at停² = 20×5 + ½×(-4)×",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "刹车后 6 秒内汽车的位移为 50 m，方向与初速度方向相同。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "revisit": 1
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 21
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 8
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "board-scene-2:board@board",
+          "n-beat-step-stem-2:plot@aside",
+          "n-beat-step-reason-1:text",
+          "n-beat-step-reason-2:text",
+          "n-beat-step-reason-3:text",
+          "n-beat-step-reason-4:steps",
+          "n-beat-step-conclusion:text",
+          "mark-beat-step-stem-2-0:annotation^stem@46-54"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-stem-2"
+          },
+          {
+            "id": "beat-step-reason-1"
+          },
+          {
+            "id": "beat-step-reason-2"
+          },
+          {
+            "id": "beat-step-reason-3"
+          },
+          {
+            "id": "beat-step-reason-4"
+          },
+          {
+            "id": "beat-step-conclusion",
+            "emphasis": [
+              "mark-beat-step-stem-2-0"
+            ]
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 105380,
+    "timeline": {
+      "show": 27,
+      "tween": 44,
+      "hide": 25,
+      "narration": 12
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 45100,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "42d4da7266e9d461"
+  }
+}

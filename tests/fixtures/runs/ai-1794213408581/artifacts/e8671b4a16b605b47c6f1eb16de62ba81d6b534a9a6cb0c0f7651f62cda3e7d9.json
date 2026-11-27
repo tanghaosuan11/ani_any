@@ -1,0 +1,41 @@
+{
+  "kind": "figure-plan-bundle",
+  "schemaVersion": "figure-plan-bundle/1",
+  "producer": {
+    "stageId": "figure-plan",
+    "contractVersion": "1",
+    "implementationVersion": "1",
+    "runId": "ai-1794213408581",
+    "stageRunId": "f0bb624b-ac3f-4f73-8db8-1b44fc0584bc"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "3feb93c37e8ab297962e1c194300b2aa20da22f7161b2b1da1f2514574bf00da",
+      "storageKey": "source-bundle/3feb93c37e8ab297962e1c194300b2aa20da22f7161b2b1da1f2514574bf00da",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "a209cd2bb67da95b82a9ed39f978173040ed0412b20364094d384604fff4a87e",
+      "storageKey": "content-model/a209cd2bb67da95b82a9ed39f978173040ed0412b20364094d384604fff4a87e",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "figure-plan-bundle/1",
+    "id": "figure-plan-22d8e42bbd",
+    "domain": "generic",
+    "plans": [],
+    "diagnostics": [
+      {
+        "code": "FIGURE_PLAN_SKIPPED",
+        "severity": "warning",
+        "message": "未注入 figureModel，跳过 FigurePlan 生成"
+      }
+    ]
+  },
+  "diagnostics": []
+}

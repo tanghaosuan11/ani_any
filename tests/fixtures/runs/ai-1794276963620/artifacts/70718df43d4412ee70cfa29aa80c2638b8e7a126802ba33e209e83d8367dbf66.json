@@ -1,0 +1,662 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794276963620",
+    "stageRunId": "4078feeb-372c-4db0-b072-869ddc67e4db"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "0f641555093f548fd1d9c2e50edd0f29880ac04070a5a493d2ab92bc6c0bc7fc",
+      "storageKey": "content-model/0f641555093f548fd1d9c2e50edd0f29880ac04070a5a493d2ab92bc6c0bc7fc",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-0f64155509",
+    "panels": [
+      {
+        "stepRef": "step-stem-3",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "上诉人",
+              "entities": [
+                "gao"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "二审法院",
+              "entities": [
+                "court"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "gao",
+              "kind": "person",
+              "label": "高某",
+              "tone": "neutral"
+            },
+            {
+              "id": "court",
+              "kind": "institution",
+              "label": "天一市中院",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "tag-noincrease",
+              "entity": "court",
+              "text": "不得加重",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "appeal",
+              "from": "gao",
+              "to": "court",
+              "label": "上诉",
+              "tone": "neutral"
+            },
+            {
+              "id": "aggravate",
+              "from": "court",
+              "to": "gao",
+              "label": "加重刑罚",
+              "tone": "error",
+              "blocked": true
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "gao",
+            "court",
+            "appeal"
+          ],
+          [
+            "aggravate"
+          ],
+          [
+            "tag-noincrease"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-stem-4",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "启动主体",
+              "entities": [
+                "court",
+                "proc"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "再审",
+              "entities": [
+                "retrial"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "court",
+              "kind": "institution",
+              "label": "天一市中院",
+              "tone": "neutral"
+            },
+            {
+              "id": "proc",
+              "kind": "institution",
+              "label": "检察院",
+              "tone": "neutral"
+            },
+            {
+              "id": "retrial",
+              "kind": "document",
+              "label": "再审",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "tag-self",
+              "entity": "court",
+              "text": "自行启动",
+              "tone": "primary"
+            },
+            {
+              "id": "tag-noadd",
+              "entity": "retrial",
+              "text": "再审不加刑",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "decide",
+              "from": "court",
+              "to": "retrial",
+              "label": "决定再审",
+              "tone": "primary"
+            },
+            {
+              "id": "protest",
+              "from": "proc",
+              "to": "retrial",
+              "label": "抗诉",
+              "tone": "error",
+              "blocked": true
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "court",
+            "proc",
+            "retrial"
+          ],
+          [
+            "decide"
+          ],
+          [
+            "protest"
+          ],
+          [
+            "tag-self",
+            "tag-noadd"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-opt-A",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "再审程序",
+              "entities": [
+                "retrial"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "合议庭",
+              "entities": [
+                "panel"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "人民陪审员",
+              "entities": [
+                "jurors"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "retrial",
+              "kind": "document",
+              "label": "再审",
+              "tone": "neutral"
+            },
+            {
+              "id": "panel",
+              "kind": "group",
+              "label": "合议庭",
+              "tone": "neutral",
+              "members": [
+                "primary",
+                "primary",
+                "primary"
+              ]
+            },
+            {
+              "id": "jurors",
+              "kind": "group",
+              "label": "人民陪审员",
+              "tone": "neutral",
+              "members": [
+                "neutral",
+                "neutral",
+                "neutral",
+                "neutral"
+              ]
+            }
+          ],
+          "tags": [
+            {
+              "id": "tag-second",
+              "entity": "retrial",
+              "text": "二审程序",
+              "tone": "neutral"
+            },
+            {
+              "id": "tag-judges",
+              "entity": "panel",
+              "text": "审判员组成",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "rel-panel",
+              "from": "retrial",
+              "to": "panel",
+              "label": "适用",
+              "tone": "neutral"
+            },
+            {
+              "id": "blocked-rel",
+              "from": "retrial",
+              "to": "jurors",
+              "label": "七人合议",
+              "tone": "error",
+              "blocked": true
+            }
+          ],
+          "marks": [
+            {
+              "id": "cross-jurors",
+              "entity": "jurors",
+              "kind": "cross"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "retrial",
+            "panel"
+          ],
+          [
+            "rel-panel",
+            "tag-second",
+            "tag-judges"
+          ],
+          [
+            "jurors"
+          ],
+          [
+            "blocked-rel",
+            "cross-jurors"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-opt-B",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "原审法院",
+              "entities": [
+                "court"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "原合议庭",
+              "entities": [
+                "oldpanel"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "新合议庭",
+              "entities": [
+                "newpanel"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "court",
+              "kind": "institution",
+              "label": "天一市中院",
+              "tone": "neutral"
+            },
+            {
+              "id": "oldpanel",
+              "kind": "group",
+              "label": "原合议庭",
+              "tone": "neutral",
+              "members": [
+                "neutral",
+                "neutral",
+                "neutral"
+              ]
+            },
+            {
+              "id": "newpanel",
+              "kind": "group",
+              "label": "另行组成",
+              "tone": "success",
+              "members": [
+                "primary",
+                "primary",
+                "primary"
+              ]
+            }
+          ],
+          "tags": [
+            {
+              "id": "tag-old",
+              "entity": "oldpanel",
+              "text": "原审",
+              "tone": "neutral"
+            },
+            {
+              "id": "tag-new",
+              "entity": "newpanel",
+              "text": "另行组成",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "rel-original",
+              "from": "court",
+              "to": "oldpanel",
+              "label": "原审",
+              "tone": "neutral"
+            },
+            {
+              "id": "rel-new",
+              "from": "court",
+              "to": "newpanel",
+              "label": "另行组成",
+              "tone": "success"
+            },
+            {
+              "id": "rel-replace",
+              "from": "oldpanel",
+              "to": "newpanel",
+              "label": "更换",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "tick-new",
+              "entity": "newpanel",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "court",
+            "oldpanel"
+          ],
+          [
+            "rel-original",
+            "tag-old"
+          ],
+          [
+            "newpanel"
+          ],
+          [
+            "rel-new",
+            "rel-replace",
+            "tag-new",
+            "tick-new"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-opt-C",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "启动",
+              "entities": [
+                "court",
+                "proc"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "再审",
+              "entities": [
+                "retrial"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "刑罚",
+              "entities": [
+                "sentence"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "court",
+              "kind": "institution",
+              "label": "法院自审",
+              "tone": "neutral"
+            },
+            {
+              "id": "proc",
+              "kind": "institution",
+              "label": "检察院抗诉",
+              "tone": "primary"
+            },
+            {
+              "id": "retrial",
+              "kind": "document",
+              "label": "再审",
+              "tone": "neutral"
+            },
+            {
+              "id": "sentence",
+              "kind": "document",
+              "label": "十年以上",
+              "tone": "warn"
+            }
+          ],
+          "tags": [
+            {
+              "id": "tag-court",
+              "entity": "court",
+              "text": "无抗诉",
+              "tone": "warn"
+            },
+            {
+              "id": "tag-proc",
+              "entity": "proc",
+              "text": "一并抗诉",
+              "tone": "success"
+            },
+            {
+              "id": "tag-sentence",
+              "entity": "sentence",
+              "text": "需抗诉",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "self",
+              "from": "court",
+              "to": "retrial",
+              "label": "自行再审",
+              "tone": "neutral"
+            },
+            {
+              "id": "protest",
+              "from": "proc",
+              "to": "retrial",
+              "label": "抗诉",
+              "tone": "primary"
+            },
+            {
+              "id": "noaggravate",
+              "from": "court",
+              "to": "sentence",
+              "label": "不得加重",
+              "tone": "error",
+              "blocked": true
+            },
+            {
+              "id": "canaggravate",
+              "from": "proc",
+              "to": "sentence",
+              "label": "可以加重",
+              "tone": "success"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "court",
+            "proc",
+            "retrial"
+          ],
+          [
+            "self",
+            "protest"
+          ],
+          [
+            "sentence"
+          ],
+          [
+            "noaggravate",
+            "canaggravate",
+            "tag-court",
+            "tag-proc",
+            "tag-sentence"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-opt-D",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "院长",
+              "entities": [
+                "president"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "审判委员会",
+              "entities": [
+                "committee"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "再审决定",
+              "entities": [
+                "decision"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "president",
+              "kind": "person",
+              "label": "院长",
+              "tone": "neutral"
+            },
+            {
+              "id": "committee",
+              "kind": "group",
+              "label": "审判委员会",
+              "tone": "neutral",
+              "members": [
+                "primary",
+                "primary",
+                "primary"
+              ]
+            },
+            {
+              "id": "decision",
+              "kind": "document",
+              "label": "再审决定",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "tag-pres",
+              "entity": "president",
+              "text": "不得自行",
+              "tone": "error"
+            },
+            {
+              "id": "tag-comm",
+              "entity": "committee",
+              "text": "讨论决定",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "submit",
+              "from": "president",
+              "to": "committee",
+              "label": "提交",
+              "tone": "success"
+            },
+            {
+              "id": "decide",
+              "from": "committee",
+              "to": "decision",
+              "label": "决定",
+              "tone": "success"
+            },
+            {
+              "id": "self",
+              "from": "president",
+              "to": "decision",
+              "label": "自行决定",
+              "tone": "error",
+              "blocked": true
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "president",
+            "committee",
+            "decision"
+          ],
+          [
+            "submit"
+          ],
+          [
+            "decide"
+          ],
+          [
+            "self",
+            "tag-pres",
+            "tag-comm"
+          ]
+        ]
+      }
+    ]
+  },
+  "diagnostics": []
+}

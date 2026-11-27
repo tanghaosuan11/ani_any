@@ -1,0 +1,99 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794213408581",
+    "stageRunId": "fba26067-f1b3-452c-a62d-f5dc0e4af526"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-1ebcd7e37d",
+    "request": {
+      "question": "某企业年初从银行借入资金1200万元，期限5年，年利率4%，按年复利计息，每年年末等额偿还本息。该企业借款期内每年年末应偿还的金额是（ ）万元。 A. 269.553 B. 288.000 C. 291.997 D. 330.588",
+      "language": "zh"
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "某企业年初从银行借入资金1200万元，期限5年，年利率4%，按年复利计息，每年年末等额偿还本息。该企业借款期内每年年末应偿还的金额是（ ）万元。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 72
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "某企业年初从银行借入资金1200万元，期限5年，年利率4%，按年复利计息，每年年末等额偿还本息。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 48
+      },
+      {
+        "id": "stem-2",
+        "kind": "sentence",
+        "text": "该企业借款期内每年年末应偿还的金额是（ ）万元。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 48,
+        "end": 72
+      },
+      {
+        "id": "opt-A",
+        "kind": "option",
+        "label": "A",
+        "text": "269.553",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 76,
+        "end": 83
+      },
+      {
+        "id": "opt-B",
+        "kind": "option",
+        "label": "B",
+        "text": "288.000",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 87,
+        "end": 94
+      },
+      {
+        "id": "opt-C",
+        "kind": "option",
+        "label": "C",
+        "text": "291.997",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 98,
+        "end": 105
+      },
+      {
+        "id": "opt-D",
+        "kind": "option",
+        "label": "D",
+        "text": "330.588",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 109,
+        "end": 116
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@aniany/player-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "start:clear": "expo start --clear",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "prebuild:android": "expo prebuild --platform android --no-install",
+    "webview:embed": "tsx ../../scripts/build-webview-embed.ts",
+    "apk": "pnpm webview:embed && cd android && ./gradlew createBundleReleaseJsAndAssets --rerun-tasks && ./gradlew assembleRelease",
+    "apk:arm64": "pnpm webview:embed && cd android && ./gradlew createBundleReleaseJsAndAssets --rerun-tasks && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bundle:ios": "expo export --platform ios --output-dir .expo-export",
+    "bundle:android": "expo export --platform android --output-dir .expo-export"
+  },
+  "dependencies": {
+    "@aniany/contracts": "workspace:*",
+    "@aniany/core": "workspace:*",
+    "@aniany/runtime": "workspace:*",
+    "@shopify/react-native-skia": "2.14.0",
+    "expo": "~58.0.25",
+    "expo-audio": "~58.0.12",
+    "expo-screen-orientation": "~58.0.4",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-webview": "14.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

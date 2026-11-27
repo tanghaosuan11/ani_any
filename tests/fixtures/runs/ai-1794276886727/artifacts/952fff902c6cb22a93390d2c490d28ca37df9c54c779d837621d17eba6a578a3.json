@@ -1,0 +1,1013 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "ai-1794276886727",
+    "stageRunId": "c8937aef-0278-43a1-98c6-6e76900d89dd"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "97b52032c976d6ff81d5d3b80cdfac31136912c8fe8806d3d213050779bd81a0",
+      "storageKey": "content-model/97b52032c976d6ff81d5d3b80cdfac31136912c8fe8806d3d213050779bd81a0",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-97b52032c9",
+    "panels": [
+      {
+        "stepRef": "step-reason-1",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "太阳",
+              "entities": [
+                "sun"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "太阳光",
+              "entities": [
+                "sunlight",
+                "red",
+                "blue"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sun",
+              "kind": "institution",
+              "label": "太阳",
+              "tone": "primary"
+            },
+            {
+              "id": "sunlight",
+              "kind": "document",
+              "label": "太阳光"
+            },
+            {
+              "id": "red",
+              "kind": "document",
+              "label": "红光"
+            },
+            {
+              "id": "blue",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            }
+          ],
+          "tags": [
+            {
+              "id": "continuous",
+              "entity": "sunlight",
+              "text": "连续光谱",
+              "tone": "neutral"
+            },
+            {
+              "id": "notsingle",
+              "entity": "sunlight",
+              "text": "非单一色",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "emit",
+              "from": "sun",
+              "to": "sunlight",
+              "label": "发出"
+            },
+            {
+              "id": "has-red",
+              "from": "sunlight",
+              "to": "red",
+              "label": "含红光"
+            },
+            {
+              "id": "has-blue",
+              "from": "sunlight",
+              "to": "blue",
+              "label": "含蓝光"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "sun"
+          ],
+          [
+            "sunlight",
+            "emit"
+          ],
+          [
+            "red",
+            "blue",
+            "continuous",
+            "notsingle"
+          ],
+          [
+            "has-red",
+            "has-blue"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-2",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "太阳",
+              "entities": [
+                "sun"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "阳光",
+              "entities": [
+                "ray"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "大气分子",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "散射光",
+              "entities": [
+                "scatter"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sun",
+              "kind": "institution",
+              "label": "太阳",
+              "tone": "primary"
+            },
+            {
+              "id": "ray",
+              "kind": "document",
+              "label": "太阳光"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子"
+            },
+            {
+              "id": "scatter",
+              "kind": "document",
+              "label": "散射光"
+            }
+          ],
+          "tags": [
+            {
+              "id": "small",
+              "entity": "air",
+              "text": "远小于波长",
+              "tone": "primary"
+            },
+            {
+              "id": "alldir",
+              "entity": "scatter",
+              "text": "向各方向",
+              "tone": "neutral"
+            }
+          ],
+          "relations": [
+            {
+              "id": "emit",
+              "from": "sun",
+              "to": "ray",
+              "label": "发出"
+            },
+            {
+              "id": "enter",
+              "from": "ray",
+              "to": "air",
+              "label": "进入大气"
+            },
+            {
+              "id": "bend",
+              "from": "air",
+              "to": "scatter",
+              "label": "散射",
+              "tone": "primary"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "sun"
+          ],
+          [
+            "ray",
+            "emit"
+          ],
+          [
+            "air",
+            "scatter",
+            "small",
+            "alldir",
+            "enter"
+          ],
+          [
+            "bend"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-3",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "入射光",
+              "entities": [
+                "blue",
+                "red"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "大气分子",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "散射结果",
+              "entities": [
+                "blueOut",
+                "redOut"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "blue",
+              "kind": "document",
+              "label": "蓝光(短波)",
+              "tone": "primary"
+            },
+            {
+              "id": "red",
+              "kind": "document",
+              "label": "红光(长波)"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子"
+            },
+            {
+              "id": "blueOut",
+              "kind": "document",
+              "label": "蓝光散射",
+              "tone": "primary"
+            },
+            {
+              "id": "redOut",
+              "kind": "document",
+              "label": "红光散射",
+              "tone": "warn"
+            }
+          ],
+          "tags": [
+            {
+              "id": "strong",
+              "entity": "blueOut",
+              "text": "散射强",
+              "tone": "primary"
+            },
+            {
+              "id": "weak",
+              "entity": "redOut",
+              "text": "散射弱",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "hitB",
+              "from": "blue",
+              "to": "air",
+              "label": "遇到"
+            },
+            {
+              "id": "hitR",
+              "from": "red",
+              "to": "air",
+              "label": "遇到"
+            },
+            {
+              "id": "scatterB",
+              "from": "air",
+              "to": "blueOut",
+              "label": "强散射",
+              "tone": "primary"
+            },
+            {
+              "id": "scatterR",
+              "from": "air",
+              "to": "redOut",
+              "label": "弱散射",
+              "tone": "warn"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "blue",
+            "red"
+          ],
+          [
+            "air"
+          ],
+          [
+            "blueOut",
+            "redOut",
+            "strong",
+            "weak"
+          ],
+          [
+            "hitB",
+            "hitR",
+            "scatterB",
+            "scatterR"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-4",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "大气",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "散射蓝光",
+              "entities": [
+                "blueScatter"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "观察者",
+              "entities": [
+                "eye"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "天空",
+              "entities": [
+                "sky"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子"
+            },
+            {
+              "id": "blueScatter",
+              "kind": "document",
+              "label": "散射蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "eye",
+              "kind": "person",
+              "label": "观察者"
+            },
+            {
+              "id": "sky",
+              "kind": "document",
+              "label": "天空背景",
+              "tone": "primary"
+            }
+          ],
+          "tags": [
+            {
+              "id": "alldir",
+              "entity": "blueScatter",
+              "text": "来自各方向",
+              "tone": "primary"
+            },
+            {
+              "id": "blue",
+              "entity": "sky",
+              "text": "呈蓝色",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "scatter",
+              "from": "air",
+              "to": "blueScatter",
+              "label": "散射",
+              "tone": "primary"
+            },
+            {
+              "id": "enter",
+              "from": "blueScatter",
+              "to": "eye",
+              "label": "进入眼睛",
+              "tone": "primary"
+            },
+            {
+              "id": "see",
+              "from": "eye",
+              "to": "sky",
+              "label": "看到蓝色",
+              "tone": "primary"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok",
+              "entity": "sky",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "air"
+          ],
+          [
+            "blueScatter",
+            "alldir"
+          ],
+          [
+            "scatter",
+            "eye",
+            "sky",
+            "blue"
+          ],
+          [
+            "enter",
+            "see",
+            "ok"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-conclusion",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "太阳",
+              "entities": [
+                "sun"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "大气",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "散射光",
+              "entities": [
+                "blueScatter",
+                "redPass"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "观察者",
+              "entities": [
+                "eye",
+                "sky"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sun",
+              "kind": "institution",
+              "label": "太阳",
+              "tone": "primary"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子"
+            },
+            {
+              "id": "blueScatter",
+              "kind": "document",
+              "label": "散射蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "redPass",
+              "kind": "document",
+              "label": "红光"
+            },
+            {
+              "id": "eye",
+              "kind": "person",
+              "label": "观察者"
+            },
+            {
+              "id": "sky",
+              "kind": "document",
+              "label": "天空背景",
+              "tone": "primary"
+            }
+          ],
+          "tags": [
+            {
+              "id": "blueStrong",
+              "entity": "blueScatter",
+              "text": "散射强",
+              "tone": "primary"
+            },
+            {
+              "id": "redWeak",
+              "entity": "redPass",
+              "text": "散射弱",
+              "tone": "warn"
+            },
+            {
+              "id": "skyBlue",
+              "entity": "sky",
+              "text": "呈蓝色",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "sunAir",
+              "from": "sun",
+              "to": "air",
+              "label": "阳光"
+            },
+            {
+              "id": "airBlue",
+              "from": "air",
+              "to": "blueScatter",
+              "label": "散射蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "airRed",
+              "from": "air",
+              "to": "redPass",
+              "label": "散射弱",
+              "tone": "warn"
+            },
+            {
+              "id": "enter",
+              "from": "blueScatter",
+              "to": "eye",
+              "label": "进入眼睛",
+              "tone": "primary"
+            },
+            {
+              "id": "see",
+              "from": "eye",
+              "to": "sky",
+              "label": "看到蓝天",
+              "tone": "primary"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok",
+              "entity": "sky",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "sun",
+            "air"
+          ],
+          [
+            "sunAir",
+            "blueScatter",
+            "redPass",
+            "blueStrong",
+            "redWeak"
+          ],
+          [
+            "eye",
+            "sky",
+            "skyBlue"
+          ],
+          [
+            "airBlue",
+            "airRed",
+            "enter",
+            "see",
+            "ok"
+          ]
+        ]
+      }
+    ],
+    "canvases": [
+      {
+        "id": "canvas-sky-blue",
+        "steps": [
+          {
+            "stepRef": "step-reason-1",
+            "reveal": [
+              [
+                "sun"
+              ],
+              [
+                "sunlight"
+              ],
+              [
+                "red",
+                "blue",
+                "continuous",
+                "notsingle"
+              ],
+              [
+                "emit",
+                "has-red",
+                "has-blue"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-2",
+            "reveal": [
+              [
+                "air"
+              ],
+              [
+                "scatter",
+                "small",
+                "alldir"
+              ],
+              [
+                "enter",
+                "bend"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-3",
+            "reveal": [
+              [
+                "blueScatter",
+                "redScatter"
+              ],
+              [
+                "strong",
+                "weak"
+              ],
+              [
+                "hitB",
+                "hitR",
+                "scatterB",
+                "scatterR"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-reason-4",
+            "reveal": [
+              [
+                "eye",
+                "sky"
+              ],
+              [
+                "alldir-blue",
+                "sky-blue"
+              ],
+              [
+                "enter-eye",
+                "see"
+              ],
+              [
+                "ok"
+              ]
+            ]
+          },
+          {
+            "stepRef": "step-conclusion",
+            "reveal": [
+              [
+                "sunAir"
+              ]
+            ]
+          }
+        ],
+        "visual": {
+          "columns": [
+            {
+              "id": "c-sun",
+              "title": "太阳",
+              "entities": [
+                "sun"
+              ]
+            },
+            {
+              "id": "c-sunlight",
+              "title": "太阳光",
+              "entities": [
+                "sunlight",
+                "red",
+                "blue"
+              ]
+            },
+            {
+              "id": "c-atmosphere",
+              "title": "大气分子",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c-scatter",
+              "title": "散射光",
+              "entities": [
+                "scatter",
+                "blueScatter",
+                "redScatter"
+              ]
+            },
+            {
+              "id": "c-observer",
+              "title": "观察者",
+              "entities": [
+                "eye"
+              ]
+            },
+            {
+              "id": "c-sky",
+              "title": "天空",
+              "entities": [
+                "sky"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sun",
+              "kind": "institution",
+              "label": "太阳",
+              "tone": "primary"
+            },
+            {
+              "id": "sunlight",
+              "kind": "document",
+              "label": "太阳光",
+              "tone": "neutral"
+            },
+            {
+              "id": "red",
+              "kind": "document",
+              "label": "红光",
+              "tone": "neutral"
+            },
+            {
+              "id": "blue",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子",
+              "tone": "neutral"
+            },
+            {
+              "id": "scatter",
+              "kind": "document",
+              "label": "散射光",
+              "tone": "neutral"
+            },
+            {
+              "id": "blueScatter",
+              "kind": "document",
+              "label": "散射蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "redScatter",
+              "kind": "document",
+              "label": "红光散射",
+              "tone": "warn"
+            },
+            {
+              "id": "eye",
+              "kind": "person",
+              "label": "观察者",
+              "tone": "neutral"
+            },
+            {
+              "id": "sky",
+              "kind": "document",
+              "label": "天空背景",
+              "tone": "primary"
+            }
+          ],
+          "tags": [
+            {
+              "id": "continuous",
+              "entity": "sunlight",
+              "text": "连续光谱",
+              "tone": "neutral"
+            },
+            {
+              "id": "notsingle",
+              "entity": "sunlight",
+              "text": "非单一色",
+              "tone": "primary"
+            },
+            {
+              "id": "small",
+              "entity": "air",
+              "text": "远小于波长",
+              "tone": "primary"
+            },
+            {
+              "id": "alldir",
+              "entity": "scatter",
+              "text": "向各方向",
+              "tone": "neutral"
+            },
+            {
+              "id": "strong",
+              "entity": "blueScatter",
+              "text": "散射强",
+              "tone": "primary"
+            },
+            {
+              "id": "weak",
+              "entity": "redScatter",
+              "text": "散射弱",
+              "tone": "warn"
+            },
+            {
+              "id": "alldir-blue",
+              "entity": "blueScatter",
+              "text": "来自各方向",
+              "tone": "primary"
+            },
+            {
+              "id": "sky-blue",
+              "entity": "sky",
+              "text": "呈蓝色",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "emit",
+              "from": "sun",
+              "to": "sunlight",
+              "label": "发出",
+              "tone": "neutral"
+            },
+            {
+              "id": "has-red",
+              "from": "sunlight",
+              "to": "red",
+              "label": "含红光",
+              "tone": "neutral"
+            },
+            {
+              "id": "has-blue",
+              "from": "sunlight",
+              "to": "blue",
+              "label": "含蓝光",
+              "tone": "neutral"
+            },
+            {
+              "id": "enter",
+              "from": "sunlight",
+              "to": "air",
+              "label": "进入大气",
+              "tone": "neutral"
+            },
+            {
+              "id": "bend",
+              "from": "air",
+              "to": "scatter",
+              "label": "散射",
+              "tone": "primary"
+            },
+            {
+              "id": "hitB",
+              "from": "blue",
+              "to": "air",
+              "label": "遇到",
+              "tone": "neutral"
+            },
+            {
+              "id": "hitR",
+              "from": "red",
+              "to": "air",
+              "label": "遇到",
+              "tone": "neutral"
+            },
+            {
+              "id": "scatterB",
+              "from": "air",
+              "to": "blueScatter",
+              "label": "散射蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "scatterR",
+              "from": "air",
+              "to": "redScatter",
+              "label": "散射弱",
+              "tone": "warn"
+            },
+            {
+              "id": "enter-eye",
+              "from": "blueScatter",
+              "to": "eye",
+              "label": "进入眼睛",
+              "tone": "primary"
+            },
+            {
+              "id": "see",
+              "from": "eye",
+              "to": "sky",
+              "label": "看到蓝色",
+              "tone": "primary"
+            },
+            {
+              "id": "sunAir",
+              "from": "sun",
+              "to": "air",
+              "label": "阳光",
+              "tone": "neutral"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok",
+              "entity": "sky",
+              "kind": "tick"
+            }
+          ]
+        }
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "SCENARIO_CANVAS_FIXED",
+        "severity": "info",
+        "message": "canvas-reason-1：少于两个步骤，保留 panel 回退",
+        "targetRef": "canvas-reason-1"
+      },
+      {
+        "code": "SCENARIO_CANVAS_FIXED",
+        "severity": "info",
+        "message": "canvas-reason-2：少于两个步骤，保留 panel 回退",
+        "targetRef": "canvas-reason-2"
+      },
+      {
+        "code": "SCENARIO_CANVAS_FIXED",
+        "severity": "info",
+        "message": "canvas-reason-3：少于两个步骤，保留 panel 回退",
+        "targetRef": "canvas-reason-3"
+      }
+    ]
+  },
+  "diagnostics": []
+}

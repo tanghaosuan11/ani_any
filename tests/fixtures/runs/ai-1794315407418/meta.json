@@ -1,0 +1,15 @@
+{
+  "runId": "ai-1794315407418",
+  "source": "player",
+  "question": "一辆汽车以 20 m/s 的速度行驶，紧急刹车后做匀减速运动，加速度大小为 4 m/s²。求刹车后 6 秒内汽车的位移。",
+  "createdAt": "2026-11-10T12:56:47.418Z",
+  "status": "completed",
+  "domain": "general",
+  "enhancement": {
+    "status": "done",
+    "stages": [
+      "scenario",
+      "flow-plan"
+    ]
+  }
+}

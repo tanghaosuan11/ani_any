@@ -1,0 +1,337 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "narrative",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "太阳光包含从红光到蓝紫光的连续可见光谱，并非单一颜色。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "大气分子尺度远小于可见光波长，太阳光穿过大气时会发生瑞利散射。"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "瑞利散射强度近似与波长的四次方成反比，因此波长较短的蓝光比红光被散射得更强。"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "被大气分子散射到天空各个方向的蓝光进入观察者眼睛，使天空背景呈现蓝色。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "天空呈蓝色主要是因为大气分子对太阳光中短波长蓝光的瑞利散射远强于长波长光，散射到各方向的蓝光进入"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：太阳光、蓝光、大气分子 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "太阳光：来自太阳的电磁辐射，包含多种波长的可见光。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "蓝光：可见光中波长较短、靠近蓝端的部分。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "大气分子：构成地球大气的微小分子，其尺度远小于可见光波长。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "太阳光包含从红光到蓝紫光的连续可见光谱，并非单一颜色。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "大气分子尺度远小于可见光波长，太阳光穿过大气时会发生瑞利散射。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "瑞利散射强度近似与波长的四次方成反比，因此波长较短的蓝光比红光被散射得更强。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "被大气分子散射到天空各个方向的蓝光进入观察者眼睛，使天空背景呈现蓝色。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "天空呈蓝色主要是因为大气分子对太阳光中短波长蓝光的瑞利散射远强于长波长光，散射到各方向的蓝光进入",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "guided-practice"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 19
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 8
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "flow",
+        "nodes": [
+          "scenario-beat-step-reason-1:scenario@overlay",
+          "scenario-beat-step-reason-2:scenario@overlay",
+          "scenario-beat-step-reason-3:scenario@overlay",
+          "scenario-beat-step-reason-4:scenario@overlay",
+          "scenario-beat-step-conclusion:scenario@overlay"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1",
+            "partChanges": 48
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 56
+          },
+          {
+            "id": "beat-step-reason-3",
+            "partChanges": 64
+          },
+          {
+            "id": "beat-step-reason-4",
+            "partChanges": 73
+          },
+          {
+            "id": "beat-step-conclusion",
+            "partChanges": 74
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 59180,
+    "timeline": {
+      "show": 153,
+      "tween": 36,
+      "hide": 210,
+      "narration": 9
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "schemaVersion": "reveal/1",
+        "feature": "interaction.reveal",
+        "payload": {
+          "trigger": "ui:entry-beat-step-relations-1",
+          "targets": [
+            "ui:reference-beat-step-relations-1"
+          ],
+          "freezeAt": 25960,
+          "dim": {
+            "nodeIds": [
+              "scene:scene-1",
+              "scene:scene-2"
+            ],
+            "opacity": 0.3
+          },
+          "hitAreas": {
+            "trigger": {
+              "x": 27,
+              "y": 27,
+              "width": 67,
+              "height": 67,
+              "space": "screen"
+            },
+            "targets": [
+              {
+                "x": 320,
+                "y": 180,
+                "width": 1280,
+                "height": 720,
+                "space": "screen"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ii-beat-step-conclusion-match",
+        "kind": "match",
+        "schemaVersion": "match/1",
+        "feature": "interaction.match",
+        "payload": {
+          "items": [
+            {
+              "id": "sunlight",
+              "label": "太阳光"
+            },
+            {
+              "id": "atmosphere_molecules",
+              "label": "大气分子"
+            },
+            {
+              "id": "rayleigh_scattering",
+              "label": "瑞利散射"
+            },
+            {
+              "id": "wavelength",
+              "label": "波长"
+            }
+          ],
+          "targets": [
+            {
+              "id": "wavelength-definition",
+              "label": "光波相邻波峰之间的距离，不同颜色可见光对应不同波长。"
+            },
+            {
+              "id": "rayleigh_scattering-definition",
+              "label": "粒子尺度远小于入射光波长时发生的弹性散射，散射强度强烈依赖波长。"
+            },
+            {
+              "id": "atmosphere_molecules-definition",
+              "label": "构成地球大气的微小分子，其尺度远小于可见光波长。"
+            },
+            {
+              "id": "sunlight-definition",
+              "label": "来自太阳的电磁辐射，包含多种波长的可见光。"
+            }
+          ],
+          "correct": {
+            "sunlight": "sunlight-definition",
+            "atmosphere_molecules": "atmosphere_molecules-definition",
+            "rayleigh_scattering": "rayleigh_scattering-definition",
+            "wavelength": "wavelength-definition"
+          },
+          "pauseAt": 59180,
+          "label": "配对概念与定义"
+        }
+      }
+    ],
+    "sha256": "33110b1c0afc3a9c"
+  }
+}

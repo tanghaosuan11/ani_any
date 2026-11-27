@@ -1,0 +1,38 @@
+{
+  "kind": "flow-plan",
+  "schemaVersion": "flow-plan/1",
+  "producer": {
+    "stageId": "flow-plan",
+    "contractVersion": "1",
+    "implementationVersion": "1",
+    "runId": "run-1794460752989",
+    "stageRunId": "a45891b6-a911-4ae6-80df-1121382fa338"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "7cc47b4c285934e296bbb00072609da28e0d6ecc20c85a1096541df7ff9c0383",
+      "storageKey": "content-model/7cc47b4c285934e296bbb00072609da28e0d6ecc20c85a1096541df7ff9c0383",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "flow-plan/1",
+    "id": "fp-631da2392f",
+    "diagnostics": [
+      {
+        "code": "FLOW_SKIPPED",
+        "severity": "info",
+        "message": "未注入模型，跳过流程图"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "FLOW_SKIPPED",
+      "severity": "info",
+      "message": "未注入模型，跳过流程图"
+    }
+  ]
+}

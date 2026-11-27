@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+ai-runs/
+*.log
+.DS_Store
+test-results/
+playwright-report/
+tests/visual/__output__/
+.expo/
+.expo-export*/
+dist-embed/
+# Expo prebuild 生成的原生目录（按需生成，不提交）
+apps/player-mobile/android/
+apps/player-mobile/ios/
+.cache/

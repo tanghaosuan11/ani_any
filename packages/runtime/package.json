@@ -1,0 +1,14 @@
+{
+  "name": "@aniany/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@aniany/contracts": "workspace:*",
+    "@aniany/core": "workspace:*"
+  }
+}

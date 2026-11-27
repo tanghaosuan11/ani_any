@@ -1,0 +1,307 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "comparative",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "能量密度决定了同样重量/体积能装多少电：锂离子约 150–250 Wh/kg，钠离子约 100–"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "成本与资源：铅酸原料便宜、工艺成熟，度电成本最低；锂受锂、钴、镍价格与资源分布影响，成本波动大；"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "寿命：锂离子（尤其磷酸铁锂）循环次数可达数千次；钠离子居中（约两千至数千次，随体系而异）；铅酸通"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "安全与环境：铅酸是水系电解液，本征不易起火，但铅和电解液有污染风险（好在回收率很高）；锂离子用有"
+      },
+      {
+        "id": "step-reason-5",
+        "kind": "reason",
+        "refs": 0,
+        "description": "低温性能：钠离子在 -20℃ 左右容量保持率通常优于磷酸铁锂，铅酸低温容量衰减最明显。"
+      },
+      {
+        "id": "step-reason-6",
+        "kind": "reason",
+        "refs": 0,
+        "description": "因此选型看场景：电动自行车/启停/储能备电看铅酸的低成本；电动车、消费电子、长寿命储能看锂；大规"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "三者没有绝对最优，差别在于取舍：锂离子电池能量密度最高、循环寿命最长，但成本高且存在热失控风险；"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：能量密度、锂离子电池、度电成本 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "能量密度：单位质量或单位体积储存的能量（Wh/kg 或 Wh/L），直接决定续航与设备重量。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "锂离子电池：以锂离子在正负极间嵌入/脱出实现充放电的二次电池，常见正极有磷酸铁锂、三元（镍钴锰）",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "度电成本：综合考虑初始购置价格与循环寿命后，每千瓦时储能摊到的成本。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "能量密度决定了同样重量/体积能装多少电：锂离子约 150–250 Wh/kg，钠离子约 100–",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "成本与资源：铅酸原料便宜、工艺成熟，度电成本最低；锂受锂、钴、镍价格与资源分布影响，成本波动大；",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "寿命：锂离子（尤其磷酸铁锂）循环次数可达数千次；钠离子居中（约两千至数千次，随体系而异）；铅酸通",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "安全与环境：铅酸是水系电解液，本征不易起火，但铅和电解液有污染风险（好在回收率很高）；锂离子用有",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-5",
+          "step": "step-reason-5",
+          "narration": "低温性能：钠离子在 -20℃ 左右容量保持率通常优于磷酸铁锂，铅酸低温容量衰减最明显。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-6",
+          "step": "step-reason-6",
+          "narration": "因此选型看场景：电动自行车/启停/储能备电看铅酸的低成本；电动车、消费电子、长寿命储能看锂；大规",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "三者没有绝对最优，差别在于取舍：锂离子电池能量密度最高、循环寿命最长，但成本高且存在热失控风险；",
+          "sentences": 7,
+          "capabilities": [
+            "visual.steps"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "compare",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 27
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 16
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "center",
+        "nodes": [
+          "compare-scene-2:compare"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1"
+          },
+          {
+            "id": "beat-step-reason-2"
+          },
+          {
+            "id": "beat-step-reason-3"
+          },
+          {
+            "id": "beat-step-reason-4"
+          },
+          {
+            "id": "beat-step-reason-5"
+          },
+          {
+            "id": "beat-step-reason-6"
+          },
+          {
+            "id": "beat-step-conclusion"
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 179300,
+    "timeline": {
+      "show": 27,
+      "tween": 146,
+      "hide": 28,
+      "narration": 25
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 55220,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "afc2d7a3ea22fb29"
+  }
+}

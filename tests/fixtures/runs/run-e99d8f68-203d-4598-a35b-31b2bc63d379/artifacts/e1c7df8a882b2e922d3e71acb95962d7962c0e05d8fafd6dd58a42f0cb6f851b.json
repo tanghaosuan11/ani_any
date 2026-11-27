@@ -1,0 +1,45 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "3",
+    "runId": "run-e99d8f68-203d-4598-a35b-31b2bc63d379",
+    "stageRunId": "1b9fc05e-38e6-4f45-b3c9-be4449d942e4"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-034220392c",
+    "request": {
+      "question": "比较锂电池、铅酸电池和钠离子电池的主要优缺点。",
+      "language": "zh"
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "比较锂电池、铅酸电池和钠离子电池的主要优缺点。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 23
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "比较锂电池、铅酸电池和钠离子电池的主要优缺点。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 23
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

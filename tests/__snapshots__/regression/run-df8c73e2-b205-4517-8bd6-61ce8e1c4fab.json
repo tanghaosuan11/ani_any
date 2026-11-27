@@ -1,0 +1,279 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "procedural",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "标准牌组与目标：UNO 牌共108张、四色，每人发7张，最先出完手牌者获胜。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "出牌规则：轮到自己时，打出一张与弃牌堆顶牌颜色、数字或符号相同的牌，或打出万能牌；没有可出的牌就"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "功能牌效果：Skip 跳过下家，Reverse 改变方向，Draw Two 让下家摸2张并跳过，"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "喊 UNO 与罚则：手中只剩1张时必须喊 UNO；若未喊并被发现，通常罚摸2张。不同版本或房规对"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "UNO 是匹配颜色/数字/符号的出牌游戏：每人7张，轮流出牌，先出完手牌者胜；剩1张时要喊 UN"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：牌组、功能牌、万能牌 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "牌组：UNO 使用的整套牌，包含数字牌、功能牌和万能牌。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "功能牌：Skip、Reverse、Draw Two 等具有特殊效果的牌。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "万能牌：Wild 和 Wild Draw Four 等可指定颜色的牌。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "标准牌组与目标：UNO 牌共108张、四色，每人发7张，最先出完手牌者获胜。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "出牌规则：轮到自己时，打出一张与弃牌堆顶牌颜色、数字或符号相同的牌，或打出万能牌；没有可出的牌就",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "功能牌效果：Skip 跳过下家，Reverse 改变方向，Draw Two 让下家摸2张并跳过，",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "喊 UNO 与罚则：手中只剩1张时必须喊 UNO；若未喊并被发现，通常罚摸2张。不同版本或房规对",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "UNO 是匹配颜色/数字/符号的出牌游戏：每人7张，轮流出牌，先出完手牌者胜；剩1张时要喊 UN",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 28
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 15
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "flow-scene-2:flowchart@aside",
+          "n-beat-step-reason-1:procedure-step",
+          "n-beat-step-reason-2:procedure-step",
+          "n-beat-step-reason-3:procedure-step",
+          "n-beat-step-reason-4:procedure-step",
+          "n-beat-step-conclusion:procedure-step"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1",
+            "partChanges": 12
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-reason-3",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-4",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-conclusion",
+            "partChanges": 1
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 99880,
+    "timeline": {
+      "show": 43,
+      "tween": 84,
+      "hide": 43,
+      "narration": 14
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 33660,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "5d6a985b1450cb77"
+  }
+}

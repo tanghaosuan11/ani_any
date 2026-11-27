@@ -1,0 +1,163 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "computed",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-1",
+        "kind": "derivation",
+        "title": "观察",
+        "formula": "3x - 5 = 10",
+        "refs": 0,
+        "description": "原方程：3x - 5 = 10"
+      },
+      {
+        "id": "step-2",
+        "kind": "derivation",
+        "title": "移项",
+        "formula": "3x = 10 + 5",
+        "refs": 0,
+        "description": "两边同时加上 5"
+      },
+      {
+        "id": "step-3",
+        "kind": "derivation",
+        "title": "化简",
+        "formula": "3x = 15",
+        "refs": 0,
+        "description": "合并得到 3x = 15"
+      },
+      {
+        "id": "step-4",
+        "kind": "derivation",
+        "title": "求解",
+        "formula": "x = 5",
+        "refs": 0,
+        "description": "两边同时除以 3"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-1",
+          "step": "step-1",
+          "narration": "原方程：3x - 5 = 10",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-2",
+          "step": "step-2",
+          "narration": "两边同时加上 5",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        },
+        {
+          "id": "beat-step-3",
+          "step": "step-3",
+          "narration": "合并得到 3x = 15",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ],
+          "interactions": [
+            "check-understanding"
+          ]
+        },
+        {
+          "id": "beat-step-4",
+          "step": "step-4",
+          "narration": "两边同时除以 3",
+          "sentences": 1,
+          "capabilities": [
+            "visual.equation.transform"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "derivation",
+        "nodes": [
+          "title-scene-1:text@title",
+          "n-beat-step-1:equation",
+          "n-beat-step-2:equation",
+          "n-beat-step-3:equation",
+          "n-beat-step-4:equation"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-1"
+          },
+          {
+            "id": "beat-step-2"
+          },
+          {
+            "id": "beat-step-3"
+          },
+          {
+            "id": "beat-step-4"
+          }
+        ]
+      }
+    ],
+    "ui": []
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 9460,
+    "timeline": {
+      "show": 20,
+      "narration": 4,
+      "tween": 3,
+      "move": 6,
+      "highlight": 4,
+      "hide": 1
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-3-fill",
+        "kind": "fill",
+        "schemaVersion": "fill/1",
+        "feature": "interaction.fill",
+        "payload": {
+          "input": "number",
+          "answers": [
+            "x = 5",
+            "x=5",
+            "5"
+          ],
+          "pauseAt": 7700,
+          "label": "最终答案"
+        }
+      }
+    ],
+    "sha256": "679f912fade73313"
+  }
+}

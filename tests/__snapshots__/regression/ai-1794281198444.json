@@ -1,0 +1,356 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "narrative",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "太阳光包含连续的可见光谱，其中蓝光波长约450nm，红光约700nm，各色光同时进入大气。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "大气分子（氮气、氧气等）的尺度远小于可见光波长，此时发生的散射属于瑞利散射，散射强度与波长的四次"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "按1/λ⁴计算，蓝光被散射的强度约为红光的(700/450)⁴≈5～6倍，因此天空的散射光以短波"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "紫光波长更短、散射更强，但太阳光谱中紫光能量较低，且人眼视锥细胞对紫光敏感度远低于蓝光，综合感知"
+      },
+      {
+        "id": "step-reason-5",
+        "kind": "reason",
+        "refs": 0,
+        "description": "同一机制也能解释日落时太阳偏红：阳光斜穿大气路径变长，蓝光沿途被散射殆尽，只剩长波红光直射入眼。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "因为太阳光中波长较短的蓝光被大气分子强烈地瑞利散射，散射光从天空各个方向进入人眼，所以天空看起来"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：瑞利散射、大气分子、波长依赖的散射强度 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "瑞利散射：当散射粒子尺度远小于入射光波长时发生的弹性散射，散射强度与波长四次方成反比。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "大气分子：氮气、氧气等分子，线度约0.1～0.3nm，远小于可见光波长（400～700nm），是",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "波长依赖的散射强度：瑞利散射强度I∝1/λ⁴，波长越短散射越强，这是天空呈蓝色、日落呈红色的核心",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "太阳光包含连续的可见光谱，其中蓝光波长约450nm，红光约700nm，各色光同时进入大气。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "大气分子（氮气、氧气等）的尺度远小于可见光波长，此时发生的散射属于瑞利散射，散射强度与波长的四次",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "按1/λ⁴计算，蓝光被散射的强度约为红光的(700/450)⁴≈5～6倍，因此天空的散射光以短波",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "紫光波长更短、散射更强，但太阳光谱中紫光能量较低，且人眼视锥细胞对紫光敏感度远低于蓝光，综合感知",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-5",
+          "step": "step-reason-5",
+          "narration": "同一机制也能解释日落时太阳偏红：阳光斜穿大气路径变长，蓝光沿途被散射殆尽，只剩长波红光直射入眼。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "因为太阳光中波长较短的蓝光被大气分子强烈地瑞利散射，散射光从天空各个方向进入人眼，所以天空看起来",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "guided-practice"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 22
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 9
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "flow",
+        "nodes": [
+          "n-beat-step-reason-1:text",
+          "n-beat-step-reason-3:text",
+          "scenario-beat-step-reason-2:scenario@overlay",
+          "scenario-beat-step-reason-4:scenario@overlay",
+          "scenario-beat-step-reason-5:scenario@overlay",
+          "scenario-beat-step-conclusion:scenario@overlay"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1"
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 13
+          },
+          {
+            "id": "beat-step-reason-3"
+          },
+          {
+            "id": "beat-step-reason-4",
+            "partChanges": 14
+          },
+          {
+            "id": "beat-step-reason-5",
+            "partChanges": 19
+          },
+          {
+            "id": "beat-step-conclusion",
+            "partChanges": 16
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 107360,
+    "timeline": {
+      "show": 88,
+      "tween": 44,
+      "hide": 26,
+      "narration": 10
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "schemaVersion": "reveal/1",
+        "feature": "interaction.reveal",
+        "payload": {
+          "trigger": "ui:entry-beat-step-relations-1",
+          "targets": [
+            "ui:reference-beat-step-relations-1"
+          ],
+          "freezeAt": 49060,
+          "dim": {
+            "nodeIds": [
+              "scene:scene-1",
+              "scene:scene-2"
+            ],
+            "opacity": 0.3
+          },
+          "hitAreas": {
+            "trigger": {
+              "x": 27,
+              "y": 27,
+              "width": 67,
+              "height": 67,
+              "space": "screen"
+            },
+            "targets": [
+              {
+                "x": 320,
+                "y": 180,
+                "width": 1280,
+                "height": 720,
+                "space": "screen"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ii-beat-step-conclusion-match",
+        "kind": "match",
+        "schemaVersion": "match/1",
+        "feature": "interaction.match",
+        "payload": {
+          "items": [
+            {
+              "id": "k1",
+              "label": "太阳光光谱"
+            },
+            {
+              "id": "k2",
+              "label": "瑞利散射"
+            },
+            {
+              "id": "k3",
+              "label": "波长依赖的散射强度"
+            },
+            {
+              "id": "k4",
+              "label": "大气分子"
+            }
+          ],
+          "targets": [
+            {
+              "id": "k4-definition",
+              "label": "氮气、氧气等分子，线度约0.1～0.3nm，远小于可见光波长（400～700nm），是瑞利散射的散射体。"
+            },
+            {
+              "id": "k3-definition",
+              "label": "瑞利散射强度I∝1/λ⁴，波长越短散射越强，这是天空呈蓝色、日落呈红色的核心定量依据。"
+            },
+            {
+              "id": "k2-definition",
+              "label": "当散射粒子尺度远小于入射光波长时发生的弹性散射，散射强度与波长四次方成反比。"
+            },
+            {
+              "id": "k1-definition",
+              "label": "太阳辐射在可见光波段近似连续谱，包含红、橙、黄、绿、蓝、紫等各种波长的光，混合后呈白色。"
+            }
+          ],
+          "correct": {
+            "k1": "k1-definition",
+            "k2": "k2-definition",
+            "k3": "k3-definition",
+            "k4": "k4-definition"
+          },
+          "pauseAt": 107360,
+          "label": "配对概念与定义"
+        }
+      }
+    ],
+    "sha256": "dc4377dfbf8a53a6"
+  }
+}

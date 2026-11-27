@@ -1,0 +1,290 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "15",
+    "runId": "run-d6838720-121f-4d50-9522-0fc913fd9616",
+    "stageRunId": "9af4ece8-018e-4f89-a1eb-6a1ce0bfddaa"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "240fab7b648f96499b7f85933b4dc2d53b93d62270e3e0abc355ad452104cd38",
+      "storageKey": "source-bundle/240fab7b648f96499b7f85933b4dc2d53b93d62270e3e0abc355ad452104cd38",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-240fab7b64",
+    "concepts": [
+      {
+        "id": "c_sunlight",
+        "term": "太阳光",
+        "definition": "来自太阳的电磁辐射，包含不同波长的可见光，混合后通常呈白色。",
+        "aliases": [
+          "白光",
+          "阳光"
+        ]
+      },
+      {
+        "id": "c_atmosphere",
+        "term": "大气分子",
+        "definition": "大气中的氮气、氧气等分子，其尺度远小于可见光波长。",
+        "aliases": [
+          "气体分子",
+          "空气分子"
+        ]
+      },
+      {
+        "id": "c_rayleigh",
+        "term": "瑞利散射",
+        "definition": "粒子尺度远小于入射光波长时发生的弹性散射，散射强度近似与波长四次方成反比。",
+        "aliases": [
+          "分子散射"
+        ]
+      },
+      {
+        "id": "c_wavelength",
+        "term": "波长",
+        "definition": "光波相邻波峰之间的距离；可见光中蓝光波长较短，红光波长较长。",
+        "aliases": []
+      },
+      {
+        "id": "c_blue_sky",
+        "term": "天空呈蓝色",
+        "definition": "观察者从天空各个方向接收到较强短波散射光而形成的主观颜色感知。",
+        "aliases": [
+          "蓝天"
+        ]
+      },
+      {
+        "id": "c_human_eye",
+        "term": "人眼视觉",
+        "definition": "人眼对不同波长光的敏感度不同，对紫光敏感度低于蓝光，并综合形成颜色感知。",
+        "aliases": [
+          "视觉感知"
+        ]
+      },
+      {
+        "id": "c_sunset",
+        "term": "日出日落偏红",
+        "definition": "太阳高度低时光线穿过大气的路径更长，蓝光被大量散射掉，直射光相对偏红橙。",
+        "aliases": [
+          "晚霞",
+          "朝霞"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "cl1",
+        "text": "太阳光由不同波长的可见光组成，包含蓝光和红光等成分。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl2",
+        "text": "大气中的氮、氧等分子尺度远小于可见光波长，太阳光穿过大气时会发生瑞利散射。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl3",
+        "text": "瑞利散射强度近似与波长四次方成反比，因此短波蓝光被散射的程度显著强于长波红光。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl4",
+        "text": "被大气分子散射的蓝光从天空各个方向进入观察者眼睛，使天空背景呈现蓝色。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl5",
+        "text": "紫光散射也较强，但太阳光谱中紫光较少、大气吸收一部分且人眼对紫光敏感度较低，综合感知偏蓝。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl6",
+        "text": "日出日落时太阳光穿过大气的路径更长，蓝光被大量散射掉，直射光相对偏红橙。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "depends",
+        "fromRef": "c_rayleigh",
+        "toRef": "c_atmosphere"
+      },
+      {
+        "id": "r2",
+        "kind": "depends",
+        "fromRef": "c_rayleigh",
+        "toRef": "c_wavelength"
+      },
+      {
+        "id": "r3",
+        "kind": "causes",
+        "fromRef": "c_rayleigh",
+        "toRef": "c_blue_sky"
+      },
+      {
+        "id": "r4",
+        "kind": "depends",
+        "fromRef": "c_blue_sky",
+        "toRef": "c_human_eye"
+      },
+      {
+        "id": "r5",
+        "kind": "contrasts",
+        "fromRef": "c_blue_sky",
+        "toRef": "c_sunset"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "天空的实际颜色还会受太阳高度、气溶胶、云层和观测方向等条件影响，本解释采用晴朗大气的典型情形。",
+        "severity": "info"
+      },
+      {
+        "id": "u2",
+        "note": "关于紫光贡献的解释是简化说明，实际天空颜色由太阳光谱、大气吸收和人类色觉共同决定。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "explain",
+      "contentKind": "narrative",
+      "audience": {
+        "language": "zh-CN",
+        "level": "general"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "天空呈蓝色主要是大气对太阳光的瑞利散射造成的：氮、氧等气体分子对短波蓝光的散射远强于长波红光，使蓝光从天空各个方向进入眼睛；紫光虽散射更强，但太阳辐射中较少、部分被吸收且人眼不敏感，综合感知为蓝色。",
+      "explanation": [
+        "太阳光包含从红到紫的连续可见光谱，蓝光是其中一部分。",
+        "大气分子尺度远小于可见光波长，太阳光穿过时会发生瑞利散射。",
+        "瑞利散射强度近似与波长的四次方成反比，因此短波蓝光被散射得比长波红光强得多。",
+        "被大气分子散射的蓝光从天空各个方向进入观察者眼睛，所以天空背景看起来是蓝色。",
+        "紫光散射也较强，但太阳光谱中紫光较少、大气会吸收一部分，且人眼对紫光敏感度较低，最终主观感知偏蓝。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "cl1"
+        ],
+        [
+          "cl2"
+        ],
+        [
+          "cl3"
+        ],
+        [
+          "cl4"
+        ],
+        [
+          "cl5"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "explanationUnits": [
+      {
+        "id": "u1",
+        "text": "太阳光由不同波长的可见光组成，含蓝光和红光等。",
+        "claimRefs": [
+          "cl1"
+        ],
+        "relationRefs": [],
+        "role": "definition"
+      },
+      {
+        "id": "u2",
+        "text": "大气氮、氧等分子远小于可见光波长，太阳光穿过时发生瑞利散射。",
+        "claimRefs": [
+          "cl2"
+        ],
+        "relationRefs": [
+          "r1",
+          "r2"
+        ],
+        "role": "mechanism"
+      },
+      {
+        "id": "u3",
+        "text": "瑞利散射强度约与波长四次方成反比，短波蓝光散射远强于长波红光。",
+        "claimRefs": [
+          "cl3"
+        ],
+        "relationRefs": [
+          "r2"
+        ],
+        "role": "mechanism"
+      },
+      {
+        "id": "u4",
+        "text": "被大气分子散射的蓝光从各方向进入眼睛，故天空呈蓝色。",
+        "claimRefs": [
+          "cl4"
+        ],
+        "relationRefs": [
+          "r3",
+          "r4"
+        ],
+        "role": "mechanism"
+      },
+      {
+        "id": "u5",
+        "text": "紫光散射也强，但太阳光谱中紫光较少、大气吸收部分，且人眼对紫光敏感度低，综合感知偏蓝。",
+        "claimRefs": [
+          "cl5"
+        ],
+        "relationRefs": [
+          "r4"
+        ],
+        "role": "mechanism"
+      },
+      {
+        "id": "u6",
+        "text": "日出日落时阳光穿过大气路径更长，蓝光被大量散射，直射光偏红橙。",
+        "claimRefs": [
+          "cl6"
+        ],
+        "relationRefs": [
+          "r5"
+        ],
+        "role": "example"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.recording",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "45929e566f2c",
+      "explanationUnitsPromptVersion": "a1/4",
+      "inputHash": "240fab7b648f9649"
+    }
+  },
+  "diagnostics": []
+}

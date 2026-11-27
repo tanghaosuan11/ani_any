@@ -1,0 +1,217 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "ai-1794315407418",
+    "stageRunId": "f8e38be2-0b60-4e9b-8eed-6d69efae3834"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "31a7927e83c366e81ca344eb7efa76fc813a37fbe9d61486c4de8f96a0119805",
+      "storageKey": "source-bundle/31a7927e83c366e81ca344eb7efa76fc813a37fbe9d61486c4de8f96a0119805",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-31a7927e83",
+    "concepts": [
+      {
+        "id": "c1",
+        "term": "初速度 v0",
+        "definition": "刹车开始时的速度，本题为 20 m/s。",
+        "aliases": [
+          "刹车初速度"
+        ]
+      },
+      {
+        "id": "c2",
+        "term": "加速度大小 a",
+        "definition": "匀减速运动中速度变化率的大小，本题为 4 m/s²。",
+        "aliases": [
+          "减速度"
+        ]
+      },
+      {
+        "id": "c3",
+        "term": "匀减速直线运动",
+        "definition": "速度随时间均匀减小、加速度方向与初速度方向相反的直线运动。",
+        "aliases": []
+      },
+      {
+        "id": "c4",
+        "term": "停车时间 t_stop",
+        "definition": "从刹车开始到速度减为 0 所需的时间，t_stop=v0/a。",
+        "aliases": [
+          "刹车停止时间"
+        ]
+      },
+      {
+        "id": "c5",
+        "term": "刹车位移",
+        "definition": "从刹车开始到停止所经过的距离。",
+        "aliases": [
+          "刹车距离"
+        ]
+      },
+      {
+        "id": "c6",
+        "term": "速度公式",
+        "definition": "匀减速阶段可用 v=v0-at，用于判断汽车何时停止。",
+        "aliases": []
+      },
+      {
+        "id": "c7",
+        "term": "位移公式",
+        "definition": "x=v0t-½at²，仅适用于运动过程中尚未停止的匀减速阶段。",
+        "aliases": []
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim-1",
+        "text": "汽车初速度 v0=20 m/s，加速度大小 a=4 m/s²。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "claim-2",
+        "text": "停车时间 t_stop=v0/a=20/4=5 s。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim-3",
+        "text": "6 s 内包含停车时刻，汽车在 5 s 时已停止，之后保持静止，位移不再增加。",
+        "evidenceRefs": [
+          "stem-2"
+        ],
+        "confidence": "high",
+        "verification": "assumption",
+        "modality": "computed"
+      },
+      {
+        "id": "claim-4",
+        "text": "刹车总位移 x=v0²/(2a)=20²/(2×4)=50 m。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim-5",
+        "text": "若对 6 s 直接套 x=v0t-½at²，会得到 48 m；这等价于让汽车在停止后反向加速，不符合刹车过程。",
+        "evidenceRefs": [
+          "stem-2"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "depends",
+        "fromRef": "c4",
+        "toRef": "c1"
+      },
+      {
+        "id": "r2",
+        "kind": "depends",
+        "fromRef": "c4",
+        "toRef": "c2"
+      },
+      {
+        "id": "r3",
+        "kind": "depends",
+        "fromRef": "c5",
+        "toRef": "c4"
+      },
+      {
+        "id": "r4",
+        "kind": "contrasts",
+        "fromRef": "c7",
+        "toRef": "c5"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "题目未显式说明汽车停止后保持静止；按紧急刹车的实际过程取停止后静止，不反向运动。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "solve",
+      "domainPackId": "physics_mechanics",
+      "contentKind": "computed",
+      "audience": {
+        "language": "zh",
+        "level": "高中物理"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "50 m（汽车在 5 s 时已停止，6 s 内位移就是刹车总位移）",
+      "explanation": [
+        "先判断停车时间：取初速度方向为正，a=4 m/s² 的减速运动满足 0=v0-at，故 t_stop=v0/a=20/4=5 s。",
+        "题给时间 6 s 大于停车时间 5 s，说明汽车在 6 s 内已经停止，之后位移不再增加，因此 6 s 内位移等于刹车到停止的总位移。",
+        "用速度—位移关系 v0²=2ax 得 x=v0²/(2a)=20²/(2×4)=50 m。",
+        "不能直接对 6 s 套 x=v0t-½at²，因为那会得到 48 m，相当于认为汽车停止后还会反向加速，不符合刹车实际过程。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "claim-2"
+        ],
+        [
+          "claim-3"
+        ],
+        [
+          "claim-1",
+          "claim-4"
+        ],
+        [
+          "claim-5"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "assessments": [
+      {
+        "spanId": "stem-1",
+        "verdict": "key",
+        "quote": "紧急刹车后做匀减速运动，加速度大小为 4 m/s²。",
+        "reason": "由此得停车时间 5 s，短于题给 6 s，必须先判断汽车是否已经停止。"
+      },
+      {
+        "spanId": "stem-2",
+        "verdict": "key",
+        "quote": "刹车后 6 秒内",
+        "reason": "6 s 超过停车时间 5 s，位移应取到停止时刻为止。"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "84dd56752456",
+      "inputHash": "31a7927e83c366e8"
+    }
+  },
+  "diagnostics": []
+}

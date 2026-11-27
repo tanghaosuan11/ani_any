@@ -1,0 +1,263 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "17",
+    "runId": "run-0fb03427-be6a-4563-aa70-cd5fc82763ec",
+    "stageRunId": "61eb1308-8500-429c-b914-c740977f59a6"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "828b26f8311e50fa83801a576a2badb187a245609604c9e62c74f19509c812cd",
+      "storageKey": "source-bundle/828b26f8311e50fa83801a576a2badb187a245609604c9e62c74f19509c812cd",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-828b26f831",
+    "concepts": [
+      {
+        "id": "cpt_v0",
+        "term": "初速度",
+        "definition": "刹车开始时的速度，题中为 20 m/s，方向取为正方向。",
+        "aliases": [
+          "v0"
+        ]
+      },
+      {
+        "id": "cpt_a",
+        "term": "刹车加速度",
+        "definition": "题中加速度大小为 4 m/s²；因与初速度方向相反，取 a = -4 m/s²。",
+        "aliases": [
+          "a"
+        ]
+      },
+      {
+        "id": "cpt_t_stop",
+        "term": "刹车停止时间",
+        "definition": "速度由 v0 减到 0 所需时间，t停 = v0/|a|。",
+        "aliases": [
+          "停止时间"
+        ]
+      },
+      {
+        "id": "cpt_displacement",
+        "term": "位移",
+        "definition": "从刹车开始到所考察时刻位置的变化量。",
+        "aliases": [
+          "x"
+        ]
+      },
+      {
+        "id": "cpt_uniform_deceleration",
+        "term": "匀减速直线运动",
+        "definition": "加速度恒定且与速度方向相反的直线运动。",
+        "aliases": []
+      },
+      {
+        "id": "cpt_formula_validity",
+        "term": "运动公式适用条件",
+        "definition": "匀减速公式只适用于速度尚未减到零的阶段；汽车停止后不能继续代入公式使其反向运动。",
+        "aliases": []
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "题给初速度 v0 = 20 m/s，加速度大小为 4 m/s²。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c2",
+        "text": "取初速度方向为正方向，则加速度 a = -4 m/s²。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c3",
+        "text": "汽车速度减到零所需时间 t停 = 20/4 = 5 s。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c4",
+        "text": "6 s 长于 5 s，所以汽车在 5 s 时已经停止，6 s 内的位移等于前 5 s 的位移。",
+        "evidenceRefs": [
+          "stem-2"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c5",
+        "text": "前 5 s 位移 x = 20×5 + ½×(-4)×5² = 50 m。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-2"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c6",
+        "text": "若直接把 t = 6 s 代入位移公式会得到 48 m，但这是错误的，因为 5 s 后汽车已停止且不会因刹车而反向运动。",
+        "evidenceRefs": [
+          "stem-2"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "depends",
+        "fromRef": "cpt_t_stop",
+        "toRef": "cpt_v0"
+      },
+      {
+        "id": "r2",
+        "kind": "depends",
+        "fromRef": "cpt_t_stop",
+        "toRef": "cpt_a"
+      },
+      {
+        "id": "r3",
+        "kind": "depends",
+        "fromRef": "cpt_displacement",
+        "toRef": "cpt_t_stop"
+      },
+      {
+        "id": "r4",
+        "kind": "depends",
+        "fromRef": "cpt_displacement",
+        "toRef": "cpt_v0"
+      },
+      {
+        "id": "r5",
+        "kind": "depends",
+        "fromRef": "cpt_displacement",
+        "toRef": "cpt_a"
+      },
+      {
+        "id": "r6",
+        "kind": "depends",
+        "fromRef": "cpt_formula_validity",
+        "toRef": "cpt_t_stop"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "按汽车紧急刹车后速度减到零即停止、不会反向运动处理；这是汽车刹车的常规理想模型。",
+        "severity": "info"
+      },
+      {
+        "id": "u2",
+        "note": "解题中忽略反应时间、空气阻力和路面变化等因素。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "explain",
+      "domainPackId": "physics",
+      "contentKind": "computed",
+      "audience": {
+        "language": "zh",
+        "level": "高中物理"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "刹车后 6 秒内汽车的位移为 50 m，方向与初速度方向相同。",
+      "explanation": [
+        "规定初速度方向为正方向，则加速度 a = -4 m/s²，并先判断汽车何时停下。",
+        "汽车速度减到零所需时间 t停 = v0/|a| = 20/4 = 5 s。",
+        "题求 6 s 内位移，而 6 s > 5 s，所以汽车在 5 s 时已经停止，之后保持静止，位移不再增加。",
+        "因此只计算前 5 s 的位移：x = v0t停 + ½at停² = 20×5 + ½×(-4)×5² = 100 - 50 = 50 m。直接把 t = 6 s 代入会得到 48 m，但那相当于让汽车在停下后反向运动，不符合实际刹车过程。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "c1",
+          "c2"
+        ],
+        [
+          "c3"
+        ],
+        [
+          "c4"
+        ],
+        [
+          "c5",
+          "c6"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "assessments": [
+      {
+        "spanId": "stem-2",
+        "verdict": "key",
+        "quote": "刹车后 6 秒内",
+        "reason": "题给的 6 s 大于汽车停下所需时间 5 s，因此只能计算到 5 s 的位移，并直接决定答案是 50 m，而不会误算成 48 m。"
+      }
+    ],
+    "plots": [
+      {
+        "variable": "t",
+        "label": "刹车时间对比（s）",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "points": [
+          {
+            "value": 5,
+            "closed": true,
+            "label": "停车"
+          },
+          {
+            "value": 6,
+            "closed": true,
+            "label": "题给"
+          }
+        ],
+        "kind": "numberline",
+        "spanId": "stem-2"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.recording",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "56f9fe88637f",
+      "inputHash": "828b26f8311e50fa"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "KNOWLEDGE_KEY_CONDITION_FALLBACK",
+      "severity": "info",
+      "message": "主抽取没有关键条件评判，已补抽并保留"
+    }
+  ]
+}

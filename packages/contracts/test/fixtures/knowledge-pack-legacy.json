@@ -1,0 +1,29 @@
+{
+  "id": "kp-legacy",
+  "concepts": [{ "id": "c1", "term": "瑞利散射" }],
+  "claims": [
+    {
+      "id": "cl1",
+      "text": "短波散射更强",
+      "evidenceRefs": [],
+      "confidence": "high",
+      "verification": "verified",
+      "modality": "text"
+    }
+  ],
+  "relations": [],
+  "uncertainties": [],
+  "frame": {
+    "intent": "explain",
+    "contentKind": "narrative",
+    "audience": { "language": "zh" },
+    "depth": "standard",
+    "requiredCapabilities": []
+  },
+  "conclusion": {
+    "answer": "瑞利散射",
+    "explanation": ["短波散射更强"],
+    "explanationClaimRefs": [["cl1"]]
+  },
+  "modelProvenance": { "provider": "fixture", "model": "fixture", "promptVersion": "1" }
+}

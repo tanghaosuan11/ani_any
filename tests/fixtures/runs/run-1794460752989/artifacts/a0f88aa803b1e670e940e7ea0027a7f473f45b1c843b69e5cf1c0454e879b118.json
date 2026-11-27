@@ -1,0 +1,255 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "run-1794460752989",
+    "stageRunId": "c1b8c16d-258a-423c-acbc-f0e8b4363a43"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "ebd8a03c716d19acac62a99d50b4196642b747779e12ecdf5e55099e9c5fa3e7",
+      "storageKey": "source-bundle/ebd8a03c716d19acac62a99d50b4196642b747779e12ecdf5e55099e9c5fa3e7",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-ebd8a03c71",
+    "concepts": [
+      {
+        "id": "keju",
+        "term": "科举制",
+        "definition": "中国古代通过分科考试公开选拔官员的制度，隋代创立，1905年废止。",
+        "aliases": [
+          "科举",
+          "科举制度"
+        ]
+      },
+      {
+        "id": "jinshi",
+        "term": "进士科",
+        "definition": "科举中最受重视的常科，隋炀帝大业元年始设，以诗赋、策论等取士。",
+        "aliases": [
+          "进士"
+        ]
+      },
+      {
+        "id": "jiupin",
+        "term": "九品中正制",
+        "definition": "魏晋南北朝以门第评定人才的选官制度，科举制兴起后被取代。",
+        "aliases": [
+          "九品中正"
+        ]
+      },
+      {
+        "id": "xiangshi",
+        "term": "乡试",
+        "definition": "明清科举的地方级考试，考中者称举人。",
+        "aliases": [
+          "乡试"
+        ]
+      },
+      {
+        "id": "huishi",
+        "term": "会试",
+        "definition": "明清科举在京城举行的中央级考试，由举人应考，考中者称贡士。",
+        "aliases": [
+          "会试"
+        ]
+      },
+      {
+        "id": "dianshi",
+        "term": "殿试",
+        "definition": "由皇帝主持的最高一级考试，明清考中者称进士；武则天时始设。",
+        "aliases": [
+          "廷试"
+        ]
+      },
+      {
+        "id": "bagu",
+        "term": "八股文",
+        "definition": "明清科举规定的固定文体，按破题、承题等八部分行文，明成化年间定型。",
+        "aliases": [
+          "八股",
+          "制义"
+        ]
+      },
+      {
+        "id": "mifeng",
+        "term": "糊名誊录",
+        "definition": "宋代科举防弊措施，糊名即密封考生姓名，誊录即由专人抄录试卷以防笔迹辨认。",
+        "aliases": [
+          "弥封",
+          "誊录"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "科举制是中国古代以分科考试公开选拔官员的制度，隋代创立，清末废止。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c2",
+        "text": "隋文帝时废九品中正、以分科考试选才；隋炀帝大业元年（605年）设进士科，标志科举制正式形成。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c3",
+        "text": "唐代常科以进士、明经为主，进士科最受重视；武则天时增设殿试与武举。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c4",
+        "text": "宋代确立解试—省试—殿试三级考试，殿试成为常制，并推行糊名（弥封）、誊录以防舞弊，录取规模扩大。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c5",
+        "text": "元代科举以朱熹《四书章句集注》为考试标准，并按蒙古、色目与汉人、南人分榜录取。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c6",
+        "text": "明代科举分乡试、会试、殿试，八股文于成化年间定型，形成秀才—举人—进士的功名阶梯。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c7",
+        "text": "清代沿用科举制度，1905年（光绪三十一年）清廷废科举。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c8",
+        "text": "科举制打破魏晋以来九品中正制下的门第垄断，促进了社会阶层流动。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "contains",
+        "fromRef": "keju",
+        "toRef": "jinshi"
+      },
+      {
+        "id": "r2",
+        "kind": "contains",
+        "fromRef": "keju",
+        "toRef": "bagu"
+      },
+      {
+        "id": "r3",
+        "kind": "contrasts",
+        "fromRef": "jiupin",
+        "toRef": "keju"
+      },
+      {
+        "id": "r4",
+        "kind": "sequence",
+        "fromRef": "xiangshi",
+        "toRef": "huishi"
+      },
+      {
+        "id": "r5",
+        "kind": "sequence",
+        "fromRef": "huishi",
+        "toRef": "dianshi"
+      },
+      {
+        "id": "r6",
+        "kind": "depends",
+        "fromRef": "mifeng",
+        "toRef": "keju"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "科举制创立时间学界有隋文帝开皇年间说与隋炀帝大业元年（605年）设进士科说，教材通常采用后者，时间轴可注明两说。",
+        "severity": "warning"
+      },
+      {
+        "id": "u2",
+        "note": "八股文定型的准确年代与元代科举分榜的具体细则，不同教材表述略有差异。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "explain",
+      "domainPackId": "history-cn",
+      "contentKind": "narrative",
+      "audience": {
+        "language": "zh-CN",
+        "level": "中学"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "科举制可按「隋创立—唐完善—宋改革—明清定型并走向僵化—清末废止」五个阶段梳理成时间轴：隋文帝以分科考试选才，隋炀帝大业元年（605年）设进士科；唐代形成进士、明经等常科并增设殿试、武举；宋代确立解试—省试—殿试三级考试并推行糊名誊录；明清以八股文取士，形成秀才—举人—进士的功名阶梯；1905年（光绪三十一年）科举制被废除。",
+      "explanation": [
+        "起点在隋代：隋文帝废九品中正、以分科考试选拔人才，隋炀帝大业元年设进士科，标志科举制正式形成。",
+        "唐代是完善期：常科以进士、明经为主，进士科最受重视，武则天时增设殿试与武举，考试科目与层级趋于完备。",
+        "宋代是改革期：确立解试—省试—殿试三级考试，殿试成为常制，并用糊名（弥封）、誊录防弊，录取规模明显扩大。",
+        "明清是定型与僵化期：乡试、会试、殿试层层递进，八股文成为固定文体，考试内容以四书五经及朱熹注为准。",
+        "终点在清末：1905年（光绪三十一年）清廷废除科举，科举制退出历史舞台。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "c2"
+        ],
+        [
+          "c3"
+        ],
+        [
+          "c4"
+        ],
+        [
+          "c6"
+        ],
+        [
+          "c7"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "layout": "timeline",
+    "modelProvenance": {
+      "provider": "model.chat.recording",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "26a3bf18a35e",
+      "inputHash": "ebd8a03c716d19ac"
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,415 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "15",
+    "runId": "run-621e50a2-cc88-460b-ab38-ce60d8327435",
+    "stageRunId": "63aa714b-9f76-432a-84a3-c19fbaae50ea"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "564984911bd829a11e6ce3ec636a8500894ea4512e1a7a8d325b5c0b170d6feb",
+      "storageKey": "source-bundle/564984911bd829a11e6ce3ec636a8500894ea4512e1a7a8d325b5c0b170d6feb",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-564984911b",
+    "concepts": [
+      {
+        "id": "keju",
+        "term": "科举制度",
+        "definition": "通过分科考试选拔官员的制度，始于隋，终于清末1905年，以考试成绩而非门第作为选官主要依据。",
+        "aliases": [
+          "科举制",
+          "科举"
+        ]
+      },
+      {
+        "id": "jiupin",
+        "term": "九品中正制",
+        "definition": "魏晋南北朝以中正官品评人物、按门第定品选官的制度，隋文帝时被分科考试取代。",
+        "aliases": [
+          "九品中正"
+        ]
+      },
+      {
+        "id": "jinshi",
+        "term": "进士科",
+        "definition": "科举中最受重视的科目，隋炀帝时始设，唐代尤重进士，宋代以后成为取士主科。",
+        "aliases": [
+          "进士"
+        ]
+      },
+      {
+        "id": "mingjing",
+        "term": "明经科",
+        "definition": "唐代主要考试科目之一，侧重考查儒家经典记诵，地位低于进士科。",
+        "aliases": [
+          "明经"
+        ]
+      },
+      {
+        "id": "dianshi",
+        "term": "殿试",
+        "definition": "由皇帝在殿廷主持的最高一级考试，武则天时创立，宋代成为定制，明清为三级考试最后一环。",
+        "aliases": [
+          "廷试"
+        ]
+      },
+      {
+        "id": "wuju",
+        "term": "武举",
+        "definition": "选拔武艺人才的科举科目，始于武则天时期，与文举并行。",
+        "aliases": [
+          "武科"
+        ]
+      },
+      {
+        "id": "huming",
+        "term": "糊名与誊录",
+        "definition": "宋代为防止阅卷舞弊而采取的措施：糊住考生姓名籍贯，并由专人誊抄试卷。",
+        "aliases": [
+          "糊名",
+          "誊录"
+        ]
+      },
+      {
+        "id": "bagu",
+        "term": "八股取士",
+        "definition": "明清科举规定以四书五经命题、按八股文体作答的考试方式，格式僵化，束缚思想。",
+        "aliases": [
+          "八股文"
+        ]
+      },
+      {
+        "id": "sishuwujing",
+        "term": "四书五经",
+        "definition": "明清科举命题与答题的依据范围，考生须依指定注疏发挥，不得自由议论。",
+        "aliases": [
+          "四书",
+          "五经"
+        ]
+      },
+      {
+        "id": "sanji",
+        "term": "三级考试（乡试—会试—殿试）",
+        "definition": "明清科举的层级结构：乡试中试为举人，会试中试为贡士，殿试分三甲赐进士出身。",
+        "aliases": [
+          "乡试",
+          "会试"
+        ]
+      },
+      {
+        "id": "feichu",
+        "term": "1905年废除科举",
+        "definition": "清末新政中清政府于1905年宣布停止科举考试，科举制正式终结。",
+        "aliases": [
+          "废科举"
+        ]
+      },
+      {
+        "id": "stage_sui",
+        "term": "隋：创立",
+        "definition": "隋文帝废九品中正制、行分科考试；隋炀帝设进士科，科举制形成。",
+        "aliases": [
+          "隋朝"
+        ]
+      },
+      {
+        "id": "stage_tang",
+        "term": "唐：完善",
+        "definition": "太宗广设科目，武则天创殿试与武举，玄宗重诗赋取士，考试程序渐趋完备。",
+        "aliases": [
+          "唐朝"
+        ]
+      },
+      {
+        "id": "stage_song",
+        "term": "宋：发展",
+        "definition": "扩大取士名额，殿试成定制，糊名誊录防弊，王安石变法改以经义策论取士。",
+        "aliases": [
+          "宋朝",
+          "北宋"
+        ]
+      },
+      {
+        "id": "stage_mingqing",
+        "term": "明清：僵化",
+        "definition": "八股取士，考试限定四书五经，乡试—会试—殿试三级制定型，思想控制加强。",
+        "aliases": [
+          "明朝",
+          "清朝"
+        ]
+      },
+      {
+        "id": "stage_end",
+        "term": "清末：废除",
+        "definition": "1905年科举停止，选官与教育转向新式学堂与近代文官制度。",
+        "aliases": [
+          "1905年"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "隋文帝废除九品中正制，改以分科考试选拔官员，是科举制的起点。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c2",
+        "text": "隋炀帝时始设进士科，一般被视为科举制正式形成的标志。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c3",
+        "text": "唐太宗扩大考试科目，以进士、明经两科为主，科举制度趋于完善。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c4",
+        "text": "武则天创立殿试和武举，唐玄宗时诗赋成为进士科重要内容，并提高主考官地位。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c5",
+        "text": "北宋扩大取士名额，殿试成为定制，形成解试—省试—殿试的三级考试体系。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c6",
+        "text": "宋代推行糊名、誊录以防舞弊；王安石变法改以经义、策论取士。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c7",
+        "text": "明清实行八股取士，考试内容限于四书五经，答卷须用八股文体，束缚思想。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c8",
+        "text": "明清科举定型为乡试、会试、殿试三级，中试者分别称举人、贡士、进士，学校与仕途紧密相连。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c9",
+        "text": "1905年清末新政中，清政府正式废除科举制。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c10",
+        "text": "科举以考试取代门第，把选官权收归中央、促进社会流动，但明清八股化后弊端日显。",
+        "evidenceRefs": [
+          "stem"
+        ],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c11",
+        "text": "时间轴梳理宜按朝代分段，并标注每一阶段的制度变化与关键人物。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "sequence",
+        "fromRef": "stage_sui",
+        "toRef": "stage_tang"
+      },
+      {
+        "id": "r2",
+        "kind": "sequence",
+        "fromRef": "stage_tang",
+        "toRef": "stage_song"
+      },
+      {
+        "id": "r3",
+        "kind": "sequence",
+        "fromRef": "stage_song",
+        "toRef": "stage_mingqing"
+      },
+      {
+        "id": "r4",
+        "kind": "sequence",
+        "fromRef": "stage_mingqing",
+        "toRef": "stage_end"
+      },
+      {
+        "id": "r5",
+        "kind": "transforms",
+        "fromRef": "jiupin",
+        "toRef": "keju"
+      },
+      {
+        "id": "r6",
+        "kind": "contains",
+        "fromRef": "keju",
+        "toRef": "jinshi"
+      },
+      {
+        "id": "r7",
+        "kind": "contains",
+        "fromRef": "keju",
+        "toRef": "mingjing"
+      },
+      {
+        "id": "r8",
+        "kind": "contains",
+        "fromRef": "keju",
+        "toRef": "sanji"
+      },
+      {
+        "id": "r9",
+        "kind": "contains",
+        "fromRef": "sanji",
+        "toRef": "dianshi"
+      },
+      {
+        "id": "r10",
+        "kind": "depends",
+        "fromRef": "bagu",
+        "toRef": "sishuwujing"
+      },
+      {
+        "id": "r11",
+        "kind": "causes",
+        "fromRef": "bagu",
+        "toRef": "feichu"
+      },
+      {
+        "id": "r12",
+        "kind": "depends",
+        "fromRef": "stage_song",
+        "toRef": "huming"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "隋炀帝设进士科的具体年份（常见说法为大业元年，605年）学界与教材表述略有差异，此处只写“隋炀帝时”。",
+        "severity": "info"
+      },
+      {
+        "id": "u2",
+        "note": "元代科举时断时续、以程朱注疏为考试依据，可视为时间轴上的一段，但不同教材对其定位表述不一致，未单列阶段。",
+        "severity": "info"
+      },
+      {
+        "id": "u3",
+        "note": "本回答依据通行的历史教材知识整理，无实时信息需求，也未引用外部文献原文。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "explain",
+      "contentKind": "procedural",
+      "audience": {
+        "language": "zh",
+        "level": "中学历史学习者"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "科举制的主线时间轴是：隋朝创立（隋文帝废九品中正制、改分科考试，隋炀帝始设进士科）→唐朝完善（太宗广设科目，武则天创殿试、武举，玄宗重诗赋）→宋朝发展（殿试成定制、糊名誊录、取士规模扩大、重经义）→明清僵化（八股取士，乡试—会试—殿试三级考试定型）→1905年清末废除。整体趋势是选官标准由门第转向才学，考试程序日益严密，同时内容日趋程式化，最终因不适应近代社会而被废止。",
+      "explanation": [
+        "起点在隋：隋文帝废除魏晋以来以门第取人的九品中正制，改由分科考试选拔官员；隋炀帝时始设进士科，一般被视为科举制正式形成的标志。",
+        "唐朝是完善期：唐太宗扩大考试科目，以进士、明经两科为主；武则天创立殿试和武举，扩大选人途径；唐玄宗时诗赋成为进士科重要内容，并提高主考官地位。",
+        "宋朝是发展期：北宋大幅增加录取名额，殿试成为定制，形成解试—省试—殿试三级考试；推行糊名、誊录以防舞弊；王安石变法改以经义取士，更重策论。",
+        "明清是僵化期：考试内容限于四书五经，答卷须用八股文，称“八股取士”；乡试、会试、殿试三级考试定型，学校与科举、仕途紧密挂钩，束缚思想。",
+        "终点在清末：1905年清政府推行新政，正式废除科举制，延续约一千三百年的科举退出历史舞台。",
+        "评价线索：科举把选官权收归中央、以考试代替门第，扩大了统治基础并促进社会流动；但明清八股化后弊端日显，成为近代教育改革的对象。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "c1",
+          "c2"
+        ],
+        [
+          "c3",
+          "c4"
+        ],
+        [
+          "c5",
+          "c6"
+        ],
+        [
+          "c7",
+          "c8"
+        ],
+        [
+          "c9"
+        ],
+        [
+          "c10"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "modelProvenance": {
+      "provider": "model.chat.recording",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "45929e566f2c",
+      "inputHash": "564984911bd829a1"
+    }
+  },
+  "diagnostics": []
+}

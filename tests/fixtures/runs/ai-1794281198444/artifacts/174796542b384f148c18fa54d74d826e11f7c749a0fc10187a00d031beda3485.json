@@ -1,0 +1,594 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794281198444",
+    "stageRunId": "a9153c93-c5a6-487c-b4c4-0af1dd00e332"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "54372dcb861ea2dc540c114d3ab6dc32c9863a5a3ff2d8372c5e3ac158289f27",
+      "storageKey": "content-model/54372dcb861ea2dc540c114d3ab6dc32c9863a5a3ff2d8372c5e3ac158289f27",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-54372dcb86",
+    "panels": [
+      {
+        "stepRef": "step-reason-2",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "入射光",
+              "entities": [
+                "blue",
+                "red"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "大气分子",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "散射光",
+              "entities": [
+                "blue-out",
+                "red-out"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "blue",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "red",
+              "kind": "document",
+              "label": "红光",
+              "tone": "neutral"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子",
+              "tone": "primary",
+              "members": [
+                "neutral",
+                "neutral",
+                "neutral"
+              ]
+            },
+            {
+              "id": "blue-out",
+              "kind": "document",
+              "label": "蓝光散射",
+              "tone": "primary"
+            },
+            {
+              "id": "red-out",
+              "kind": "document",
+              "label": "红光散射",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "air-small",
+              "entity": "air",
+              "text": "远小于波长",
+              "tone": "primary"
+            }
+          ],
+          "relations": [
+            {
+              "id": "in-blue",
+              "from": "blue",
+              "to": "air",
+              "label": "入射",
+              "tone": "neutral"
+            },
+            {
+              "id": "in-red",
+              "from": "red",
+              "to": "air",
+              "label": "入射",
+              "tone": "neutral"
+            },
+            {
+              "id": "scatter-blue",
+              "from": "air",
+              "to": "blue-out",
+              "label": "散射强",
+              "tone": "primary"
+            },
+            {
+              "id": "scatter-red",
+              "from": "air",
+              "to": "red-out",
+              "label": "散射弱",
+              "tone": "neutral"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "blue",
+            "red",
+            "air"
+          ],
+          [
+            "air-small"
+          ],
+          [
+            "blue-out",
+            "red-out"
+          ],
+          [
+            "in-blue",
+            "in-red",
+            "scatter-blue",
+            "scatter-red"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-4",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "入射光",
+              "entities": [
+                "violet",
+                "blue"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "观察者",
+              "entities": [
+                "observer"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "结果",
+              "entities": [
+                "result"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "violet",
+              "kind": "document",
+              "label": "紫光",
+              "tone": "warn"
+            },
+            {
+              "id": "blue",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "observer",
+              "kind": "person",
+              "label": "观察者",
+              "tone": "neutral"
+            },
+            {
+              "id": "result",
+              "kind": "document",
+              "label": "看到蓝色",
+              "tone": "success"
+            }
+          ],
+          "tags": [
+            {
+              "id": "violet-low",
+              "entity": "violet",
+              "text": "能量低",
+              "tone": "warn"
+            },
+            {
+              "id": "violet-eye",
+              "entity": "violet",
+              "text": "人眼不敏感",
+              "tone": "warn"
+            },
+            {
+              "id": "blue-eye",
+              "entity": "blue",
+              "text": "人眼敏感",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "violet-obs",
+              "from": "violet",
+              "to": "observer",
+              "label": "感知弱",
+              "tone": "warn",
+              "blocked": true
+            },
+            {
+              "id": "blue-obs",
+              "from": "blue",
+              "to": "observer",
+              "label": "感知强",
+              "tone": "success"
+            },
+            {
+              "id": "obs-result",
+              "from": "observer",
+              "to": "result",
+              "label": "看到蓝色",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok",
+              "entity": "result",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "violet",
+            "blue",
+            "observer"
+          ],
+          [
+            "violet-low",
+            "violet-eye",
+            "blue-eye"
+          ],
+          [
+            "result"
+          ],
+          [
+            "violet-obs",
+            "blue-obs",
+            "obs-result",
+            "ok"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-5",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "阳光",
+              "entities": [
+                "sunlight"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "大气",
+              "entities": [
+                "air",
+                "blue"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "到达",
+              "entities": [
+                "red",
+                "observer"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "结果",
+              "entities": [
+                "result"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sunlight",
+              "kind": "document",
+              "label": "斜射阳光",
+              "tone": "neutral"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子",
+              "tone": "neutral",
+              "members": [
+                "neutral",
+                "neutral",
+                "neutral"
+              ]
+            },
+            {
+              "id": "blue",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "warn"
+            },
+            {
+              "id": "red",
+              "kind": "document",
+              "label": "红光",
+              "tone": "success"
+            },
+            {
+              "id": "observer",
+              "kind": "person",
+              "label": "观察者",
+              "tone": "neutral"
+            },
+            {
+              "id": "result",
+              "kind": "document",
+              "label": "红日",
+              "tone": "success"
+            }
+          ],
+          "tags": [
+            {
+              "id": "sunlight-path",
+              "entity": "sunlight",
+              "text": "路径变长",
+              "tone": "warn"
+            },
+            {
+              "id": "blue-tag",
+              "entity": "blue",
+              "text": "被散射掉",
+              "tone": "warn"
+            },
+            {
+              "id": "red-tag",
+              "entity": "red",
+              "text": "长波直达",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "sun-air",
+              "from": "sunlight",
+              "to": "air",
+              "label": "斜穿",
+              "tone": "neutral"
+            },
+            {
+              "id": "air-blue",
+              "from": "air",
+              "to": "blue",
+              "label": "散射殆尽",
+              "tone": "warn"
+            },
+            {
+              "id": "air-red",
+              "from": "air",
+              "to": "red",
+              "label": "透过",
+              "tone": "success"
+            },
+            {
+              "id": "red-obs",
+              "from": "red",
+              "to": "observer",
+              "label": "直射入眼",
+              "tone": "success"
+            },
+            {
+              "id": "obs-result",
+              "from": "observer",
+              "to": "result",
+              "label": "看到红日",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok",
+              "entity": "result",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "sunlight",
+            "air",
+            "observer"
+          ],
+          [
+            "sunlight-path",
+            "blue",
+            "red"
+          ],
+          [
+            "blue-tag",
+            "red-tag",
+            "result"
+          ],
+          [
+            "sun-air",
+            "air-blue",
+            "air-red",
+            "red-obs",
+            "obs-result",
+            "ok"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-conclusion",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "阳光",
+              "entities": [
+                "sun"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "大气",
+              "entities": [
+                "air"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "散射光",
+              "entities": [
+                "blue"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "观察者/结果",
+              "entities": [
+                "observer",
+                "sky"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "sun",
+              "kind": "document",
+              "label": "太阳光",
+              "tone": "neutral"
+            },
+            {
+              "id": "air",
+              "kind": "group",
+              "label": "大气分子",
+              "tone": "neutral",
+              "members": [
+                "neutral",
+                "neutral",
+                "neutral"
+              ]
+            },
+            {
+              "id": "blue",
+              "kind": "document",
+              "label": "蓝光",
+              "tone": "primary"
+            },
+            {
+              "id": "observer",
+              "kind": "person",
+              "label": "观察者",
+              "tone": "neutral"
+            },
+            {
+              "id": "sky",
+              "kind": "document",
+              "label": "天空呈蓝色",
+              "tone": "success"
+            }
+          ],
+          "tags": [
+            {
+              "id": "blue-scattered",
+              "entity": "blue",
+              "text": "各方向散射",
+              "tone": "primary"
+            },
+            {
+              "id": "sky-blue",
+              "entity": "sky",
+              "text": "呈蓝色",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "sun-air",
+              "from": "sun",
+              "to": "air",
+              "label": "射入",
+              "tone": "neutral"
+            },
+            {
+              "id": "air-blue",
+              "from": "air",
+              "to": "blue",
+              "label": "散射",
+              "tone": "primary"
+            },
+            {
+              "id": "blue-obs",
+              "from": "blue",
+              "to": "observer",
+              "label": "各方向入眼",
+              "tone": "success"
+            },
+            {
+              "id": "obs-sky",
+              "from": "observer",
+              "to": "sky",
+              "label": "看到",
+              "tone": "success"
+            }
+          ],
+          "marks": [
+            {
+              "id": "ok",
+              "entity": "sky",
+              "kind": "tick"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "sun",
+            "air",
+            "observer"
+          ],
+          [
+            "blue"
+          ],
+          [
+            "sky",
+            "blue-scattered",
+            "sky-blue"
+          ],
+          [
+            "sun-air",
+            "air-blue",
+            "blue-obs",
+            "obs-sky",
+            "ok"
+          ]
+        ]
+      }
+    ]
+  },
+  "diagnostics": []
+}

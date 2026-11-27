@@ -1,0 +1,451 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:succeeded",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "computed",
+    "material": [
+      "stem"
+    ],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-given",
+        "kind": "given",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-stem-1",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "竖直转轴使小环到自转轴的距离为 R sinθ，是离心项来源。"
+      },
+      {
+        "id": "step-stem-3",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "θ 从最低点量起使重力势能写成 −mgR cosθ，并确定 θ=0 为最低点。"
+      },
+      {
+        "id": "step-stem-4",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "g 与 R 共同给出临界角速度 Ω_c=√(g/R)。"
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "在随圆环转动参考系中，离心势为 −½mΩ²ρ²，而 ρ=R sinθ、z=−R cosθ，故 U"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "平衡要求 sinθ(g−Ω²R cosθ)=0：sinθ=0 给出 θ=0、π；cosθ=g/("
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "由线性化系数 f′(θ)=Ω²cos2θ−(g/R)cosθ 判断：θ=π 恒不稳定；θ=0 在"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "稳定点附近 θ¨=−ω²δθ：底点 ω²=g/R−Ω²，侧向点 ω²=Ω²sin²θ0。"
+      },
+      {
+        "id": "step-reason-5",
+        "kind": "reason",
+        "refs": 0,
+        "description": "Ω_c=√(g/R) 是底点失稳并分岔出两个对称稳定平衡点的临界角速度；侧向平衡点随 Ω 增大向"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "取 θ 从最低点量起，令 Ω_c=√(g/R)。有效势能 U_eff(θ)=−mgR cosθ−"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-given",
+          "step": "step-given",
+          "narration": "先看题目。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "reveal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：有效势能、平衡位置、稳定性 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "有效势能：U_eff(θ)=−mgR cosθ−½mΩ²R²sin²θ（θ 从最低点量起）。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "平衡位置：满足 dU_eff/dθ=0 的 θ 值。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "稳定性：由 U_eff″ 的符号或线性化方程判定：U_eff″>0 稳定，U_eff″<0 不稳",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-stem-1",
+          "step": "step-stem-1",
+          "narration": "关键条件：竖直转轴使小环到自转轴的距离为 R sinθ，是离心项来源。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "key"
+          ]
+        },
+        {
+          "id": "beat-step-stem-3",
+          "step": "step-stem-3",
+          "narration": "关键条件：θ 从最低点量起使重力势能写成 −mgR cosθ，并确定 θ=0 为最低点。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "key"
+          ]
+        },
+        {
+          "id": "beat-step-stem-4",
+          "step": "step-stem-4",
+          "narration": "关键条件：g 与 R 共同给出临界角速度 Ω_c=√(g/R)。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "key"
+          ]
+        },
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "在随圆环转动参考系中，离心势为 −½mΩ²ρ²，而 ρ=R sinθ、z=−R cosθ，故 U",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "平衡要求 sinθ(g−Ω²R cosθ)=0：sinθ=0 给出 θ=0、π；cosθ=g/(",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "由线性化系数 f′(θ)=Ω²cos2θ−(g/R)cosθ 判断：θ=π 恒不稳定；θ=0 在",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "稳定点附近 θ¨=−ω²δθ：底点 ω²=g/R−Ω²，侧向点 ω²=Ω²sin²θ0。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-5",
+          "step": "step-reason-5",
+          "narration": "Ω_c=√(g/R) 是底点失稳并分岔出两个对称稳定平衡点的临界角速度；侧向平衡点随 Ω 增大向",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "取 θ 从最低点量起，令 Ω_c=√(g/R)。有效势能 U_eff(θ)=−mgR cosθ−",
+          "sentences": 13,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "revisit": 3
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "board-scene-1:board@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-given"
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "reference-scene-2:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 20
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 7
+          }
+        ]
+      },
+      {
+        "id": "scene-3",
+        "template": "board",
+        "nodes": [
+          "board-scene-3:board@board",
+          "n-beat-step-reason-4:text",
+          "n-beat-step-conclusion:steps",
+          "mark-beat-step-stem-1-0:annotation^stem@26-32",
+          "mark-beat-step-stem-3-0:annotation^stem@111-128",
+          "mark-beat-step-stem-4-0:annotation^stem@174-179",
+          "scenario-beat-step-stem-1:scenario@overlay",
+          "scenario-beat-step-reason-1:scenario@overlay",
+          "scenario-beat-step-reason-2:scenario@overlay",
+          "scenario-beat-step-reason-3:scenario@overlay",
+          "scenario-beat-step-reason-5:scenario@overlay"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-stem-1",
+            "partChanges": 10
+          },
+          {
+            "id": "beat-step-stem-3"
+          },
+          {
+            "id": "beat-step-stem-4"
+          },
+          {
+            "id": "beat-step-reason-1",
+            "partChanges": 8
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 11
+          },
+          {
+            "id": "beat-step-reason-3",
+            "partChanges": 16
+          },
+          {
+            "id": "beat-step-reason-4"
+          },
+          {
+            "id": "beat-step-reason-5",
+            "partChanges": 18
+          },
+          {
+            "id": "beat-step-conclusion",
+            "emphasis": [
+              "mark-beat-step-stem-1-0",
+              "mark-beat-step-stem-3-0",
+              "mark-beat-step-stem-4-0"
+            ]
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "material-beat-step-given:board",
+      "entry-beat-step-given:entry",
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 221980,
+    "timeline": {
+      "show": 95,
+      "narration": 31,
+      "hide": 28,
+      "tween": 47
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-given-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-given",
+        "targets": [
+          "ui:material-beat-step-given"
+        ],
+        "freezeAt": 5940,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2",
+            "scene:scene-3"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 321,
+              "y": 241,
+              "width": 1279,
+              "height": 598,
+              "space": "screen"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 41360,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2",
+            "scene:scene-3"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 121,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "b112add48b6e388a"
+  }
+}

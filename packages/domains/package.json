@@ -1,0 +1,22 @@
+{
+  "name": "@aniany/domains",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./profiles": "./src/profiles/index.ts",
+    "./algebra": "./src/packs/algebra.ts",
+    "./circuit": "./src/packs/circuit.ts",
+    "./general": "./src/packs/general.ts",
+    "./mechanics": "./src/packs/mechanics.ts"
+  },
+  "dependencies": {
+    "@aniany/components": "workspace:*",
+    "@aniany/contracts": "workspace:*",
+    "@aniany/core": "workspace:*",
+    "@aniany/figures": "workspace:*",
+    "zod": "^4.1.0"
+  }
+}

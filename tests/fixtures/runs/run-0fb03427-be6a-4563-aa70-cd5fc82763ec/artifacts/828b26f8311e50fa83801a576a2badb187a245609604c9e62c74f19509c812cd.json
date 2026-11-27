@@ -1,0 +1,58 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "3",
+    "runId": "run-0fb03427-be6a-4563-aa70-cd5fc82763ec",
+    "stageRunId": "56e552ef-f300-4a04-b315-84bf2abf45ce"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-3c63c91c15",
+    "request": {
+      "question": "一辆汽车以 20 m/s 的速度行驶，紧急刹车后做匀减速运动，加速度大小为 4 m/s²。求刹车后 6 秒内汽车的位移。",
+      "mode": "lesson",
+      "presentation": "visual",
+      "language": "zh",
+      "assets": []
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "一辆汽车以 20 m/s 的速度行驶，紧急刹车后做匀减速运动，加速度大小为 4 m/s²。求刹车后 6 秒内汽车的位移。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 60
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "一辆汽车以 20 m/s 的速度行驶，紧急刹车后做匀减速运动，加速度大小为 4 m/s²。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 45
+      },
+      {
+        "id": "stem-2",
+        "kind": "sentence",
+        "text": "求刹车后 6 秒内汽车的位移。",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 45,
+        "end": 60
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

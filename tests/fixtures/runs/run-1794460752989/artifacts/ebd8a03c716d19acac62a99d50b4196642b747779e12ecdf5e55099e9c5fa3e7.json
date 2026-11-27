@@ -1,0 +1,46 @@
+{
+  "kind": "source-bundle",
+  "schemaVersion": "source-bundle/1",
+  "producer": {
+    "stageId": "source",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "run-1794460752989",
+    "stageRunId": "c4ae3e22-2719-43f7-9249-a61d40761d11"
+  },
+  "inputRefs": [],
+  "payload": {
+    "id": "src-58e5f754d3",
+    "request": {
+      "question": "用时间轴梳理中国古代科举制度的发展历程",
+      "language": "zh",
+      "assets": []
+    },
+    "assets": [],
+    "readings": [],
+    "spans": [
+      {
+        "id": "stem",
+        "kind": "stem",
+        "text": "用时间轴梳理中国古代科举制度的发展历程",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 19
+      },
+      {
+        "id": "stem-1",
+        "kind": "sentence",
+        "text": "用时间轴梳理中国古代科举制度的发展历程",
+        "origin": {
+          "kind": "question"
+        },
+        "start": 0,
+        "end": 19
+      }
+    ],
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

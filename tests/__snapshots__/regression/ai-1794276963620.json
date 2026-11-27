@@ -1,0 +1,466 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "procedural",
+    "material": [
+      "stem",
+      "opt-A",
+      "opt-B",
+      "opt-C",
+      "opt-D"
+    ],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-stem-3",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "该条件说明二审因上诉不加刑不能加重，是后续法院再审及能否加重问题的事实背景。"
+      },
+      {
+        "id": "step-stem-4",
+        "kind": "assessment",
+        "verdict": "key",
+        "refs": 1,
+        "description": "表明再审系法院自行决定，而非检察院抗诉，故适用再审不加刑限制。"
+      },
+      {
+        "id": "step-opt-A",
+        "kind": "assessment",
+        "verdict": "incorrect",
+        "subject": "A",
+        "refs": 1,
+        "description": "七人合议庭适用于第一审特定案件；本案再审按第二审程序，不适用人民陪审制。"
+      },
+      {
+        "id": "step-opt-B",
+        "kind": "assessment",
+        "verdict": "correct",
+        "subject": "B",
+        "refs": 1,
+        "description": "原审法院按审判监督程序重新审判的，应当另行组成合议庭。"
+      },
+      {
+        "id": "step-opt-C",
+        "kind": "assessment",
+        "verdict": "correct",
+        "subject": "C",
+        "refs": 1,
+        "description": "再审除检察院抗诉外不得加重原审被告人刑罚；法院自行再审无抗诉不能改判十年以上。"
+      },
+      {
+        "id": "step-opt-D",
+        "kind": "assessment",
+        "verdict": "incorrect",
+        "subject": "D",
+        "refs": 1,
+        "description": "院长发现本院生效裁判确有错误应提交审判委员会处理，不能自行决定启动再审。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "subject": "B、C",
+        "refs": 0,
+        "description": "原审法院按审判监督程序重新审判的，应当另行组成合议庭。；再审除检察院抗诉外不得加重原审被告人刑罚"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：审判监督程序、另行组成合议庭、再审不加刑 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "审判监督程序：对已经发生法律效力的判决、裁定，发现确有错误后依法重新审判的程序，又称再审程序。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "另行组成合议庭：人民法院按照审判监督程序重新审判的案件，由原审人民法院审理的，应当另行组成合议庭",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "再审不加刑：除人民检察院抗诉外，再审一般不得加重原审被告人的刑罚。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-stem-3",
+          "step": "step-stem-3",
+          "narration": "关键条件：该条件说明二审因上诉不加刑不能加重，是后续法院再审及能否加重问题的事实背景。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "key"
+          ],
+          "interactions": [
+            "check-understanding"
+          ]
+        },
+        {
+          "id": "beat-step-stem-4",
+          "step": "step-stem-4",
+          "narration": "关键条件：表明再审系法院自行决定，而非检察院抗诉，故适用再审不加刑限制。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "key"
+          ]
+        },
+        {
+          "id": "beat-step-opt-A",
+          "step": "step-opt-A",
+          "narration": "A 错误：七人合议庭适用于第一审特定案件；本案再审按第二审程序，不适用人民陪审制。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "error"
+          ]
+        },
+        {
+          "id": "beat-step-opt-B",
+          "step": "step-opt-B",
+          "narration": "B 正确：原审法院按审判监督程序重新审判的，应当另行组成合议庭。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "correct"
+          ]
+        },
+        {
+          "id": "beat-step-opt-C",
+          "step": "step-opt-C",
+          "narration": "C 正确：再审除检察院抗诉外不得加重原审被告人刑罚；法院自行再审无抗诉不能改判十年以上。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "correct"
+          ]
+        },
+        {
+          "id": "beat-step-opt-D",
+          "step": "step-opt-D",
+          "narration": "D 错误：院长发现本院生效裁判确有错误应提交审判委员会处理，不能自行决定启动再审。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "error"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "答案：B、C。原审法院按审判监督程序重新审判的，应当另行组成合议庭。；再审除检察院抗诉外不得加重",
+          "sentences": 4,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "annotations": [
+            "answer",
+            "answer"
+          ],
+          "revisit": 4
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 23
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 10
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "board",
+        "nodes": [
+          "board-scene-2:board@board",
+          "mark-beat-step-stem-3-0:annotation^stem@97-108",
+          "mark-beat-step-stem-4-0:annotation^stem@135-150",
+          "mark-beat-step-opt-A-0:annotation^opt-A@21-39",
+          "mark-beat-step-opt-B-0:annotation^opt-B@7-19",
+          "mark-beat-step-opt-C-0:annotation^opt-C@0-14",
+          "mark-beat-step-opt-D-0:annotation^opt-D@4-19",
+          "mark-beat-step-conclusion-0:annotation^opt-B@label",
+          "mark-beat-step-conclusion-1:annotation^opt-C@label",
+          "mark-beat-step-opt-A-0-glyph:annotation^opt-A@label",
+          "mark-beat-step-opt-B-0-glyph:annotation^opt-B@label",
+          "mark-beat-step-opt-C-0-glyph:annotation^opt-C@label",
+          "mark-beat-step-opt-D-0-glyph:annotation^opt-D@label",
+          "scenario-beat-step-stem-3:scenario@overlay",
+          "scenario-beat-step-stem-4:scenario@overlay",
+          "scenario-beat-step-opt-A:scenario@overlay",
+          "scenario-beat-step-opt-B:scenario@overlay",
+          "scenario-beat-step-opt-C:scenario@overlay",
+          "scenario-beat-step-opt-D:scenario@overlay"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-stem-3",
+            "partChanges": 7
+          },
+          {
+            "id": "beat-step-stem-4",
+            "partChanges": 9
+          },
+          {
+            "id": "beat-step-opt-A",
+            "partChanges": 11
+          },
+          {
+            "id": "beat-step-opt-B",
+            "partChanges": 12
+          },
+          {
+            "id": "beat-step-opt-C",
+            "partChanges": 14
+          },
+          {
+            "id": "beat-step-opt-D",
+            "partChanges": 11
+          },
+          {
+            "id": "beat-step-conclusion",
+            "emphasis": [
+              "mark-beat-step-stem-3-0",
+              "mark-beat-step-stem-4-0",
+              "mark-beat-step-opt-B-0",
+              "mark-beat-step-opt-C-0"
+            ]
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 100320,
+    "timeline": {
+      "show": 104,
+      "tween": 62,
+      "hide": 29,
+      "narration": 16
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "schemaVersion": "reveal/1",
+        "feature": "interaction.reveal",
+        "payload": {
+          "trigger": "ui:entry-beat-step-relations-1",
+          "targets": [
+            "ui:reference-beat-step-relations-1"
+          ],
+          "freezeAt": 44000,
+          "dim": {
+            "nodeIds": [
+              "scene:scene-1",
+              "scene:scene-2"
+            ],
+            "opacity": 0.3
+          },
+          "hitAreas": {
+            "trigger": {
+              "x": 27,
+              "y": 27,
+              "width": 67,
+              "height": 67,
+              "space": "screen"
+            },
+            "targets": [
+              {
+                "x": 320,
+                "y": 180,
+                "width": 1280,
+                "height": 720,
+                "space": "screen"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ii-beat-step-stem-3-choice",
+        "kind": "choice",
+        "schemaVersion": "choice/1",
+        "feature": "interaction.choice",
+        "payload": {
+          "options": [
+            {
+              "id": "opt-A",
+              "correct": false,
+              "hitArea": {
+                "x": 124,
+                "y": 470.52000000000004,
+                "width": 1630.0800000000002,
+                "height": 40.31999999999999,
+                "space": "world"
+              },
+              "states": {
+                "selected": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-A:selected",
+                "correct": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-A:correct",
+                "wrong": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-A:wrong"
+              }
+            },
+            {
+              "id": "opt-B",
+              "correct": true,
+              "hitArea": {
+                "x": 124,
+                "y": 555.48,
+                "width": 823.6800000000001,
+                "height": 40.32000000000005,
+                "space": "world"
+              },
+              "states": {
+                "selected": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-B:selected",
+                "correct": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-B:correct",
+                "wrong": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-B:wrong"
+              }
+            },
+            {
+              "id": "opt-C",
+              "correct": true,
+              "hitArea": {
+                "x": 124,
+                "y": 640.44,
+                "width": 1589.7600000000002,
+                "height": 96.48000000000002,
+                "space": "world"
+              },
+              "states": {
+                "selected": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-C:selected",
+                "correct": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-C:correct",
+                "wrong": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-C:wrong"
+              }
+            },
+            {
+              "id": "opt-D",
+              "correct": false,
+              "hitArea": {
+                "x": 124,
+                "y": 781.5600000000001,
+                "width": 823.6800000000001,
+                "height": 40.32000000000005,
+                "space": "world"
+              },
+              "states": {
+                "selected": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-D:selected",
+                "correct": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-D:correct",
+                "wrong": "scene-2:__choice:ii-beat-step-stem-3-choice:opt-D:wrong"
+              }
+            }
+          ],
+          "correct": [
+            "opt-B",
+            "opt-C"
+          ],
+          "multiple": true,
+          "pauseAt": 44000,
+          "hideWhenPaused": [
+            "scene-2:scenario-beat-step-stem-3",
+            "scene-2:scenario-beat-step-stem-4"
+          ],
+          "undimWhenPaused": [
+            "scene:scene-2",
+            "scene-2:__underlay"
+          ]
+        }
+      }
+    ],
+    "sha256": "3c52f20e876f8bdc"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "run-0fb03427-be6a-4563-aa70-cd5fc82763ec",
+    "stageRunId": "1251dbf5-cb56-4e89-bfcc-55dabd2358ee"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "aae5391f48e531a48d1e47a0ee424521f402c79ce5f9a68d6682bc22f1a545f3",
+      "storageKey": "content-model/aae5391f48e531a48d1e47a0ee424521f402c79ce5f9a68d6682bc22f1a545f3",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-cbd4dbd01c",
+    "panels": [],
+    "diagnostics": [
+      {
+        "code": "SCENARIO_SKIPPED",
+        "severity": "info",
+        "message": "计算类课不生成情景面板"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "SCENARIO_SKIPPED",
+      "severity": "info",
+      "message": "计算类课不生成情景面板"
+    }
+  ]
+}

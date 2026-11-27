@@ -1,0 +1,978 @@
+{
+  "kind": "scenario-bundle",
+  "schemaVersion": "scenario-bundle/1",
+  "producer": {
+    "stageId": "scenario",
+    "contractVersion": "1",
+    "implementationVersion": "4",
+    "runId": "run-785847c0-a05a-46bc-9a48-7c1f5377a22d",
+    "stageRunId": "6fc54920-ed28-4ff6-8747-a75de608ac8f"
+  },
+  "inputRefs": [
+    {
+      "kind": "content-model",
+      "schemaVersion": "content-model/1",
+      "contentHash": "611777341e075d37c654d4a772c13500cd1b9d38b7f56d0effe058f2e7eacb04",
+      "storageKey": "content-model/611777341e075d37c654d4a772c13500cd1b9d38b7f56d0effe058f2e7eacb04",
+      "producerStageId": "content-model"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "scenario-bundle/1",
+    "id": "sb-99e67df324",
+    "panels": [
+      {
+        "stepRef": "step-reason-1",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "牌组",
+              "entities": [
+                "deck"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "彩色牌",
+              "entities": [
+                "color"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "特殊牌",
+              "entities": [
+                "special"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "万能牌",
+              "entities": [
+                "wild"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "deck",
+              "kind": "document",
+              "label": "标准UNO牌组",
+              "tone": "primary"
+            },
+            {
+              "id": "color",
+              "kind": "group",
+              "label": "四色牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "special",
+              "kind": "group",
+              "label": "功能牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "wild",
+              "kind": "group",
+              "label": "万能牌",
+              "tone": "warn"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t-deck",
+              "entity": "deck",
+              "text": "共108张",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-color",
+              "entity": "color",
+              "text": "红黄绿蓝",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-special",
+              "entity": "special",
+              "text": "跳过/反转/+2",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-wild",
+              "entity": "wild",
+              "text": "变色/+4",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-color",
+              "from": "deck",
+              "to": "color",
+              "label": "含四色",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-special",
+              "from": "deck",
+              "to": "special",
+              "label": "含功能",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-wild",
+              "from": "deck",
+              "to": "wild",
+              "label": "含万能",
+              "tone": "neutral"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "deck",
+            "color",
+            "special",
+            "wild"
+          ],
+          [
+            "t-deck",
+            "t-color",
+            "t-special",
+            "t-wild"
+          ],
+          [
+            "r-color",
+            "r-special",
+            "r-wild"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-2",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "牌桌",
+              "entities": [
+                "deck",
+                "discard"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "玩家",
+              "entities": [
+                "players",
+                "start",
+                "next"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "deck",
+              "kind": "document",
+              "label": "牌堆",
+              "tone": "primary"
+            },
+            {
+              "id": "discard",
+              "kind": "document",
+              "label": "弃牌堆",
+              "tone": "neutral"
+            },
+            {
+              "id": "players",
+              "kind": "group",
+              "label": "玩家",
+              "tone": "neutral"
+            },
+            {
+              "id": "start",
+              "kind": "person",
+              "label": "起始玩家",
+              "tone": "primary"
+            },
+            {
+              "id": "next",
+              "kind": "person",
+              "label": "下家",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t-deck",
+              "entity": "deck",
+              "text": "余牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-discard",
+              "entity": "discard",
+              "text": "翻顶牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-players",
+              "entity": "players",
+              "text": "各发7张",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-start",
+              "entity": "start",
+              "text": "起始",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-next",
+              "entity": "next",
+              "text": "先出牌",
+              "tone": "success"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-deal",
+              "from": "deck",
+              "to": "players",
+              "label": "发7张",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-flip",
+              "from": "deck",
+              "to": "discard",
+              "label": "翻顶牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-turn",
+              "from": "start",
+              "to": "next",
+              "label": "下家出牌",
+              "tone": "primary"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "deck",
+            "discard",
+            "players"
+          ],
+          [
+            "start",
+            "next"
+          ],
+          [
+            "t-deck",
+            "t-discard",
+            "t-players",
+            "t-start",
+            "t-next"
+          ],
+          [
+            "r-deal",
+            "r-flip",
+            "r-turn"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-3",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "弃牌堆",
+              "entities": [
+                "top"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "出牌者",
+              "entities": [
+                "player"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "手牌",
+              "entities": [
+                "played",
+                "wild",
+                "wild4"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "top",
+              "kind": "document",
+              "label": "顶牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "player",
+              "kind": "person",
+              "label": "出牌者",
+              "tone": "primary"
+            },
+            {
+              "id": "played",
+              "kind": "document",
+              "label": "所出牌",
+              "tone": "success"
+            },
+            {
+              "id": "wild",
+              "kind": "document",
+              "label": "万能牌",
+              "tone": "primary"
+            },
+            {
+              "id": "wild4",
+              "kind": "document",
+              "label": "万能+4",
+              "tone": "warn"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t-top",
+              "entity": "top",
+              "text": "待匹配",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-played",
+              "entity": "played",
+              "text": "同色/同数/同符号",
+              "tone": "success"
+            },
+            {
+              "id": "t-wild",
+              "entity": "wild",
+              "text": "随时出",
+              "tone": "success"
+            },
+            {
+              "id": "t-wild4",
+              "entity": "wild4",
+              "text": "额外限制",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-match",
+              "from": "top",
+              "to": "played",
+              "label": "匹配",
+              "tone": "success"
+            },
+            {
+              "id": "r-play",
+              "from": "player",
+              "to": "played",
+              "label": "打出",
+              "tone": "primary"
+            },
+            {
+              "id": "r-wild",
+              "from": "player",
+              "to": "wild",
+              "label": "可用",
+              "tone": "primary"
+            },
+            {
+              "id": "r-wild-color",
+              "from": "wild",
+              "to": "top",
+              "label": "改色",
+              "tone": "primary"
+            },
+            {
+              "id": "r-wild4-color",
+              "from": "wild4",
+              "to": "top",
+              "label": "改色",
+              "tone": "warn"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "top",
+            "player",
+            "played",
+            "wild",
+            "wild4"
+          ],
+          [
+            "t-top",
+            "t-played",
+            "t-wild",
+            "t-wild4"
+          ],
+          [
+            "r-match",
+            "r-play",
+            "r-wild",
+            "r-wild-color",
+            "r-wild4-color"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-4",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "玩家",
+              "entities": [
+                "player"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "牌堆",
+              "entities": [
+                "deck",
+                "drawn"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "后续",
+              "entities": [
+                "played",
+                "next"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "player",
+              "kind": "person",
+              "label": "玩家",
+              "tone": "primary"
+            },
+            {
+              "id": "deck",
+              "kind": "document",
+              "label": "牌堆",
+              "tone": "neutral"
+            },
+            {
+              "id": "drawn",
+              "kind": "document",
+              "label": "摸到的牌",
+              "tone": "warn"
+            },
+            {
+              "id": "played",
+              "kind": "document",
+              "label": "可出的牌",
+              "tone": "success"
+            },
+            {
+              "id": "next",
+              "kind": "person",
+              "label": "下家",
+              "tone": "neutral"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t-player",
+              "entity": "player",
+              "text": "无牌可出",
+              "tone": "warn"
+            },
+            {
+              "id": "t-drawn",
+              "entity": "drawn",
+              "text": "摸到可出",
+              "tone": "success"
+            },
+            {
+              "id": "t-next",
+              "entity": "next",
+              "text": "轮到",
+              "tone": "neutral"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-need",
+              "from": "player",
+              "to": "deck",
+              "label": "无牌可出",
+              "tone": "warn"
+            },
+            {
+              "id": "r-draw",
+              "from": "deck",
+              "to": "drawn",
+              "label": "摸一张",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-play",
+              "from": "drawn",
+              "to": "played",
+              "label": "可出",
+              "tone": "success"
+            },
+            {
+              "id": "r-pass",
+              "from": "drawn",
+              "to": "next",
+              "label": "轮到下家",
+              "tone": "neutral"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "player",
+            "deck",
+            "drawn",
+            "played",
+            "next"
+          ],
+          [
+            "t-player",
+            "t-drawn",
+            "t-next"
+          ],
+          [
+            "r-need",
+            "r-draw",
+            "r-play",
+            "r-pass"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-5",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "出牌者",
+              "entities": [
+                "player"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "功能牌",
+              "entities": [
+                "skip",
+                "reverse",
+                "draw2"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "万能牌",
+              "entities": [
+                "wild",
+                "wild4"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "牌桌/下家",
+              "entities": [
+                "top",
+                "next"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "player",
+              "kind": "person",
+              "label": "出牌者",
+              "tone": "primary"
+            },
+            {
+              "id": "skip",
+              "kind": "document",
+              "label": "跳过牌",
+              "tone": "warn"
+            },
+            {
+              "id": "reverse",
+              "kind": "document",
+              "label": "反转牌",
+              "tone": "primary"
+            },
+            {
+              "id": "draw2",
+              "kind": "document",
+              "label": "+2牌",
+              "tone": "warn"
+            },
+            {
+              "id": "wild",
+              "kind": "document",
+              "label": "万能牌",
+              "tone": "primary"
+            },
+            {
+              "id": "wild4",
+              "kind": "document",
+              "label": "万能+4",
+              "tone": "warn"
+            },
+            {
+              "id": "top",
+              "kind": "document",
+              "label": "顶牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "next",
+              "kind": "person",
+              "label": "下家",
+              "tone": "warn"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t-player",
+              "entity": "player",
+              "text": "出功能牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-skip",
+              "entity": "skip",
+              "text": "下家停一轮",
+              "tone": "warn"
+            },
+            {
+              "id": "t-reverse",
+              "entity": "reverse",
+              "text": "改变方向",
+              "tone": "primary"
+            },
+            {
+              "id": "t-draw2",
+              "entity": "draw2",
+              "text": "摸2张",
+              "tone": "warn"
+            },
+            {
+              "id": "t-wild",
+              "entity": "wild",
+              "text": "指定颜色",
+              "tone": "primary"
+            },
+            {
+              "id": "t-wild4",
+              "entity": "wild4",
+              "text": "摸4张+改色",
+              "tone": "warn"
+            },
+            {
+              "id": "t-top",
+              "entity": "top",
+              "text": "弃牌堆顶",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-next",
+              "entity": "next",
+              "text": "受影响",
+              "tone": "warn"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-play-skip",
+              "from": "player",
+              "to": "skip",
+              "label": "打出",
+              "tone": "primary"
+            },
+            {
+              "id": "r-play-rev",
+              "from": "player",
+              "to": "reverse",
+              "label": "打出",
+              "tone": "primary"
+            },
+            {
+              "id": "r-play-draw2",
+              "from": "player",
+              "to": "draw2",
+              "label": "打出",
+              "tone": "primary"
+            },
+            {
+              "id": "r-play-wild",
+              "from": "player",
+              "to": "wild",
+              "label": "打出",
+              "tone": "primary"
+            },
+            {
+              "id": "r-play-wild4",
+              "from": "player",
+              "to": "wild4",
+              "label": "打出",
+              "tone": "primary"
+            },
+            {
+              "id": "r-skip",
+              "from": "skip",
+              "to": "next",
+              "label": "跳过",
+              "tone": "warn"
+            },
+            {
+              "id": "r-draw2",
+              "from": "draw2",
+              "to": "next",
+              "label": "摸2张",
+              "tone": "warn"
+            },
+            {
+              "id": "r-wild4-next",
+              "from": "wild4",
+              "to": "next",
+              "label": "摸4张",
+              "tone": "warn"
+            },
+            {
+              "id": "r-wild-color",
+              "from": "wild",
+              "to": "top",
+              "label": "改色",
+              "tone": "primary"
+            },
+            {
+              "id": "r-wild4-color",
+              "from": "wild4",
+              "to": "top",
+              "label": "改色",
+              "tone": "warn"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "player",
+            "skip",
+            "reverse",
+            "draw2"
+          ],
+          [
+            "wild",
+            "wild4",
+            "top",
+            "next"
+          ],
+          [
+            "t-player",
+            "t-skip",
+            "t-reverse",
+            "t-draw2",
+            "t-wild",
+            "t-wild4",
+            "t-top",
+            "t-next"
+          ],
+          [
+            "r-play-skip",
+            "r-play-rev",
+            "r-play-draw2",
+            "r-play-wild",
+            "r-play-wild4",
+            "r-skip",
+            "r-draw2",
+            "r-wild4-next",
+            "r-wild-color",
+            "r-wild4-color"
+          ]
+        ]
+      },
+      {
+        "stepRef": "step-reason-6",
+        "visual": {
+          "columns": [
+            {
+              "id": "c1",
+              "title": "剩1张",
+              "entities": [
+                "p1",
+                "hand"
+              ]
+            },
+            {
+              "id": "c2",
+              "title": "监督者",
+              "entities": [
+                "p2"
+              ]
+            },
+            {
+              "id": "c3",
+              "title": "罚则",
+              "entities": [
+                "deck"
+              ]
+            },
+            {
+              "id": "c4",
+              "title": "结算",
+              "entities": [
+                "finisher",
+                "score"
+              ]
+            }
+          ],
+          "entities": [
+            {
+              "id": "p1",
+              "kind": "person",
+              "label": "剩1张玩家",
+              "tone": "warn"
+            },
+            {
+              "id": "hand",
+              "kind": "document",
+              "label": "手牌",
+              "tone": "neutral"
+            },
+            {
+              "id": "p2",
+              "kind": "person",
+              "label": "其他玩家",
+              "tone": "neutral"
+            },
+            {
+              "id": "deck",
+              "kind": "document",
+              "label": "牌堆",
+              "tone": "warn"
+            },
+            {
+              "id": "finisher",
+              "kind": "person",
+              "label": "出完者",
+              "tone": "success"
+            },
+            {
+              "id": "score",
+              "kind": "document",
+              "label": "计分",
+              "tone": "success"
+            }
+          ],
+          "tags": [
+            {
+              "id": "t-p1",
+              "entity": "p1",
+              "text": "未喊UNO",
+              "tone": "warn"
+            },
+            {
+              "id": "t-hand",
+              "entity": "hand",
+              "text": "仅1张",
+              "tone": "neutral"
+            },
+            {
+              "id": "t-deck",
+              "entity": "deck",
+              "text": "罚摸2张",
+              "tone": "warn"
+            },
+            {
+              "id": "t-finisher",
+              "entity": "finisher",
+              "text": "先出完",
+              "tone": "success"
+            },
+            {
+              "id": "t-score",
+              "entity": "score",
+              "text": "按余牌计分",
+              "tone": "neutral"
+            }
+          ],
+          "relations": [
+            {
+              "id": "r-hand",
+              "from": "p1",
+              "to": "hand",
+              "label": "剩1张",
+              "tone": "neutral"
+            },
+            {
+              "id": "r-point",
+              "from": "p2",
+              "to": "p1",
+              "label": "指出",
+              "tone": "warn"
+            },
+            {
+              "id": "r-penalty",
+              "from": "p1",
+              "to": "deck",
+              "label": "罚摸2张",
+              "tone": "warn"
+            },
+            {
+              "id": "r-score",
+              "from": "finisher",
+              "to": "score",
+              "label": "结算",
+              "tone": "success"
+            }
+          ]
+        },
+        "reveal": [
+          [
+            "p1",
+            "hand",
+            "p2"
+          ],
+          [
+            "deck",
+            "finisher",
+            "score"
+          ],
+          [
+            "t-p1",
+            "t-hand",
+            "t-deck",
+            "t-finisher",
+            "t-score"
+          ],
+          [
+            "r-hand",
+            "r-point",
+            "r-penalty",
+            "r-score"
+          ]
+        ]
+      }
+    ]
+  },
+  "diagnostics": []
+}

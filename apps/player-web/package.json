@@ -1,0 +1,21 @@
+{
+  "name": "@aniany/player-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:embed": "vite build --config vite.embed.config.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@aniany/contracts": "workspace:*",
+    "@aniany/renderer-web": "workspace:*",
+    "@aniany/runtime": "workspace:*",
+    "katex": "^0.19.1"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}

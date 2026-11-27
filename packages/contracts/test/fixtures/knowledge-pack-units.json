@@ -1,0 +1,43 @@
+{
+  "id": "kp-units",
+  "concepts": [{ "id": "c1", "term": "瑞利散射" }],
+  "claims": [
+    {
+      "id": "cl1",
+      "text": "短波散射更强",
+      "evidenceRefs": [],
+      "confidence": "high",
+      "verification": "verified",
+      "modality": "text"
+    }
+  ],
+  "relations": [],
+  "uncertainties": [],
+  "frame": {
+    "intent": "explain",
+    "contentKind": "narrative",
+    "audience": { "language": "zh" },
+    "depth": "standard",
+    "requiredCapabilities": []
+  },
+  "conclusion": {
+    "answer": "瑞利散射",
+    "explanation": ["短波散射更强"],
+    "explanationClaimRefs": [["cl1"]]
+  },
+  "explanationUnits": [
+    {
+      "id": "u1",
+      "text": "空气分子散射短波",
+      "claimRefs": ["cl1"],
+      "relationRefs": [],
+      "role": "mechanism"
+    }
+  ],
+  "modelProvenance": {
+    "provider": "fixture",
+    "model": "fixture",
+    "promptVersion": "1",
+    "explanationUnitsPromptVersion": "a1/4"
+  }
+}

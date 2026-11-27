@@ -1,0 +1,332 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:succeeded",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:succeeded",
+    "flow-plan:succeeded",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "narrative",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "太阳光包含连续可见光谱，其中蓝光波长较短、红光波长较长。"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "空气分子尺度远小于可见光波长，主要发生瑞利散射，散射强度约与波长的四次方成反比。"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "蓝光被大气分子向各个方向强烈散射，从天空各处进入人眼，所以晴空看起来是蓝色。"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "紫光虽然散射更强，但太阳光谱中紫光成分较少，且人眼对蓝光更敏感，因此主观看到的主要是蓝色。"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "天空呈蓝色主要是瑞利散射：太阳光中的蓝光波长短，被大气分子散射到各方向的程度远强于红光，因此天空"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：瑞利散射、天空呈蓝色、蓝光 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "瑞利散射：当散射粒子远小于光波长时发生的弹性散射，散射强度近似与波长四次方成反比。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "天空呈蓝色：晴空背景光以蓝色为主的视觉现象，由大气散射、太阳光谱和人眼感知共同决定。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "蓝光：可见光谱中波长较短的一段光，约450至495纳米。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "太阳光包含连续可见光谱，其中蓝光波长较短、红光波长较长。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "空气分子尺度远小于可见光波长，主要发生瑞利散射，散射强度约与波长的四次方成反比。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "蓝光被大气分子向各个方向强烈散射，从天空各处进入人眼，所以晴空看起来是蓝色。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "紫光虽然散射更强，但太阳光谱中紫光成分较少，且人眼对蓝光更敏感，因此主观看到的主要是蓝色。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "天空呈蓝色主要是瑞利散射：太阳光中的蓝光波长短，被大气分子散射到各方向的程度远强于红光，因此天空",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "interactions": [
+            "guided-practice"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "board",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 23
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 10
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "flow",
+        "nodes": [
+          "n-beat-step-reason-1:objects",
+          "n-beat-step-reason-2:text",
+          "n-beat-step-reason-3:objects",
+          "n-beat-step-reason-4:objects",
+          "n-beat-step-conclusion:text"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1"
+          },
+          {
+            "id": "beat-step-reason-2"
+          },
+          {
+            "id": "beat-step-reason-3"
+          },
+          {
+            "id": "beat-step-reason-4"
+          },
+          {
+            "id": "beat-step-conclusion"
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 72820,
+    "timeline": {
+      "show": 26,
+      "tween": 45,
+      "hide": 26,
+      "narration": 9
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "schemaVersion": "reveal/1",
+        "feature": "interaction.reveal",
+        "payload": {
+          "trigger": "ui:entry-beat-step-relations-1",
+          "targets": [
+            "ui:reference-beat-step-relations-1"
+          ],
+          "freezeAt": 34760,
+          "dim": {
+            "nodeIds": [
+              "scene:scene-1",
+              "scene:scene-2"
+            ],
+            "opacity": 0.3
+          },
+          "hitAreas": {
+            "trigger": {
+              "x": 27,
+              "y": 27,
+              "width": 67,
+              "height": 67,
+              "space": "screen"
+            },
+            "targets": [
+              {
+                "x": 320,
+                "y": 180,
+                "width": 1280,
+                "height": 720,
+                "space": "screen"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ii-beat-step-conclusion-match",
+        "kind": "match",
+        "schemaVersion": "match/1",
+        "feature": "interaction.match",
+        "payload": {
+          "items": [
+            {
+              "id": "c_sunlight",
+              "label": "太阳光"
+            },
+            {
+              "id": "c_atmosphere",
+              "label": "大气分子"
+            },
+            {
+              "id": "c_rayleigh",
+              "label": "瑞利散射"
+            },
+            {
+              "id": "c_blue",
+              "label": "蓝光"
+            }
+          ],
+          "targets": [
+            {
+              "id": "c_blue-definition",
+              "label": "可见光谱中波长较短的一段光，约450至495纳米。"
+            },
+            {
+              "id": "c_rayleigh-definition",
+              "label": "当散射粒子远小于光波长时发生的弹性散射，散射强度近似与波长四次方成反比。"
+            },
+            {
+              "id": "c_atmosphere-definition",
+              "label": "构成地球大气的氮气、氧气等分子，尺度远小于可见光波长。"
+            },
+            {
+              "id": "c_sunlight-definition",
+              "label": "来自太阳的连续可见光谱，包含红、橙、黄、绿、蓝、紫等多种波长。"
+            }
+          ],
+          "correct": {
+            "c_sunlight": "c_sunlight-definition",
+            "c_atmosphere": "c_atmosphere-definition",
+            "c_rayleigh": "c_rayleigh-definition",
+            "c_blue": "c_blue-definition"
+          },
+          "pauseAt": 72820,
+          "label": "配对概念与定义"
+        }
+      }
+    ],
+    "sha256": "7b8756a3e05e5be5"
+  }
+}

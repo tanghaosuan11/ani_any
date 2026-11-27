@@ -1,0 +1,220 @@
+{
+  "kind": "derivation-bundle",
+  "schemaVersion": "derivation-bundle/1",
+  "producer": {
+    "stageId": "derivation",
+    "contractVersion": "1",
+    "implementationVersion": "3",
+    "runId": "ai-1794281359296",
+    "stageRunId": "3b93891a-8e04-434b-89bc-1df22eda0fb2"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "producerStageId": "source"
+    },
+    {
+      "kind": "knowledge-pack",
+      "schemaVersion": "knowledge-pack/1",
+      "contentHash": "17285cb162f31f47a7f3416f12f9691fb9a2a43398dba57219f4fdafe0d4d7c5",
+      "storageKey": "knowledge-pack/17285cb162f31f47a7f3416f12f9691fb9a2a43398dba57219f4fdafe0d4d7c5",
+      "producerStageId": "knowledge"
+    }
+  ],
+  "payload": {
+    "schemaVersion": "derivation-bundle/1",
+    "id": "db-1fb6ea81b2",
+    "sections": [
+      {
+        "id": "sec-1",
+        "title": "平衡位置",
+        "steps": [
+          {
+            "latex": "U(\\theta)=-mgR\\cos\\theta-\\frac12m\\Omega^2R^2\\sin^2\\theta",
+            "say": "在随圆环转动的参考系中，写出小环的有效势能，其中包含重力项和离心项。",
+            "claimRefs": [
+              "clm-eff-pot"
+            ]
+          },
+          {
+            "latex": "\\frac{dU}{d\\theta}=mR\\sin\\theta(g-\\Omega^2R\\cos\\theta)",
+            "say": "对圆心角求一阶导数，用来寻找相对平衡位置。",
+            "claimRefs": [
+              "clm-equil"
+            ]
+          },
+          {
+            "latex": "mR\\sin\\theta(g-\\Omega^2R\\cos\\theta)=0",
+            "say": "相对平衡要求有效势能的一阶导数为零，于是得到平衡条件。",
+            "claimRefs": [
+              "clm-equil"
+            ]
+          },
+          {
+            "latex": "\\sin\\theta=0",
+            "say": "平衡条件中正弦为零的一支对应最低点和最高点两个位置。",
+            "claimRefs": [
+              "clm-equil"
+            ]
+          },
+          {
+            "latex": "\\cos\\theta=\\frac{g}{\\Omega^2R}",
+            "say": "当角速度超过临界值时，余弦条件还给出两个关于竖直轴对称的斜位平衡位置。",
+            "claimRefs": [
+              "clm-equil"
+            ]
+          },
+          {
+            "latex": "\\Omega_c=\\sqrt{\\frac{g}{R}}",
+            "say": "出现两个斜位平衡的临界角速度由重力与离心作用匹配得到。",
+            "claimRefs": [
+              "clm-equil",
+              "clm-bifurcation"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-2",
+        "title": "稳定性判定",
+        "steps": [
+          {
+            "latex": "U''(\\theta)=mR[g\\cos\\theta-\\Omega^2R\\cos(2\\theta)]",
+            "say": "求有效势能的二阶导数，用它的正负判断各平衡位置的稳定性。",
+            "claimRefs": [
+              "clm-stability"
+            ]
+          },
+          {
+            "latex": "U''(0)=mR(g-\\Omega^2R)",
+            "say": "在最低点代入后，低速时为正而稳定，超过临界后转负而失稳。",
+            "claimRefs": [
+              "clm-stability"
+            ]
+          },
+          {
+            "latex": "U''(\\pi)=-mR(g+\\Omega^2R)",
+            "say": "在最高点代入后恒为负，因此始终不稳定。",
+            "claimRefs": [
+              "clm-stability"
+            ]
+          },
+          {
+            "latex": "U''(\\theta_0)=mR^2\\left(\\Omega^2-\\frac{g^2}{\\Omega^2R^2}\\right)",
+            "say": "在两个斜位平衡位置代入后，超过临界时为正，因此它们是稳定的。",
+            "claimRefs": [
+              "clm-stability"
+            ]
+          },
+          {
+            "latex": "U^{(4)}(0)=mR(4\\Omega^2R-g)",
+            "say": "临界时最低点的二阶判据失效，但四阶量仍为正，所以它是四阶极小。",
+            "claimRefs": [
+              "clm-stability"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-3",
+        "title": "小振动频率",
+        "steps": [
+          {
+            "latex": "mR^2\\ddot{\\delta\\theta}+U''(\\theta_{\\rm eq})\\delta\\theta=0",
+            "say": "在稳定平衡位置附近令圆心角有小偏离，把运动方程线性化。",
+            "claimRefs": [
+              "clm-freq"
+            ]
+          },
+          {
+            "latex": "\\omega^2=\\frac{U''(\\theta_{\\rm eq})}{mR^2}",
+            "say": "线性化后，小振动角频率的平方由二阶导数除以转动惯量对应量给出。",
+            "claimRefs": [
+              "clm-freq"
+            ]
+          },
+          {
+            "latex": "\\omega^2=\\frac{g}{R}-\\Omega^2",
+            "say": "在最低点稳定时，角频率平方等于重力项与离心项之差。",
+            "claimRefs": [
+              "clm-freq"
+            ]
+          },
+          {
+            "latex": "\\omega=\\sqrt{\\frac{g}{R}-\\Omega^2}",
+            "say": "取正平方根，得到低速时最低点附近的小振动角频率。",
+            "claimRefs": [
+              "clm-freq"
+            ]
+          },
+          {
+            "latex": "\\omega^2=\\Omega^2-\\frac{g^2}{\\Omega^2R^2}",
+            "say": "在两个稳定斜位附近，角频率平方由角速度项与重力修正项之差给出。",
+            "claimRefs": [
+              "clm-freq"
+            ]
+          },
+          {
+            "latex": "\\omega=\\sqrt{\\Omega^2-\\frac{g^2}{\\Omega^2R^2}}",
+            "say": "取正平方根，得到高速时斜位附近的小振动角频率；这个角频率也可写成角速度与斜位偏角正弦的乘积。",
+            "claimRefs": [
+              "clm-freq"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-4",
+        "title": "临界与分岔",
+        "steps": [
+          {
+            "latex": "\\theta=0",
+            "say": "角速度从零开始缓慢增大时，小环先在最低点保持稳定。",
+            "claimRefs": [
+              "clm-bifurcation"
+            ]
+          },
+          {
+            "latex": "\\Omega_c=\\sqrt{\\frac{g}{R}}",
+            "say": "临界角速度由重力与离心作用的平衡条件给出。",
+            "claimRefs": [
+              "clm-bifurcation"
+            ]
+          },
+          {
+            "latex": "\\Omega>\\Omega_c",
+            "say": "超过临界角速度后，最低点失稳。",
+            "claimRefs": [
+              "clm-bifurcation"
+            ]
+          },
+          {
+            "latex": "\\theta=\\pm\\arccos\\frac{g}{\\Omega^2R}",
+            "say": "与此同时，两个关于竖直轴对称的斜位平衡位置出现并成为稳定位置。",
+            "claimRefs": [
+              "clm-bifurcation"
+            ]
+          },
+          {
+            "latex": "\\lim_{\\Omega\\to\\Omega_c^+}\\arccos\\frac{g}{\\Omega^2R}=0",
+            "say": "在临界点右侧，这两个斜位从最低点连续分岔出来，属于超临界叉式分岔。",
+            "claimRefs": [
+              "clm-bifurcation"
+            ]
+          },
+          {
+            "latex": "\\lim_{\\Omega\\to\\infty}\\arccos\\frac{g}{\\Omega^2R}=\\frac{\\pi}{2}",
+            "say": "角速度继续增大时，两个稳定位置逐渐接近水平直径，斜位角趋近九十度。",
+            "claimRefs": [
+              "clm-bifurcation"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "diagnostics": []
+}

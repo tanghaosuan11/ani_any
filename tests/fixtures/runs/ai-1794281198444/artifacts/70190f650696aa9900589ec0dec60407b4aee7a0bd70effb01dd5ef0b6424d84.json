@@ -1,0 +1,222 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "5",
+    "runId": "ai-1794281198444",
+    "stageRunId": "4154da04-d3ab-4175-954a-accf7236aeea"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "f66ebff80ccb74cf6ba5c629cfb4c159a1bbba0fb6422acf57b150fd72f1b8bc",
+      "storageKey": "source-bundle/f66ebff80ccb74cf6ba5c629cfb4c159a1bbba0fb6422acf57b150fd72f1b8bc",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-f66ebff80c",
+    "concepts": [
+      {
+        "id": "k1",
+        "term": "太阳光光谱",
+        "definition": "太阳辐射在可见光波段近似连续谱，包含红、橙、黄、绿、蓝、紫等各种波长的光，混合后呈白色。",
+        "aliases": [
+          "白光",
+          "可见光谱"
+        ]
+      },
+      {
+        "id": "k2",
+        "term": "瑞利散射",
+        "definition": "当散射粒子尺度远小于入射光波长时发生的弹性散射，散射强度与波长四次方成反比。",
+        "aliases": [
+          "Rayleigh scattering",
+          "分子散射"
+        ]
+      },
+      {
+        "id": "k3",
+        "term": "波长依赖的散射强度",
+        "definition": "瑞利散射强度I∝1/λ⁴，波长越短散射越强，这是天空呈蓝色、日落呈红色的核心定量依据。",
+        "aliases": [
+          "1/λ⁴定律"
+        ]
+      },
+      {
+        "id": "k4",
+        "term": "大气分子",
+        "definition": "氮气、氧气等分子，线度约0.1～0.3nm，远小于可见光波长（400～700nm），是瑞利散射的散射体。",
+        "aliases": [
+          "空气分子"
+        ]
+      },
+      {
+        "id": "k5",
+        "term": "人眼颜色感知",
+        "definition": "人眼通过三种视锥细胞对光谱的敏感度加权后产生颜色感觉，对紫光敏感度低、对蓝光较敏感。",
+        "aliases": [
+          "视锥细胞",
+          "视觉响应"
+        ]
+      },
+      {
+        "id": "k6",
+        "term": "散射光路径",
+        "definition": "被大气分子散射后改变方向的光，可从天空任意方向进入观察者眼睛，构成天空背景亮度。",
+        "aliases": [
+          "间接光"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "太阳光由多种波长的可见光组成，蓝光约450nm、红光约700nm，可近似视为连续谱。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c2",
+        "text": "大气分子线度远小于可见光波长，因此其对可见光的散射属于瑞利散射。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c3",
+        "text": "瑞利散射强度与波长四次方成反比（I∝1/λ⁴），波长越短散射越强。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c4",
+        "text": "按1/λ⁴估算，450nm蓝光的散射强度约为700nm红光的(700/450)⁴≈5～6倍。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "c5",
+        "text": "紫光散射比蓝光更强，但太阳光谱中紫光成分较少且人眼对紫光敏感度低，因此天空感知为蓝色而非紫色。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c6",
+        "text": "日落时阳光穿过大气的路径更长，蓝光沿途被大量散射移除，直射光偏红，这与天空呈蓝色是同一机制的两面。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "depends",
+        "fromRef": "k2",
+        "toRef": "k4"
+      },
+      {
+        "id": "r2",
+        "kind": "contains",
+        "fromRef": "k2",
+        "toRef": "k3"
+      },
+      {
+        "id": "r3",
+        "kind": "depends",
+        "fromRef": "k3",
+        "toRef": "k1"
+      },
+      {
+        "id": "r4",
+        "kind": "causes",
+        "fromRef": "k2",
+        "toRef": "k6"
+      },
+      {
+        "id": "r5",
+        "kind": "causes",
+        "fromRef": "k6",
+        "toRef": "k5"
+      },
+      {
+        "id": "r6",
+        "kind": "depends",
+        "fromRef": "k5",
+        "toRef": "k1"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "实际天空色调受气溶胶、水汽、臭氧吸收及观测高度影响，晴朗高原天空更深蓝，近地平线偏白。",
+        "severity": "info"
+      },
+      {
+        "id": "u2",
+        "note": "天空颜色最终是物理散射谱与人眼三刺激值加权的结果，具体感知亮度因人、因显示器呈现而异。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "why",
+      "contentKind": "narrative",
+      "audience": {
+        "language": "zh",
+        "level": "general"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "因为太阳光中波长较短的蓝光被大气分子强烈地瑞利散射，散射光从天空各个方向进入人眼，所以天空看起来是蓝色的。",
+      "explanation": [
+        "太阳光包含连续的可见光谱，其中蓝光波长约450nm，红光约700nm，各色光同时进入大气。",
+        "大气分子（氮气、氧气等）的尺度远小于可见光波长，此时发生的散射属于瑞利散射，散射强度与波长的四次方成反比（I∝1/λ⁴）。",
+        "按1/λ⁴计算，蓝光被散射的强度约为红光的(700/450)⁴≈5～6倍，因此天空的散射光以短波成分占优。",
+        "紫光波长更短、散射更强，但太阳光谱中紫光能量较低，且人眼视锥细胞对紫光敏感度远低于蓝光，综合感知结果就是蓝色。",
+        "同一机制也能解释日落时太阳偏红：阳光斜穿大气路径变长，蓝光沿途被散射殆尽，只剩长波红光直射入眼。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "c1"
+        ],
+        [
+          "c2",
+          "c3"
+        ],
+        [
+          "c4"
+        ],
+        [
+          "c5"
+        ],
+        [
+          "c6"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "84dd56752456",
+      "inputHash": "f66ebff80ccb74cf"
+    }
+  },
+  "diagnostics": []
+}

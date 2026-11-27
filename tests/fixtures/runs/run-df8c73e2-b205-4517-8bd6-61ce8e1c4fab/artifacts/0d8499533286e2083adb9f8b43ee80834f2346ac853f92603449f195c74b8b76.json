@@ -1,0 +1,329 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "15",
+    "runId": "run-df8c73e2-b205-4517-8bd6-61ce8e1c4fab",
+    "stageRunId": "ded089a5-1912-4241-b615-928069c463c0"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "8af1be3c761f45afd5af4a9c527840f349f8c283615c868c9ac634bbfa40938f",
+      "storageKey": "source-bundle/8af1be3c761f45afd5af4a9c527840f349f8c283615c868c9ac634bbfa40938f",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-8af1be3c76",
+    "concepts": [
+      {
+        "id": "uno",
+        "term": "UNO",
+        "definition": "一种以颜色、数字或符号匹配出牌的纸牌游戏。",
+        "aliases": [
+          "优诺"
+        ]
+      },
+      {
+        "id": "deck",
+        "term": "牌组",
+        "definition": "UNO 使用的整套牌，包含数字牌、功能牌和万能牌。",
+        "aliases": [
+          "UNO牌"
+        ]
+      },
+      {
+        "id": "color",
+        "term": "颜色",
+        "definition": "UNO 牌的红、黄、绿、蓝四种花色属性。"
+      },
+      {
+        "id": "number",
+        "term": "数字",
+        "definition": "数字牌上的0到9数值，用于匹配出牌。"
+      },
+      {
+        "id": "action-card",
+        "term": "功能牌",
+        "definition": "Skip、Reverse、Draw Two 等具有特殊效果的牌。",
+        "aliases": [
+          "行动牌"
+        ]
+      },
+      {
+        "id": "wild-card",
+        "term": "万能牌",
+        "definition": "Wild 和 Wild Draw Four 等可指定颜色的牌。"
+      },
+      {
+        "id": "draw-pile",
+        "term": "摸牌堆",
+        "definition": "玩家需要摸牌时从中取牌的牌堆。"
+      },
+      {
+        "id": "discard-pile",
+        "term": "弃牌堆",
+        "definition": "玩家打出的牌堆放在此，顶牌决定可出的牌。"
+      },
+      {
+        "id": "play",
+        "term": "出牌",
+        "definition": "轮到自己时从手牌打出一张合法牌到弃牌堆。"
+      },
+      {
+        "id": "matching",
+        "term": "匹配规则",
+        "definition": "出的牌需与弃牌堆顶牌颜色、数字或符号相同，或使用万能牌。"
+      },
+      {
+        "id": "action-effect",
+        "term": "功能效果",
+        "definition": "功能牌打出后触发的跳过、反向、摸牌或改色等效果。"
+      },
+      {
+        "id": "turn",
+        "term": "回合",
+        "definition": "玩家按顺序行动的机会，通常顺时针进行。"
+      },
+      {
+        "id": "last-card",
+        "term": "最后一张牌",
+        "definition": "玩家手中只剩1张牌的状态，需要喊 UNO。"
+      },
+      {
+        "id": "uno-call",
+        "term": "喊UNO",
+        "definition": "剩最后一张牌时宣告 UNO，避免罚摸。"
+      },
+      {
+        "id": "empty-hand",
+        "term": "出完手牌",
+        "definition": "玩家手中没有牌的状态，通常即获胜。"
+      },
+      {
+        "id": "win",
+        "term": "胜利",
+        "definition": "最先出完所有手牌的玩家获胜。"
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "标准UNO牌组共108张，包含红、黄、绿、蓝四色，数字牌0到9以及Skip、Reverse、Draw Two、Wild、Wild Draw Four等牌。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c2",
+        "text": "开局每人发7张牌，翻开牌堆顶一张作为弃牌堆起始牌。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c3",
+        "text": "出牌时手牌需与弃牌堆顶牌颜色、数字或符号相同，或打出万能牌。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c4",
+        "text": "若没有可出的牌，需从摸牌堆摸一张；摸到的牌若可出可立即打出，否则轮到下家。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c5",
+        "text": "功能牌效果：Skip跳过下家，Reverse改变方向，Draw Two使下家摸2张并跳过，Wild可指定颜色，Wild Draw Four使下家摸4张并指定颜色；正式规则中Wild Draw Four有出牌限制且下家可质疑。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c6",
+        "text": "当玩家手中只剩1张时，必须喊UNO；若未喊并被发现，通常罚摸2张。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c7",
+        "text": "最先出完手中所有牌的玩家获胜。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "c8",
+        "text": "两人对局时，Reverse通常等同于Skip，打出后对方被跳过。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "contains",
+        "fromRef": "deck",
+        "toRef": "action-card"
+      },
+      {
+        "id": "r2",
+        "kind": "contains",
+        "fromRef": "deck",
+        "toRef": "wild-card"
+      },
+      {
+        "id": "r3",
+        "kind": "depends",
+        "fromRef": "play",
+        "toRef": "matching"
+      },
+      {
+        "id": "r4",
+        "kind": "causes",
+        "fromRef": "action-card",
+        "toRef": "action-effect"
+      },
+      {
+        "id": "r5",
+        "kind": "causes",
+        "fromRef": "empty-hand",
+        "toRef": "win"
+      },
+      {
+        "id": "r6",
+        "kind": "depends",
+        "fromRef": "uno-call",
+        "toRef": "last-card"
+      },
+      {
+        "id": "r7",
+        "kind": "sequence",
+        "fromRef": "turn",
+        "toRef": "play"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "不同版本或房规对未喊UNO的罚抽数量、功能牌叠加、Wild Draw Four质疑规则可能不同；以上按常见标准规则讲解。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "how-to",
+      "domainPackId": "games",
+      "contentKind": "procedural",
+      "audience": {
+        "language": "zh",
+        "level": "beginner"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "UNO 是匹配颜色/数字/符号的出牌游戏：每人7张，轮流出牌，先出完手牌者胜；剩1张时要喊 UNO，否则可能被罚摸。",
+      "explanation": [
+        "标准牌组与目标：UNO 牌共108张、四色，每人发7张，最先出完手牌者获胜。",
+        "出牌规则：轮到自己时，打出一张与弃牌堆顶牌颜色、数字或符号相同的牌，或打出万能牌；没有可出的牌就摸一张，摸到能出可立即出，否则轮到下家。",
+        "功能牌效果：Skip 跳过下家，Reverse 改变方向，Draw Two 让下家摸2张并跳过，Wild 可指定颜色，Wild Draw Four 让下家摸4张并指定颜色；正式规则中 Wild Draw Four 有出牌限制，下家可质疑。",
+        "喊 UNO 与罚则：手中只剩1张时必须喊 UNO；若未喊并被发现，通常罚摸2张。不同版本或房规对罚抽数量、叠加和质疑规则可能不同。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "c1",
+          "c2",
+          "c7"
+        ],
+        [
+          "c3",
+          "c4"
+        ],
+        [
+          "c5",
+          "c8"
+        ],
+        [
+          "c6"
+        ]
+      ],
+      "confidence": "high"
+    },
+    "explanationUnits": [
+      {
+        "id": "u1",
+        "text": "标准牌组与目标：UNO 牌共108张、四色，每人发7张，最先出完手牌者获胜。",
+        "claimRefs": [
+          "c1",
+          "c2",
+          "c7"
+        ],
+        "relationRefs": [
+          "r5"
+        ],
+        "role": "definition"
+      },
+      {
+        "id": "u2",
+        "text": "出牌规则：轮到自己时，打出一张与弃牌堆顶牌颜色、数字或符号相同的牌，或打出万能牌；没有可出的牌就摸一张，摸到能出可立即出，否则轮到下家。",
+        "claimRefs": [
+          "c3",
+          "c4"
+        ],
+        "relationRefs": [
+          "r3",
+          "r7"
+        ],
+        "role": "mechanism"
+      },
+      {
+        "id": "u3",
+        "text": "功能牌效果：Skip 跳过下家，Reverse 改变方向，Draw Two 让下家摸2张并跳过，Wild 可指定颜色，Wild Draw Four 让下家摸4张并指定颜色；正式规则中 Wild Draw Four 有出牌限制，下家可质疑。",
+        "claimRefs": [
+          "c5",
+          "c8"
+        ],
+        "relationRefs": [
+          "r4"
+        ],
+        "role": "mechanism"
+      },
+      {
+        "id": "u4",
+        "text": "喊 UNO 与罚则：手中只剩1张时必须喊 UNO；若未喊并被发现，通常罚摸2张。不同版本或房规对罚抽数量、叠加和质疑规则可能不同。",
+        "claimRefs": [
+          "c6"
+        ],
+        "relationRefs": [
+          "r6"
+        ],
+        "role": "mechanism"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.recording",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "45929e566f2c",
+      "explanationUnitsPromptVersion": "a1/4",
+      "inputHash": "8af1be3c761f45af"
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,224 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "2",
+    "runId": "ai-1794225281350",
+    "stageRunId": "d87e0a24-392a-4a3c-b35b-a6952f00f47d"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "storageKey": "source-bundle/1431a2373db375892709278a15cda4d90d28111e07aaa6961a1ea431e40e7d91",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-1431a2373d",
+    "concepts": [
+      {
+        "id": "rotating_frame",
+        "term": "随圆环转动的非惯性系",
+        "definition": "以角速度 Ω 绕竖直直径随圆环转动的参考系，需引入离心惯性力。",
+        "aliases": [
+          "旋转参考系"
+        ]
+      },
+      {
+        "id": "eff_pot",
+        "term": "有效势能",
+        "definition": "U_eff(θ)=−mgR cosθ−½mΩ²R²sin²θ（θ 从最低点量起）。",
+        "aliases": [
+          "等效势能"
+        ]
+      },
+      {
+        "id": "equilibria",
+        "term": "平衡位置",
+        "definition": "满足 dU_eff/dθ=0 的 θ 值。"
+      },
+      {
+        "id": "stability",
+        "term": "稳定性",
+        "definition": "由 U_eff″ 的符号或线性化方程判定：U_eff″>0 稳定，U_eff″<0 不稳定；临界时需看高阶项。"
+      },
+      {
+        "id": "small_osc",
+        "term": "小振动角频率",
+        "definition": "稳定平衡点附近线性化得 ω=√(U_eff″/(mR²))。"
+      },
+      {
+        "id": "critical_omega",
+        "term": "临界角速度",
+        "definition": "Ω_c=√(g/R)；超过它时底点失稳并出现两个侧向稳定平衡点。"
+      },
+      {
+        "id": "pitchfork_bifurcation",
+        "term": "叉式分岔",
+        "definition": "Ω 经过 Ω_c 时一个平衡点失稳并产生两个对称新平衡点的分岔。"
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim_eff_pot",
+        "text": "取 θ 从最低点量起且以圆心为原点，小环在随环转动系中的有效势能为 U_eff(θ)=−mgR cosθ−½mΩ²R²sin²θ。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-3",
+          "stem-4"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_eom",
+        "text": "运动方程为 θ¨=sinθ(Ω²cosθ−g/R)，平衡条件为 sinθ(g−Ω²R cosθ)=0。",
+        "evidenceRefs": [
+          "stem-1",
+          "stem-5"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_equilibria",
+        "text": "平衡位置包括 θ=0、θ=π；当 Ω>√(g/R) 时还包括 θ=±arccos[g/(Ω²R)]。",
+        "evidenceRefs": [
+          "stem-5"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_stability",
+        "text": "θ=π 恒不稳定；θ=0 在 Ω<√(g/R) 时稳定、Ω>√(g/R) 时不稳定、临界点为四阶稳定；Ω>√(g/R) 的 ±θ0 为稳定平衡点。",
+        "evidenceRefs": [
+          "stem-6"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_freq",
+        "text": "Ω<√(g/R) 时底点小振动角频率为√(g/R−Ω²)；Ω>√(g/R) 时侧向稳定点角频率为 Ω sinθ0=Ω√(1−[g/(Ω²R)]²)。",
+        "evidenceRefs": [
+          "stem-7"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "claim_evolution",
+        "text": "临界角速度 Ω_c=√(g/R)；Ω 缓慢增大经过 Ω_c 时发生叉式分岔，稳定平衡由底点转为 ±θ0，θ0 随 Ω 增大趋于 π/2。",
+        "evidenceRefs": [
+          "stem-8"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      }
+    ],
+    "relations": [
+      {
+        "id": "rel_eff_eq",
+        "kind": "determines",
+        "fromRef": "eff_pot",
+        "toRef": "equilibria"
+      },
+      {
+        "id": "rel_eff_stab",
+        "kind": "determines",
+        "fromRef": "eff_pot",
+        "toRef": "stability"
+      },
+      {
+        "id": "rel_stab_osc",
+        "kind": "determines",
+        "fromRef": "stability",
+        "toRef": "small_osc"
+      },
+      {
+        "id": "rel_bif_crit",
+        "kind": "occurs_at",
+        "fromRef": "pitchfork_bifurcation",
+        "toRef": "critical_omega"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u_theta_label",
+        "note": "θ=±θ0 的左右标记取决于转动环平面内水平坐标的正方向；两种标记在物理上等价。",
+        "severity": "info"
+      },
+      {
+        "id": "u_critical_nonlinear",
+        "note": "Ω=Ω_c 时底点线性回复力为零，稳定性需用四阶项判断；该点在线性近似下小振动角频率为 0，非线性周期依赖振幅。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "solve",
+      "domainPackId": "classical_mechanics.rotating_frame",
+      "contentKind": "computed",
+      "audience": {
+        "language": "zh",
+        "level": "university"
+      },
+      "depth": "deep",
+      "requiredCapabilities": [
+        "rotating_reference_frame",
+        "effective_potential",
+        "equilibrium_stability",
+        "small_oscillation",
+        "bifurcation_analysis"
+      ]
+    },
+    "conclusion": {
+      "answer": "取 θ 从最低点量起，令 Ω_c=√(g/R)。有效势能 U_eff(θ)=−mgR cosθ−½mΩ²R²sin²θ。平衡位置：θ=0（最低点）和 θ=π（最高点）恒为平衡；当 Ω>Ω_c 时另有 θ=±θ0，其中 θ0=arccos[g/(Ω²R)]∈(0,π/2)。稳定性：θ=π 恒不稳定；θ=0 在 Ω<Ω_c 时稳定、Ω>Ω_c 时不稳定、Ω=Ω_c 时为四阶稳定（线性回复力为零）；Ω>Ω_c 时的 ±θ0 均为稳定平衡点。小振动角频率：Ω<Ω_c 时底点 ω=√(g/R−Ω²)；Ω>Ω_c 时侧向稳定点 ω=Ω sinθ0=Ω√(1−[g/(Ω²R)]²)；Ω=Ω_c 时线性频率为 0。随 Ω 从 0 缓慢增大：Ω<Ω_c 时只有底点稳定；到 Ω_c 发生叉式分岔；Ω>Ω_c 时底点失稳，稳定点变为 ±θ0，且 θ0 随 Ω 增大由 0 增至 π/2（Ω→∞ 时趋于水平直径）。",
+      "explanation": [
+        "在随圆环转动参考系中，离心势为 −½mΩ²ρ²，而 ρ=R sinθ、z=−R cosθ，故 U_eff=−mgR cosθ−½mΩ²R²sin²θ，运动方程为 θ¨=sinθ(Ω²cosθ−g/R)。",
+        "平衡要求 sinθ(g−Ω²R cosθ)=0：sinθ=0 给出 θ=0、π；cosθ=g/(Ω²R) 仅在 Ω²≥g/R 时给出额外解。",
+        "由线性化系数 f′(θ)=Ω²cos2θ−(g/R)cosθ 判断：θ=π 恒不稳定；θ=0 在 Ω<√(g/R) 稳定、Ω>√(g/R) 不稳定；±θ0 处 f′=−Ω²sin²θ0<0，故稳定。",
+        "稳定点附近 θ¨=−ω²δθ：底点 ω²=g/R−Ω²，侧向点 ω²=Ω²sin²θ0。",
+        "Ω_c=√(g/R) 是底点失稳并分岔出两个对称稳定平衡点的临界角速度；侧向平衡点随 Ω 增大向水平直径靠近。"
+      ],
+      "confidence": "high"
+    },
+    "assessments": [
+      {
+        "spanId": "stem-1",
+        "verdict": "key",
+        "quote": "一条竖直直径",
+        "reason": "竖直转轴使小环到自转轴的距离为 R sinθ，是离心项来源。"
+      },
+      {
+        "spanId": "stem-3",
+        "verdict": "key",
+        "quote": "θ = 0 θ=0 对应圆环最低点",
+        "reason": "θ 从最低点量起使重力势能写成 −mgR cosθ，并确定 θ=0 为最低点。"
+      },
+      {
+        "spanId": "stem-4",
+        "verdict": "key",
+        "quote": "重力加速度",
+        "reason": "g 与 R 共同给出临界角速度 Ω_c=√(g/R)。"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "7f8c360bc6ea",
+      "inputHash": "1431a2373db37589"
+    }
+  },
+  "diagnostics": []
+}

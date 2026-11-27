@@ -1,0 +1,274 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "4",
+    "runId": "ai-1794276963620",
+    "stageRunId": "3a038199-4edc-41d7-8bcf-4f21e84f0383"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "4c7b944bed72004fd3dae2afa67b64b0366a6e220d37b667be07f8bcb2118b7c",
+      "storageKey": "source-bundle/4c7b944bed72004fd3dae2afa67b64b0366a6e220d37b667be07f8bcb2118b7c",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-4c7b944bed",
+    "concepts": [
+      {
+        "id": "c_shangsu_bujiaxing",
+        "term": "上诉不加刑原则",
+        "definition": "第二审人民法院审理被告人一方上诉的案件，不得加重被告人的刑罚；人民检察院抗诉或者自诉人上诉的除外。",
+        "aliases": [
+          "上诉不加刑"
+        ]
+      },
+      {
+        "id": "c_shenpanjiandu",
+        "term": "审判监督程序",
+        "definition": "对已经发生法律效力的判决、裁定，发现确有错误后依法重新审判的程序，又称再审程序。",
+        "aliases": [
+          "再审程序",
+          "再审"
+        ]
+      },
+      {
+        "id": "c_lingxing_heyi",
+        "term": "另行组成合议庭",
+        "definition": "人民法院按照审判监督程序重新审判的案件，由原审人民法院审理的，应当另行组成合议庭进行。",
+        "aliases": [
+          "另行组成合议庭审理"
+        ]
+      },
+      {
+        "id": "c_zaijian_bujiaxing",
+        "term": "再审不加刑",
+        "definition": "除人民检察院抗诉外，再审一般不得加重原审被告人的刑罚。",
+        "aliases": [
+          "再审一般不得加重"
+        ]
+      },
+      {
+        "id": "c_qiren_heyi",
+        "term": "七人合议庭",
+        "definition": "人民陪审员法规定的由法官和人民陪审员组成七人合议庭审理第一审特定案件的制度。",
+        "aliases": [
+          "七人合议庭"
+        ]
+      },
+      {
+        "id": "c_shenweihui",
+        "term": "审判委员会",
+        "definition": "院长发现本院已经发生法律效力的判决、裁定确有错误时，必须提交处理并决定是否再审的法院内部组织。",
+        "aliases": [
+          "审委会"
+        ]
+      },
+      {
+        "id": "c_jianchayuan_kangsu",
+        "term": "检察院抗诉",
+        "definition": "人民检察院认为生效裁判确有错误，依法提请人民法院重新审判的诉讼行为；在再审中可突破再审不加刑限制。",
+        "aliases": [
+          "再审抗诉",
+          "抗诉"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "cl1",
+        "text": "威远县法院一审以诈骗罪判处高某有期徒刑4年，高某提出上诉。",
+        "evidenceRefs": [
+          "stem-1"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl2",
+        "text": "二审法院认为高某实际达到诈骗数额特别巨大标准、依法应判十年以上，但受上诉不加刑原则限制，只能驳回上诉、维持原判。",
+        "evidenceRefs": [
+          "stem-2",
+          "stem-3"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl3",
+        "text": "天一市中级法院决定对高某诈骗案再审，并撤销原一审判决和二审裁定。",
+        "evidenceRefs": [
+          "stem-4"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "text"
+      },
+      {
+        "id": "cl4",
+        "text": "天一市中级法院作为原审法院按审判监督程序重新审判，应当另行组成合议庭进行审理。",
+        "evidenceRefs": [
+          "stem-4",
+          "opt-B"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "cl5",
+        "text": "本案系法院自行决定再审，无检察院抗诉时不得加重至十年以上；只有检察院抗诉才可突破再审不加刑限制。",
+        "evidenceRefs": [
+          "stem-4",
+          "opt-C"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "cl6",
+        "text": "七人合议庭适用于第一审特定案件，本案再审按第二审程序审理，不适用由审判员和人民陪审员组成七人合议庭。",
+        "evidenceRefs": [
+          "opt-A"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      },
+      {
+        "id": "cl7",
+        "text": "院长发现本院生效裁判确有错误时，应提交审判委员会处理，不能由院长直接决定启动再审。",
+        "evidenceRefs": [
+          "opt-D"
+        ],
+        "confidence": "high",
+        "verification": "verified",
+        "modality": "computed"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "contains",
+        "fromRef": "c_shenpanjiandu",
+        "toRef": "c_lingxing_heyi"
+      },
+      {
+        "id": "r2",
+        "kind": "contains",
+        "fromRef": "c_shenpanjiandu",
+        "toRef": "c_zaijian_bujiaxing"
+      },
+      {
+        "id": "r3",
+        "kind": "contrasts",
+        "fromRef": "c_shangsu_bujiaxing",
+        "toRef": "c_zaijian_bujiaxing"
+      },
+      {
+        "id": "r4",
+        "kind": "contrasts",
+        "fromRef": "c_qiren_heyi",
+        "toRef": "c_shenpanjiandu"
+      },
+      {
+        "id": "r5",
+        "kind": "causes",
+        "fromRef": "c_shenweihui",
+        "toRef": "c_shenpanjiandu"
+      },
+      {
+        "id": "r6",
+        "kind": "contrasts",
+        "fromRef": "c_jianchayuan_kangsu",
+        "toRef": "c_zaijian_bujiaxing"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "《刑诉法解释》表述为“除人民检察院抗诉外，再审一般不得加重”，理论上存在例外；本题情形按无检察院抗诉不得加重处理。",
+        "severity": "info"
+      },
+      {
+        "id": "u2",
+        "note": "题干未标明单选或多选；依法条B、C均成立，若官方设为单选则需以官方答案为准。",
+        "severity": "info"
+      }
+    ],
+    "frame": {
+      "intent": "solve",
+      "domainPackId": "criminal-procedure-law",
+      "contentKind": "procedural",
+      "audience": {
+        "language": "zh",
+        "level": "法考/法律学习者"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "B、C",
+      "explanation": [
+        "天一市中级法院是本案原审（二审）法院，按审判监督程序重新审判时，应当另行组成合议庭，故B正确。",
+        "再审除人民检察院抗诉外，一般不得加重原审被告人的刑罚。本案系法院自行决定再审，无检察院抗诉，不能改判十年以上；只有检察院抗诉才可加重，故C正确。",
+        "七人合议庭适用于第一审特定案件；本案再审按第二审程序审理，合议庭由审判员组成，不适用人民陪审员组成七人合议庭，故A错误。",
+        "院长发现本院生效裁判确有错误，应提交审判委员会处理，不能由院长直接决定启动再审，故D错误。"
+      ],
+      "confidence": "high"
+    },
+    "assessments": [
+      {
+        "spanId": "stem-3",
+        "verdict": "key",
+        "quote": "受上诉不加刑原则的限制",
+        "reason": "该条件说明二审因上诉不加刑不能加重，是后续法院再审及能否加重问题的事实背景。"
+      },
+      {
+        "spanId": "stem-4",
+        "verdict": "key",
+        "quote": "天一市中院决定对高某诈骗案再审",
+        "reason": "表明再审系法院自行决定，而非检察院抗诉，故适用再审不加刑限制。"
+      },
+      {
+        "spanId": "opt-A",
+        "verdict": "incorrect",
+        "quote": "可由审判员和人民陪审员组成七人合议庭",
+        "reason": "七人合议庭适用于第一审特定案件；本案再审按第二审程序，不适用人民陪审制。"
+      },
+      {
+        "spanId": "opt-B",
+        "verdict": "correct",
+        "quote": "应另行组成合议庭进行审理",
+        "reason": "原审法院按审判监督程序重新审判的，应当另行组成合议庭。"
+      },
+      {
+        "spanId": "opt-C",
+        "verdict": "correct",
+        "quote": "只有检察院一并提起再审抗诉的",
+        "reason": "再审除检察院抗诉外不得加重原审被告人刑罚；法院自行再审无抗诉不能改判十年以上。"
+      },
+      {
+        "spanId": "opt-D",
+        "verdict": "incorrect",
+        "quote": "可由天一市中级法院院长决定启动",
+        "reason": "院长发现本院生效裁判确有错误应提交审判委员会处理，不能自行决定启动再审。"
+      }
+    ],
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "b270e4ffc01d",
+      "inputHash": "4c7b944bed72004f"
+    }
+  },
+  "diagnostics": []
+}

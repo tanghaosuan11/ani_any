@@ -1,0 +1,313 @@
+{
+  "stages": [
+    "source:skipped",
+    "knowledge:skipped",
+    "derivation:skipped",
+    "content-model:succeeded",
+    "figure-plan:skipped",
+    "scenario:skipped",
+    "flow-plan:skipped",
+    "direction:succeeded",
+    "composition:succeeded",
+    "verification:succeeded",
+    "compile:succeeded",
+    "coverage:succeeded"
+  ],
+  "content": {
+    "kind": "procedural",
+    "material": [],
+    "steps": [
+      {
+        "id": "step-relations",
+        "kind": "knowledge",
+        "refs": 0,
+        "description": ""
+      },
+      {
+        "id": "step-reason-1",
+        "kind": "reason",
+        "refs": 0,
+        "description": "起点在隋：隋文帝废除魏晋以来以门第取人的九品中正制，改由分科考试选拔官员；隋炀帝时始设进士科，一"
+      },
+      {
+        "id": "step-reason-2",
+        "kind": "reason",
+        "refs": 0,
+        "description": "唐朝是完善期：唐太宗扩大考试科目，以进士、明经两科为主；武则天创立殿试和武举，扩大选人途径；唐玄"
+      },
+      {
+        "id": "step-reason-3",
+        "kind": "reason",
+        "refs": 0,
+        "description": "宋朝是发展期：北宋大幅增加录取名额，殿试成为定制，形成解试—省试—殿试三级考试；推行糊名、誊录以"
+      },
+      {
+        "id": "step-reason-4",
+        "kind": "reason",
+        "refs": 0,
+        "description": "明清是僵化期：考试内容限于四书五经，答卷须用八股文，称“八股取士”；乡试、会试、殿试三级考试定型"
+      },
+      {
+        "id": "step-reason-5",
+        "kind": "reason",
+        "refs": 0,
+        "description": "终点在清末：1905年清政府推行新政，正式废除科举制，延续约一千三百年的科举退出历史舞台。"
+      },
+      {
+        "id": "step-reason-6",
+        "kind": "reason",
+        "refs": 0,
+        "description": "评价线索：科举把选官权收归中央、以考试代替门第，扩大了统治基础并促进社会流动；但明清八股化后弊端"
+      },
+      {
+        "id": "step-conclusion",
+        "kind": "conclusion",
+        "refs": 0,
+        "description": "科举制的主线时间轴是：隋朝创立（隋文帝废九品中正制、改分科考试，隋炀帝始设进士科）→唐朝完善（太"
+      }
+    ]
+  },
+  "direction": [
+    {
+      "id": "scene-1",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-relations-1",
+          "step": "step-relations",
+          "narration": "本题涉及的概念：隋：创立、唐：完善、宋：发展 等。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true,
+          "interactions": [
+            "reveal"
+          ]
+        },
+        {
+          "id": "beat-step-relations-2",
+          "step": "step-relations",
+          "narration": "隋：创立：隋文帝废九品中正制、行分科考试；隋炀帝设进士科，科举制形成。",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-3",
+          "step": "step-relations",
+          "narration": "唐：完善：太宗广设科目，武则天创殿试与武举，玄宗重诗赋取士，考试程序渐趋完备。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        },
+        {
+          "id": "beat-step-relations-4",
+          "step": "step-relations",
+          "narration": "宋：发展：扩大取士名额，殿试成定制，糊名誊录防弊，王安石变法改以经义策论取士。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.steps"
+          ],
+          "reference": true
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "role": "develop",
+      "beats": [
+        {
+          "id": "beat-step-reason-1",
+          "step": "step-reason-1",
+          "narration": "起点在隋：隋文帝废除魏晋以来以门第取人的九品中正制，改由分科考试选拔官员；隋炀帝时始设进士科，一",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-2",
+          "step": "step-reason-2",
+          "narration": "唐朝是完善期：唐太宗扩大考试科目，以进士、明经两科为主；武则天创立殿试和武举，扩大选人途径；唐玄",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-3",
+          "step": "step-reason-3",
+          "narration": "宋朝是发展期：北宋大幅增加录取名额，殿试成为定制，形成解试—省试—殿试三级考试；推行糊名、誊录以",
+          "sentences": 3,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-4",
+          "step": "step-reason-4",
+          "narration": "明清是僵化期：考试内容限于四书五经，答卷须用八股文，称“八股取士”；乡试、会试、殿试三级考试定型",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-5",
+          "step": "step-reason-5",
+          "narration": "终点在清末：1905年清政府推行新政，正式废除科举制，延续约一千三百年的科举退出历史舞台。",
+          "sentences": 1,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-reason-6",
+          "step": "step-reason-6",
+          "narration": "评价线索：科举把选官权收归中央、以考试代替门第，扩大了统治基础并促进社会流动；但明清八股化后弊端",
+          "sentences": 2,
+          "capabilities": [
+            "visual.objects",
+            "visual.steps"
+          ]
+        },
+        {
+          "id": "beat-step-conclusion",
+          "step": "step-conclusion",
+          "narration": "科举制的主线时间轴是：隋朝创立（隋文帝废九品中正制、改分科考试，隋炀帝始设进士科）→唐朝完善（太",
+          "sentences": 2,
+          "capabilities": [
+            "visual.steps"
+          ]
+        }
+      ]
+    }
+  ],
+  "document": {
+    "scenes": [
+      {
+        "id": "scene-1",
+        "template": "timeline",
+        "nodes": [
+          "reference-scene-1:knowledge-card@board"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-relations-1",
+            "partChanges": 37
+          },
+          {
+            "id": "beat-step-relations-2",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-3",
+            "partChanges": 2
+          },
+          {
+            "id": "beat-step-relations-4",
+            "partChanges": 24
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "template": "center",
+        "nodes": [
+          "timeline-scene-2:timeline"
+        ],
+        "beats": [
+          {
+            "id": "beat-step-reason-1",
+            "partChanges": 7
+          },
+          {
+            "id": "beat-step-reason-2",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-3",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-4",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-5",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-reason-6",
+            "partChanges": 1
+          },
+          {
+            "id": "beat-step-conclusion"
+          }
+        ]
+      }
+    ],
+    "ui": [
+      "reference-beat-step-relations-1:knowledge-card",
+      "entry-beat-step-relations-1:entry"
+    ]
+  },
+  "playable": {
+    "ok": true,
+    "issues": [],
+    "duration": 150040,
+    "timeline": {
+      "show": 42,
+      "tween": 91,
+      "hide": 43,
+      "narration": 20
+    },
+    "interactions": [
+      {
+        "id": "ii-beat-step-relations-1-reveal",
+        "kind": "reveal",
+        "trigger": "ui:entry-beat-step-relations-1",
+        "targets": [
+          "ui:reference-beat-step-relations-1"
+        ],
+        "freezeAt": 42680,
+        "dim": {
+          "nodeIds": [
+            "scene:scene-1",
+            "scene:scene-2"
+          ],
+          "opacity": 0.3
+        },
+        "hitAreas": {
+          "trigger": {
+            "x": 27,
+            "y": 27,
+            "width": 67,
+            "height": 67,
+            "space": "screen"
+          },
+          "targets": [
+            {
+              "x": 320,
+              "y": 180,
+              "width": 1280,
+              "height": 720,
+              "space": "screen"
+            }
+          ]
+        }
+      }
+    ],
+    "sha256": "5f32f49298b94f50"
+  }
+}

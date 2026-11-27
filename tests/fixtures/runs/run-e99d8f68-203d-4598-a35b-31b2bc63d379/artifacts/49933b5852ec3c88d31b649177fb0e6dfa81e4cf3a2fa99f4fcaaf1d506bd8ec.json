@@ -1,0 +1,271 @@
+{
+  "kind": "knowledge-pack",
+  "schemaVersion": "knowledge-pack/1",
+  "producer": {
+    "stageId": "knowledge",
+    "contractVersion": "1",
+    "implementationVersion": "13",
+    "runId": "run-e99d8f68-203d-4598-a35b-31b2bc63d379",
+    "stageRunId": "ae5ff163-4e2d-4d65-a7df-8fee4e4a0df4"
+  },
+  "inputRefs": [
+    {
+      "kind": "source-bundle",
+      "schemaVersion": "source-bundle/1",
+      "contentHash": "e1c7df8a882b2e922d3e71acb95962d7962c0e05d8fafd6dd58a42f0cb6f851b",
+      "storageKey": "source-bundle/e1c7df8a882b2e922d3e71acb95962d7962c0e05d8fafd6dd58a42f0cb6f851b",
+      "producerStageId": "source"
+    }
+  ],
+  "payload": {
+    "id": "kp-e1c7df8a88",
+    "concepts": [
+      {
+        "id": "k_lithium",
+        "term": "锂电池",
+        "definition": "以锂离子在正负极之间迁移实现充放电的一类电池，常见有磷酸铁锂、三元等体系。",
+        "aliases": [
+          "锂离子电池",
+          "锂电"
+        ]
+      },
+      {
+        "id": "k_lead_acid",
+        "term": "铅酸电池",
+        "definition": "以铅及其氧化物和硫酸电解液为基础的传统蓄电池，技术成熟、成本较低。",
+        "aliases": [
+          "铅蓄电池",
+          "铅酸"
+        ]
+      },
+      {
+        "id": "k_sodium",
+        "term": "钠离子电池",
+        "definition": "以钠离子在正负极之间迁移实现充放电的新型电池体系，资源和成本潜力受关注。",
+        "aliases": [
+          "钠电",
+          "钠离子"
+        ]
+      },
+      {
+        "id": "k_energy_density",
+        "term": "能量密度",
+        "definition": "单位质量或单位体积可储存的能量，直接影响电池重量和体积。",
+        "aliases": [
+          "比能量"
+        ]
+      },
+      {
+        "id": "k_cycle_life",
+        "term": "循环寿命",
+        "definition": "电池在容量衰减到规定阈值前可完成的充放电循环次数。",
+        "aliases": [
+          "寿命"
+        ]
+      },
+      {
+        "id": "k_cost",
+        "term": "成本",
+        "definition": "电池材料、制造、使用和回收等环节的综合经济成本。",
+        "aliases": [
+          "价格"
+        ]
+      },
+      {
+        "id": "k_safety",
+        "term": "安全性",
+        "definition": "电池在滥用、过热、过充等条件下避免热失控、起火或爆炸的能力。",
+        "aliases": [
+          "安全"
+        ]
+      },
+      {
+        "id": "k_low_temp",
+        "term": "低温性能",
+        "definition": "电池在低温环境下保持容量、功率和充电能力的能力。",
+        "aliases": [
+          "耐低温"
+        ]
+      },
+      {
+        "id": "k_maturity",
+        "term": "产业链成熟度",
+        "definition": "材料供应、制造工艺、设备、回收和应用生态的成熟程度。",
+        "aliases": [
+          "产业化程度"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "锂电池的能量密度通常较高、循环寿命较长，适合对重量和体积敏感的应用。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c2",
+        "text": "锂电池成本相对较高，且存在热失控风险，需要BMS和热管理等措施。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c3",
+        "text": "铅酸电池成本低、技术成熟，回收体系相对完善。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c4",
+        "text": "铅酸电池能量密度低、体积和重量较大，循环寿命相对较短。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c5",
+        "text": "钠离子电池钠资源丰富、成本潜力较大，并通常在低温和安全性方面具有相对优势。",
+        "evidenceRefs": [],
+        "confidence": "medium",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c6",
+        "text": "钠离子电池能量密度通常低于锂电池，产业链成熟度仍在提升。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      },
+      {
+        "id": "c7",
+        "text": "电池选型应综合能量密度、循环寿命、成本、安全性、低温性能和产业链成熟度，并按应用场景权衡。",
+        "evidenceRefs": [],
+        "confidence": "high",
+        "verification": "unverified",
+        "modality": "text"
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "kind": "contrasts",
+        "fromRef": "k_lithium",
+        "toRef": "k_lead_acid"
+      },
+      {
+        "id": "r2",
+        "kind": "contrasts",
+        "fromRef": "k_lithium",
+        "toRef": "k_sodium"
+      },
+      {
+        "id": "r3",
+        "kind": "contrasts",
+        "fromRef": "k_lead_acid",
+        "toRef": "k_sodium"
+      },
+      {
+        "id": "r4",
+        "kind": "depends",
+        "fromRef": "k_lithium",
+        "toRef": "k_energy_density"
+      },
+      {
+        "id": "r5",
+        "kind": "depends",
+        "fromRef": "k_lead_acid",
+        "toRef": "k_cost"
+      },
+      {
+        "id": "r6",
+        "kind": "depends",
+        "fromRef": "k_sodium",
+        "toRef": "k_maturity"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "u1",
+        "note": "锂电池包含磷酸铁锂、三元等多种体系，具体能量密度、寿命、成本和安全性差异较大；以上为总体比较。",
+        "severity": "info"
+      },
+      {
+        "id": "u2",
+        "note": "钠离子电池仍处产业化推进阶段，不同企业和工艺路线性能差异明显，成本优势需结合规模化程度判断。",
+        "severity": "warning"
+      },
+      {
+        "id": "u3",
+        "note": "无法获取实时市场价格和最新产业数据；涉及具体价格、装机量或新闻时应另行核实。",
+        "severity": "warning"
+      }
+    ],
+    "frame": {
+      "intent": "compare",
+      "domainPackId": "battery_energy_storage",
+      "contentKind": "comparative",
+      "audience": {
+        "language": "zh-CN",
+        "level": "general"
+      },
+      "depth": "standard",
+      "requiredCapabilities": []
+    },
+    "conclusion": {
+      "answer": "总体看：锂电池能量密度高、循环寿命较长，适合对重量和体积敏感的场合，但成本较高且需要更完善的热管理与BMS；铅酸电池成本低、技术成熟、回收体系较完善，但能量密度低、笨重、循环寿命偏短；钠离子电池资源丰富、成本潜力大、低温和安全性相对有优势，但能量密度和产业链成熟度目前通常不及锂电池。实际选择应按应用场景权衡：重比能量选锂电，重低成本与成熟回收选铅酸，大规模储能、两轮车等重成本与安全可选钠电。",
+      "explanation": [
+        "比较电池不能只看单一指标，应综合能量密度、循环寿命、成本、安全性、低温性能和产业链成熟度。",
+        "锂电池的主要优势是能量密度高、循环寿命较长；主要短板是成本较高，且热失控风险需要BMS和热管理来管控。",
+        "铅酸电池的主要优势是成本低、技术成熟、回收体系较完善；主要短板是能量密度低、体积重量大、循环寿命较短。",
+        "钠离子电池的主要优势是钠资源丰富、成本潜力大、低温和安全性相对有优势；主要短板是能量密度通常低于锂电池，产业链成熟度仍在提升。",
+        "因此应按场景选型：便携式设备、电动汽车等重视比能量时倾向锂电；启停、低速车、低成本储能等重视价格时可用铅酸；大规模储能、两轮车等重视成本与安全时钠电更有潜力。"
+      ],
+      "explanationClaimRefs": [
+        [
+          "c7"
+        ],
+        [
+          "c1",
+          "c2"
+        ],
+        [
+          "c3",
+          "c4"
+        ],
+        [
+          "c5",
+          "c6"
+        ],
+        [
+          "c7",
+          "c1",
+          "c3",
+          "c5"
+        ]
+      ],
+      "confidence": "medium"
+    },
+    "modelProvenance": {
+      "provider": "model.chat.ai-sdk",
+      "model": "deepseek-v4.1-flash",
+      "promptVersion": "45929e566f2c",
+      "inputHash": "e1c7df8a882b2e92"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "KNOWLEDGE_CONFIDENCE_CAPPED",
+      "severity": "info",
+      "message": "存在 warning 级不确定项，结论置信度从 high 降为 medium"
+    }
+  ]
+}
