@@ -1,6 +1,13 @@
 # Changelog
 
-<!-- public-sync {"private":"dc4f9f2","version":"0.2.0","at":"2026-11-27T04:46:33.419Z"} -->
+<!-- public-sync {"private":"caf252e","version":"0.2.1","at":"2026-11-27T04:49:01.762Z"} -->
+
+## 0.2.1 — 2026-11-27
+
+同步 `main@dc4f9f2..caf252e`。
+公开子集：新增 0 / 修改 2 / 删除 0。
+
+- ci: install ffmpeg and update actions
 
 ## 0.2.0 — 2026-11-27
 
