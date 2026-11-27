@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"b0ad1f3","version":"0.2.10","at":"2026-11-27T09:06:07.224Z"} -->
+<!-- public-sync {"private":"1da2b88","version":"0.2.11","at":"2026-11-27T09:22:31.861Z"} -->
+
+## 0.2.11 — 2026-11-27
+
+同步 `main@b0ad1f3..1da2b88`。
+公开子集：新增 1 / 修改 5 / 删除 0。
+
+- chore: bump version to 0.2.11
+- feat(text): reveal paragraphs sentence by sentence
 
 ## 0.2.10 — 2026-11-27
 

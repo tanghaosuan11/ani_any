@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { ComponentSnapshot, ContentModel, FigureMaterialBundle, FlowMaterial, ScenarioMaterial, SceneRepresentation, VisualEnvironment } from "@aniany/contracts";
+import type { ComponentRecipe, ComponentSnapshot, ContentModel, FigureMaterialBundle, FlowMaterial, LessonBeat, LessonScript, ScenarioMaterial, SceneRepresentation, VisualEnvironment } from "@aniany/contracts";
 import { SceneRepresentationSchema } from "@aniany/contracts";
 import { textRecipe } from "@aniany/contracts/testing";
 import { generalDomainPack } from "@aniany/domains";
 import { goldenCases } from "../../../tests/fixtures/golden";
 import { planLessonScript } from "../src/lesson-script";
-import { planStaging } from "../src/staging-plan";
+import { planStaging, type StagingPlan } from "../src/staging-plan";
 import { DEFAULT_VISUAL_GRAMMARS } from "../src/visual-environment";
 import { bindStagingPlan, defineStagingStage } from "../src/staging";
 
@@ -660,5 +660,88 @@ describe("StagingPlan 绑定", () => {
     const output: SceneRepresentation = outcome.output;
     expect(output.schemaVersion).toBe("scene-representation/2");
     expect(stage.artifactKind).toBe("scene-representation");
+  });
+
+  it("文本拍按旁白分句挂上 partChanges", () => {
+    const base = {
+      version: "1",
+      propsSchema: { parse: (input: unknown) => input },
+      measurementCapability: "measure.text",
+      rendererCapabilities: ["renderer.web"],
+      semanticCategory: "text",
+      implements: ["visual.text"],
+      expand: (_props: unknown, ctx: { ref: (localId: string) => string }) => ({ kind: "group" as const, id: ctx.ref("root"), children: [] }),
+    };
+    const sentenceText: ComponentRecipe = {
+      ...base,
+      type: "text",
+      parts: (props) => {
+        const sentences = (props as { sentences?: string[] }).sentences ?? [];
+        return sentences.length > 1 ? sentences.map((_, index) => ({ name: `sent-${index}`, enter: "fade" as const })) : [];
+      },
+    };
+    const plainText: ComponentRecipe = { ...base, type: "text" };
+    const model: ContentModel = {
+      schemaVersion: "content-model/1",
+      id: "cm-sentence",
+      kind: "narrative",
+      frame: { intent: "explain", contentKind: "narrative", audience: { language: "zh" }, depth: "standard", requiredCapabilities: [] },
+      sourceRefs: [],
+      entities: [],
+      claims: [],
+      relations: [],
+      material: [],
+      steps: [{ id: "s1", kind: "knowledge", description: "甲。乙。" }],
+      assumptions: [],
+      uncertainties: [],
+    };
+    const beat: LessonBeat = {
+      id: "b1",
+      stepRef: "s1",
+      narration: { text: "甲。乙。", sentences: ["甲", "乙"], claimRefs: [], semanticRefs: [] },
+      teaching: { emphasisRefs: [] },
+      interactionIntents: [],
+    };
+    const script: LessonScript = {
+      schemaVersion: "lesson-script/1",
+      id: "ls-sentence",
+      contentModelRef: model.id,
+      beats: [beat],
+      diagnostics: [],
+    };
+    const plan: StagingPlan = {
+      version: 1,
+      lessonScriptRef: script.id,
+      contentModelRef: model.id,
+      scenes: [
+        {
+          id: "scene-1",
+          beatRefs: ["b1"],
+          grammar: "text",
+          layout: "center",
+          layoutRule: { template: "center" },
+          objects: [{ id: "text-b1", kind: "text", scope: "beat", beatRefs: ["b1"], lifecycle: "transient" }],
+        },
+      ],
+      decisions: [],
+      diagnostics: [],
+    };
+    const bindWith = (recipes: ComponentRecipe[]) =>
+      bindStagingPlan({
+        plan,
+        lessonScript: script,
+        contentModel: model,
+        components: { ...components, components: recipes },
+      }).output.document.scenes[0]!;
+
+    const scene = bindWith([sentenceText]);
+    expect(scene.beats[0]!.partChanges).toEqual([
+      { part: "n-b1#sent-0", action: "show", sentence: 0 },
+      { part: "n-b1#sent-1", action: "show", sentence: 1 },
+    ]);
+    expect((scene.nodes[0]!.props as { sentences?: string[] }).sentences).toEqual(["甲", "乙"]);
+
+    const plain = bindWith([plainText]);
+    expect(plain.beats[0]!.partChanges).toBeUndefined();
   });
 });

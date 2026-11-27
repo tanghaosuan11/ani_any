@@ -273,8 +273,8 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
     }
     if (boardNode) addNode(boardNode);
     const hasBoardAnswer = (beat: LessonBeat) => beat.teaching.annotations?.some((annotation) => annotation.meaning === "answer") ?? false;
-    /** 要点卡片的条目按旁白分句逐条出现。 */
-    const stepItemChanges = new Map<string, NonNullable<SceneDocument["scenes"][number]["beats"][number]["partChanges"]>>();
+    /** 卡片 / 段落的条目按旁白分句逐条出现。 */
+    const sentenceChanges = new Map<string, NonNullable<SceneDocument["scenes"][number]["beats"][number]["partChanges"]>>();
     const addFactVisual = (beatId: string): boolean => {
       if (plainFallback) return false;
       const sceneBeat = scenePlan.beats.find((candidate) => candidate.id === beatId);
@@ -294,7 +294,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
         });
         const items = Array.isArray((props as { items?: unknown }).items) ? (props as { items: unknown[] }).items : [];
         if (componentType === stepsType && items.length > 0) {
-          stepItemChanges.set(
+          sentenceChanges.set(
             beatId,
             items.map((_, index) => ({ part: `n-${beatId}#item-${index}`, action: "show" as const, sentence: index }))
           );
@@ -348,13 +348,25 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
       // 题板已经承载材料与标注时，材料拍的旁白不再另出文字卡；关键结论没有答案标注时仍保留。
       if (boardNode && materialFocusBeats.has(beat.id) && !(beat.teaching.salience === "key" && !hasBoardAnswer(beat))) return;
       if (addFactVisual(beatId)) return;
+      const props =
+        beat.narration.sentences && beat.narration.sentences.length > 1
+          ? { text: beat.narration.text, sentences: beat.narration.sentences }
+          : { text: beat.narration.text };
       addNode({
         id: `n-${beat.id}`,
         beatId: beat.id,
         componentType: textType,
-        props: { text: beat.narration.text },
+        props,
         layoutIntent: { template: staged.layout },
       });
+      const declared = components.components.find((component) => component.type === textType)?.parts?.(props) ?? [];
+      const sentenceParts = declared.map((part) => part.name).filter((name) => name.startsWith("sent-"));
+      if (sentenceParts.length >= 2) {
+        sentenceChanges.set(
+          beat.id,
+          sentenceParts.map((part, index) => ({ part: `n-${beat.id}#${part}`, action: "show" as const, sentence: index }))
+        );
+      }
     };
     const addEquationForBeat = (beatId: string) => {
       const beat = beatById.get(beatId);
@@ -568,7 +580,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
       ...(reference?.partChanges.get(beatId) ?? []),
       ...(comparison?.partChanges.get(beatId) ?? []),
       ...(timeline?.partChanges.get(beatId) ?? []),
-      ...(stepItemChanges.get(beatId) ?? []),
+      ...(sentenceChanges.get(beatId) ?? []),
     ];
     const spotlights = new Map<string, string[]>();
     for (const [beatId, parts] of choreography?.spotlight ?? []) spotlights.set(beatId, [...(spotlights.get(beatId) ?? []), ...parts]);
