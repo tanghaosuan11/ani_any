@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"12f9d66","version":"0.2.4","at":"2026-11-27T05:53:10.542Z"} -->
+<!-- public-sync {"private":"8f69f77","version":"0.2.5","at":"2026-11-27T06:01:10.995Z"} -->
+
+## 0.2.5 — 2026-11-27
+
+同步 `main@12f9d66..8f69f77`。
+公开子集：新增 0 / 修改 15 / 删除 0。
+
+- chore: bump version to 0.2.5
+- feat(board): render material boards as cards
 
 ## 0.2.4 — 2026-11-27
 

@@ -172,7 +172,8 @@ export function materialBoardNode(
     id: `board-${scenePlan.id}`,
     beatId: firstBeat.id,
     componentType: manifest.type,
-    props: { blocks, ...(marks.size > 0 ? { marks: [...marks.values()] } : {}) },
+    // 原题 / 材料用题板卡承载，避免正文直接散在页面底色上。
+    props: { blocks, panel: true, ...(marks.size > 0 ? { marks: [...marks.values()] } : {}) },
     layoutIntent: { region: "board" },
   };
 }

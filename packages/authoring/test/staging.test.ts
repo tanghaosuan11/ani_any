@@ -199,6 +199,7 @@ describe("StagingPlan 绑定", () => {
     const scene = output.document.scenes[0]!;
     const board = scene.nodes.find((node) => node.componentType === "board");
     expect(board?.layoutIntent?.region).toBe("board");
+    expect(board?.props).toMatchObject({ panel: true });
     expect(scene.nodes.some((node) => node.componentType === "annotation")).toBe(true);
     expect(scene.interactions?.[0]).toMatchObject({ kind: "choice", correct: ["opt-B"] });
     expect(scene.nodes.some((node) => node.componentType === "text" && String((node.props as { text?: unknown }).text).includes("甲将"))).toBe(false);
