@@ -630,7 +630,7 @@
       "show": 262,
       "narration": 28,
       "hide": 28,
-      "tween": 59,
+      "tween": 54,
       "move": 56
     },
     "interactions": [
@@ -713,6 +713,6 @@
         }
       }
     ],
-    "sha256": "f62972c98740fdf0"
+    "sha256": "5a5824262b03ec59"
   }
 }

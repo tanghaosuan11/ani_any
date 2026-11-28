@@ -1,6 +1,15 @@
 # Changelog
 
-<!-- public-sync {"private":"3e808f4","version":"0.2.12","at":"2026-11-27T09:55:18.232Z"} -->
+<!-- public-sync {"private":"954f19b","version":"0.2.13","at":"2026-11-28T03:07:52.652Z"} -->
+
+## 0.2.13 — 2026-11-28
+
+同步 `main@3e808f4..954f19b`。
+公开子集：新增 1 / 修改 23 / 删除 0。
+
+- chore: bump version to 0.2.13
+- docs(visual): add the animation catalog
+- fix(reference): keep the knowledge graph visible between focuses
 
 ## 0.2.12 — 2026-11-27
 

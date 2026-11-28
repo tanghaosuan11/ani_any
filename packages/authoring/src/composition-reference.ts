@@ -68,12 +68,26 @@ export function referenceSceneNodes(
     props: { ...facts, mode: "diagram", ...(progressParts.length > 0 ? { progress: progressParts.length, progressLabel: "概念" } : {}) },
     layoutIntent: { region: "board" },
   };
-  // 关系图与概念名常驻；关系边按讲解到的概念逐条出现，当前概念由 emphasisRefs 的聚光灯聚焦。
+  // 关系图与概念名常驻；关系边按讲解到的概念逐条出现，当前概念及邻居由聚光灯聚焦，没有强调概念时整图保持可见。
   const partChanges = new Map<string, PartChange[]>();
   const entityParts = new Map((facts.concepts ?? []).map((entity) => [factPartOf("entity", entity.id), entity] as const));
   const relationParts = new Map(facts.relations.map((relation) => [factPartOf("relation", relation.id), relation] as const));
   const shownEntities = new Set<string>();
   const shownRelations = new Set<string>();
+  /** 当前概念及其相邻概念、关联边；其余部件压暗，避免整张图只剩一个进度点。 */
+  const focusParts = (conceptId: string): string[] => {
+    const entity = factPartOf("entity", conceptId);
+    if (!entityParts.has(entity)) return [];
+    const focus = new Set<string>([entity]);
+    for (const [part, relation] of relationParts) {
+      if (relation.fromRef !== conceptId && relation.toRef !== conceptId) continue;
+      focus.add(part);
+      const other = relation.fromRef === conceptId ? relation.toRef : relation.fromRef;
+      if (other && entityParts.has(factPartOf("entity", other))) focus.add(factPartOf("entity", other));
+    }
+    return [...focus];
+  };
+  const allParts = (): string[] => [...entityParts.keys(), ...relationParts.keys()];
   const firstReference = first;
   const lastReference = [...scenePlan.beats].reverse().find((beat) => beat.visual.reference);
   const named = [...entityParts].filter(([, entity]) => entity.label && firstReference.narration.text.includes(entity.label));
@@ -93,7 +107,6 @@ export function referenceSceneNodes(
         shownEntities.add(part);
         changes.push({ part: `${id}#${part}`, action: "show", sentence: 0, group: 0 });
       }
-      if (initialShown[0]) spotlight.set(beat.id, [`${id}#${initialShown[0][0]}`]);
       for (const part of progressParts) changes.push({ part: `${id}#${part}`, action: "hide", sentence: 0, group: 0 });
     }
     if (progressParts.length > 0) {
@@ -109,13 +122,18 @@ export function referenceSceneNodes(
         changes.push({ part: `${id}#${part}`, action: "show", sentence: 0, group: 0 });
       }
     }
-    if (beat.id === lastReference?.id) {
+    const lastBeat = beat.id === lastReference?.id;
+    if (lastBeat) {
       for (const part of entityParts.keys()) {
         if (shownEntities.has(part)) continue;
         shownEntities.add(part);
         changes.push({ part: `${id}#${part}`, action: "show", sentence: 0, group: 0 });
       }
     }
+    const focusConcept = conceptId ?? (beat.id === firstReference.id ? initialShown[0]?.[1].id : undefined);
+    const conceptFocus = focusConcept ? focusParts(focusConcept) : [];
+    const focus = conceptFocus.length > 0 ? conceptFocus : allParts();
+    if (focus.length > 0) spotlight.set(beat.id, focus.map((part) => `${id}#${part}`));
     // 关系等两端都可见再出现；首拍先连起点名的概念，当前概念相关的关系随该拍补上，其余在末拍补齐。
     const firstBeat = beat.id === firstReference.id;
     for (const [part, relation] of relationParts) {

@@ -259,7 +259,7 @@
     "duration": 105380,
     "timeline": {
       "show": 27,
-      "tween": 46,
+      "tween": 42,
       "hide": 25,
       "narration": 12
     },
@@ -299,6 +299,6 @@
         }
       }
     ],
-    "sha256": "80aa646c350c703d"
+    "sha256": "c09911cbce19b64d"
   }
 }

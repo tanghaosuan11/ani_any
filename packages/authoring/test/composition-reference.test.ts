@@ -72,9 +72,33 @@ describe("知识参考幕", () => {
     );
   });
 
-  it("首拍聚焦第一个点名概念", () => {
+  it("首拍聚焦第一个点名概念与邻居", () => {
     const scene = referenceSceneNodes(direction.scenes[0]!, content, components, [])!;
-    expect(scene.spotlight.get("b1")).toEqual(["reference-scene-1#e-a"]);
+    expect(scene.spotlight.get("b1")).toEqual(
+      expect.arrayContaining(["reference-scene-1#e-a", "reference-scene-1#e-b", "reference-scene-1#r-r1"])
+    );
+  });
+
+  it("中间拍聚焦当前概念与邻居", () => {
+    const three = {
+      scenes: [
+        {
+          id: "scene-1",
+          beats: [
+            { ...direction.scenes[0]!.beats[0]!, visual: { reference: true, emphasisRefs: [] } },
+            { ...direction.scenes[0]!.beats[1]!, id: "b2", visual: { reference: true, emphasisRefs: ["b"] } },
+            { ...direction.scenes[0]!.beats[1]!, id: "b3", visual: { reference: true, emphasisRefs: [] } },
+          ],
+        },
+      ],
+    } as unknown as DirectionPlan;
+    const scene = referenceSceneNodes(three.scenes[0]!, content, components, [])!;
+    expect(scene.spotlight.get("b2")).toEqual(
+      expect.arrayContaining(["reference-scene-1#e-b", "reference-scene-1#e-a", "reference-scene-1#r-r1"])
+    );
+    expect(scene.spotlight.get("b3")).toEqual(
+      expect.arrayContaining(["reference-scene-1#e-a", "reference-scene-1#e-b", "reference-scene-1#r-r1"])
+    );
   });
 
   it("节点按概念逐拍出现", () => {
