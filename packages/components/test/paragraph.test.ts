@@ -67,6 +67,36 @@ describe("段落组件（visual.text）", () => {
     expect(paragraphRecipe().parts?.({ text: "原文", sentences: ["改写后", "另一句"] }) ?? []).toEqual([]);
   });
 
+  it("叙述卡带面板与强调条", () => {
+    const recipe = paragraphRecipe();
+    const size = recipe.measure!({ text: "只有一句。", panel: true }, { maxWidth: 2000 })!;
+    expect(size.width).toBeGreaterThan(0);
+    expect(size.width).toBeLessThanOrEqual(860);
+    const node = recipe.expand({ text: "只有一句。", panel: true }, ctx(2000));
+    expect(node.kind).toBe("group");
+    if (node.kind !== "group") return;
+    expect(node.children[0]).toMatchObject({ kind: "leaf", id: "s1:n#panel" });
+    expect(node.children[1]).toMatchObject({ kind: "transform" });
+  });
+
+  it("叙述卡仍按句分组", () => {
+    const text = "第一句比较长，会折行。第二句继续。";
+    const sentences = ["第一句比较长，会折行", "第二句继续"];
+    const node = paragraphRecipe().expand({ text, sentences, panel: true }, ctx(500));
+    expect(node.kind).toBe("group");
+    if (node.kind !== "group") return;
+    const groups = node.children.filter((child) => child.kind === "group").map((child) => child.id);
+    expect(groups).toEqual(["s1:n#sent-0", "s1:n#sent-1"]);
+    const texts: string[] = [];
+    const walk = (candidate: KernelNode): void => {
+      if (candidate.kind === "leaf" && candidate.shape.kind === "text") texts.push(candidate.shape.runs[0]!.text);
+      else if (candidate.kind === "group") candidate.children.forEach(walk);
+      else if (candidate.kind === "transform") walk(candidate.child);
+    };
+    walk(node);
+    expect(texts.join("")).toBe(text);
+  });
+
   it("按句分组仍拼回原文", () => {
     const text = "先看这个方程，它在两边都有未知数。移项，把未知数集中到一边。最后得到结果。";
     const sentences = ["先看这个方程，它在两边都有未知数", "移项，把未知数集中到一边", "最后得到结果"];

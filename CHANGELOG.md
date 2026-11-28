@@ -1,6 +1,15 @@
 # Changelog
 
-<!-- public-sync {"private":"fa7f1c7","version":"0.2.15","at":"2026-11-28T05:00:58.705Z"} -->
+<!-- public-sync {"private":"47663e4","version":"0.2.16","at":"2026-11-28T05:08:22.635Z"} -->
+
+## 0.2.16 — 2026-11-28
+
+同步 `main@fa7f1c7..47663e4`。
+公开子集：新增 0 / 修改 6 / 删除 0。
+
+- chore: bump version to 0.2.16
+- fix(text): keep subscripts with their letter
+- feat(text): wrap narrative text in a card
 
 ## 0.2.15 — 2026-11-28
 

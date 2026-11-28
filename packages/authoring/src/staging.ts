@@ -341,17 +341,18 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
       if (!step?.formula && tryCapability("visual.steps", stepsType)) return true;
       return false;
     };
-    const addTextForBeat = (beatId: string) => {
+    const addTextForBeat = (beatId: string, panel = false) => {
       const beat = beatById.get(beatId);
       if (!beat) return;
       if (reference?.board && beat.teaching.reference) return;
       // 题板已经承载材料与标注时，材料拍的旁白不再另出文字卡；关键结论没有答案标注时仍保留。
       if (boardNode && materialFocusBeats.has(beat.id) && !(beat.teaching.salience === "key" && !hasBoardAnswer(beat))) return;
       if (addFactVisual(beatId)) return;
-      const props =
-        beat.narration.sentences && beat.narration.sentences.length > 1
-          ? { text: beat.narration.text, sentences: beat.narration.sentences }
-          : { text: beat.narration.text };
+      const props = {
+        text: beat.narration.text,
+        ...(panel ? { panel: true } : {}),
+        ...(beat.narration.sentences && beat.narration.sentences.length > 1 ? { sentences: beat.narration.sentences } : {}),
+      };
       addNode({
         id: `n-${beat.id}`,
         beatId: beat.id,
@@ -399,7 +400,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
       if (object.kind === "equation") {
         for (const beatId of object.beatRefs) addEquationForBeat(beatId);
       } else if (object.kind === "text") {
-        for (const beatId of object.beatRefs) addTextForBeat(beatId);
+        for (const beatId of object.beatRefs) addTextForBeat(beatId, true);
       } else if (object.kind === "flow" && flowChart && flowType) {
         const compact = staged.layout !== "flow" && staged.layout !== "center";
         // 主画面的长流程用两列蛇形；侧栏 / 带错误分支的流程保持竖列。
@@ -485,7 +486,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
     }
     const wantsScenario = staged.objects.some((object) => object.kind === "scenario");
     if (nodesById.size === 0 && !wantsScenario) {
-      for (const beat of beats) addTextForBeat(beat.id);
+      for (const beat of beats) addTextForBeat(beat.id, true);
     }
     const baseNodes = [...nodesById.values()];
     const scenarioChoreo = wantsScenario && input.scenarioMaterial

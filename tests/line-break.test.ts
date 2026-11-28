@@ -26,6 +26,10 @@ describe("确定性断行", () => {
     expect(texts("一二（三）", 30)).toEqual(["一二", "（三）"]);
   });
 
+  it("下标跟随前一个字母", () => {
+    expect(texts("碳CO₂", 30)).toEqual(["碳", "CO₂"]);
+  });
+
   it("西文单词与数字整体不拆；行首空白丢弃", () => {
     expect(texts("hello world", 40)).toEqual(["hello", "world"]);
     expect(texts("g = 9.8 米", 40)).toEqual(["g = 9.8", "米"]);

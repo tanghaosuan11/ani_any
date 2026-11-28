@@ -43,6 +43,8 @@ interface Unit {
 const NUMBER = /^[+-]?\d+(?:\.\d+)?$/;
 const UNIT = /^(?:[A-Za-z%°Ωμ][A-Za-z0-9]*|[²³])$/;
 const FORMULA_CHAR = /^[A-Za-z0-9²³|()]+$/;
+/** 下标 / 上标：跟随前面的字母或数字，不能落到行首。 */
+const SUB_SUP = /^[₀-₉⁰-⁹²³]+$/u;
 const OPERATOR = new Set(["/", "·", "^", "×", "*"]);
 
 /** 把数字 + 单位、复合单位与简单公式粘成不可拆单元（只在不给 keepUnits 时也不影响旧行为）。 */
@@ -99,13 +101,27 @@ function mergeUnits(raw: readonly Unit[]): Unit[] {
   return out;
 }
 
+/** 下标 / 上标粘到前一个字母或数字，避免 O₂ 被拆成 O + ₂。 */
+function joinSubSup(raw: readonly Unit[]): Unit[] {
+  const out: Unit[] = [];
+  for (const unit of raw) {
+    const prev = out[out.length - 1];
+    if (prev && !prev.space && !unit.space && SUB_SUP.test(unit.text) && /[A-Za-z0-9]$/.test(prev.text)) {
+      out[out.length - 1] = { text: prev.text + unit.text, start: prev.start, space: false };
+      continue;
+    }
+    out.push(unit);
+  }
+  return out;
+}
+
 /** 切成不可拆单元：西文词 / 空白 / 单个字符，再按避头避尾规则粘合。 */
 function units(text: string, offset: number, keepUnits = false): Unit[] {
   const raw: Unit[] = [];
   for (const match of text.matchAll(/[A-Za-z0-9]+(?:[.'\-][A-Za-z0-9]+)*|\s+|./gsu)) {
     raw.push({ text: match[0], start: offset + match.index!, space: /^\s+$/.test(match[0]) });
   }
-  const merged = keepUnits ? mergeUnits(raw) : raw;
+  const merged = joinSubSup(keepUnits ? mergeUnits(raw) : raw);
   const out: Unit[] = [];
   let prefix: Unit | undefined;
   for (const unit of merged) {
