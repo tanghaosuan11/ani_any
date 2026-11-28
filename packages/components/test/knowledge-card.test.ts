@@ -102,6 +102,11 @@ describe("知识卡片：显示模式（讲解时一幕逐条讲，回看时紧�
   const card = knowledgeCardRecipe();
   const textsOf = (p: object) => texts(card.expand(p, ctx));
 
+  it("小关系图卡片铺宽", () => {
+    const size = knowledgeCardRecipe().measure!({ ...props, mode: "diagram" }, { maxWidth: 1500 })!;
+    expect(size.width).toBeGreaterThan(1000);
+  });
+
   it("diagram：只画关系图（没有标题与定义）", () => {
     const all = textsOf({ ...props, mode: "diagram" });
     expect(all).not.toContain("知识关系");

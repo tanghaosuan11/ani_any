@@ -77,8 +77,8 @@ function strokeOf(shape: AnnotationShape, r: Rect): Stroke {
   }
   if (shape === "circle") {
     // 椭圆从顶部起笔、两段圆弧闭合；短的位置框（单个字）近似正圆。
-    const ry = h / 2 + h * 0.35;
-    const rx = Math.max(r.width / 2 + h * 0.35, ry);
+    const ry = h / 2 + h * 0.25;
+    const rx = Math.max(r.width / 2 + h * 0.25, ry);
     const cx = r.x + r.width / 2;
     const cy = r.y + h / 2;
     const d =

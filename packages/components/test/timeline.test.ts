@@ -56,6 +56,27 @@ describe("时间轴（visual.timeline）", () => {
     expect(longer).toBeGreaterThan(base);
   });
 
+  it("宽画布上左右交替", () => {
+    const events = Array.from({ length: 4 }, (_, index) => ({ id: `e${index}`, title: `事件 ${index + 1}` }));
+    const node = timelineRecipe().expand({ events }, ctx(1400));
+    const xs: number[] = [];
+    const walk = (candidate: KernelNode): void => {
+      if (candidate.kind === "leaf") return;
+      if (candidate.kind === "transform") {
+        const child = candidate.child;
+        if (child.kind === "leaf" && child.id?.includes("#panel-")) xs.push(candidate.matrix.e);
+        else walk(child);
+        return;
+      }
+      candidate.children.forEach(walk);
+    };
+    walk(node);
+    expect(xs).toHaveLength(4);
+    expect(xs[0]!).toBeLessThan(xs[1]!);
+    expect(xs[2]!).toBeLessThan(xs[1]!);
+    expect(xs[2]!).toBeLessThan(xs[3]!);
+  });
+
   it("测量宽度使用给定宽度", () => {
     const recipe = timelineRecipe();
     const size = recipe.measure!(PROPS, { maxWidth: 900 })!;

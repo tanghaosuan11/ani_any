@@ -104,14 +104,17 @@ export const SUBTITLE_LAYOUT = {
 
 /** 字宽表与真实字体的偏差余量（字幕专用，宁可多缩一点也不要折行）。 */
 const FONT_WIDTH_SAFETY = 1.06;
+/** 字幕最多占三行；超过时继续缩小，避免压出底部字幕带。 */
+const MAX_SUBTITLE_LINES = 3;
 
 /**
- * 字幕按可用宽度自动降档：整句放不下一行时等比缩小，最多缩到 30%。
- * 保持单行，避免第二行把底板压到画面内容上。
+ * 字幕按可用宽度自动降档：先允许换行到三行，三行仍放不下才等比缩小。
+ * 字号下限 50%，保证极长句子也不会缩到不可读。
  */
 export function narrationFontFit(text: string, fontSize: number, viewportWidth: number): number {
   if (!text || fontSize <= 0 || viewportWidth <= 0) return fontSize;
-  const available = viewportWidth * SUBTITLE_LAYOUT.maxWidthRatio - fontSize * SUBTITLE_LAYOUT.padding.x * 2;
+  const perLine = viewportWidth * SUBTITLE_LAYOUT.maxWidthRatio;
+  const available = perLine * MAX_SUBTITLE_LINES - fontSize * SUBTITLE_LAYOUT.padding.x * 2;
   if (available <= 0) return fontSize;
   // 字宽表按 CJK 1em 估，真实字体（PingFang / Noto）比它宽一点；不留余量就会差两个字而折行。
   const width = measureText(text, { fontSize }).width * FONT_WIDTH_SAFETY;

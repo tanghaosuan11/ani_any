@@ -25,5 +25,5 @@ export const STROKE_WIDTH_MIN = 1.5;
 /** 交互命中区短边下限，视口像素（1920 宽画布下约等于 44 CSS px）。 */
 export const HIT_AREA_MIN = 66;
 
-/** 字幕优先保持单行；长句最多缩到原字号的这个比例，再小也不折行。 */
-export const NARRATION_FIT_MIN = 0.3;
+/** 字幕优先保持单行；放不下时最多缩到这个比例，再靠换行（最多两行）放下。 */
+export const NARRATION_FIT_MIN = 0.5;

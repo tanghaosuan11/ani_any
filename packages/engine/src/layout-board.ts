@@ -11,7 +11,7 @@ const MIN_BOARD_SCALE_RATIO = 0.5;
 /** 已经到常规下限仍放不下时，允许再缩到这一档（相对屏幕比例），避免整幕越界。 */
 const MIN_FIT_SCALE_RATIO = 0.3;
 /** 有侧栏时题板占安全区宽度的比例（其余给侧栏，如解题流程图）。 */
-const BOARD_SHARE_WITH_ASIDE = 0.42;
+const BOARD_SHARE_WITH_ASIDE = 0.5;
 
 /**
  * 题板版式：题板（region=board，整幕常驻）铺满安全区宽度，讲解靠题板上的标注与旁白。

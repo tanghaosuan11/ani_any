@@ -20,6 +20,21 @@ function placeFlowPaged(
 ): { nodes: PlacedNode[]; pageStarts: string[] } {
   const scaledGap = Math.round(gap * scale);
 
+  // 原地替换：同一时刻只显示一个节点，逐个居中，避免按整列高度排到左上 / 顶部。
+  if (scene.layout.replace === true && Number.isFinite(region.height)) {
+    return {
+      nodes: scene.nodes.map((node) => {
+        const placed = scaled(node.id, sizes.get(node.id)!, 0, 0, scale);
+        return {
+          ...placed,
+          x: region.x + Math.round(Math.max(0, (region.width - placed.width) / 2)),
+          y: region.y + Math.round(Math.max(0, (region.height - placed.height) / 2)),
+        };
+      }),
+      pageStarts: [],
+    };
+  }
+
   // 竖列：先分页，再把每页的整列垂直居中；内容不够一屏时不会全挤在顶部。
   if (column) {
     const pages: Scene["nodes"][] = [[]];

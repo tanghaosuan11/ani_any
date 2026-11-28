@@ -36,12 +36,16 @@ describe("字幕字号", () => {
     expect(narrationFontFit("短句", 32, 1920)).toBe(32);
   });
 
-  it("长句按可用宽度缩小", () => {
-    expect(narrationFontFit("字".repeat(60), 32, 1920)).toBeCloseTo(25.9, 0);
+  it("三行内保持原字号", () => {
+    expect(narrationFontFit("字".repeat(60), 32, 1920)).toBe(32);
   });
 
-  it("最少缩到 30%", () => {
-    expect(narrationFontFit("字".repeat(200), 32, 1920)).toBeCloseTo(9.6);
+  it("超三行才缩小", () => {
+    expect(narrationFontFit("字".repeat(200), 32, 1920)).toBeCloseTo(23.6, 1);
+  });
+
+  it("最少缩到 50%", () => {
+    expect(narrationFontFit("字".repeat(600), 32, 1920)).toBe(16);
   });
 
   it("空文本不处理", () => {

@@ -55,7 +55,7 @@ interface FlowLayoutConfig {
 
 const FULL_LAYOUT: FlowLayoutConfig = { nodeMin: 420, nodeMax: 760, wrongMin: 340, wrongMax: 560, gapY: 40, gapX: 80, margin: 28 };
 /** 侧栏 / 小画布：缩短横向列宽，换更小的字号与间距，让整图能被放大到可读。 */
-const COMPACT_LAYOUT: FlowLayoutConfig = { nodeMin: 220, nodeMax: 380, wrongMin: 240, wrongMax: 320, gapY: 44, gapX: 48, margin: 16 };
+const COMPACT_LAYOUT: FlowLayoutConfig = { nodeMin: 260, nodeMax: 440, wrongMin: 240, wrongMax: 320, gapY: 28, gapX: 48, margin: 12 };
 /** 错误节点右侧给叉留出的独立区域，避免叉压正文。 */
 const CROSS_GUTTER = 30;
 const CROSS_SIZE = 16;
@@ -389,7 +389,10 @@ function edgeKernel(
       const lines = labelLines(label);
       const width = Math.max(...lines.map((line) => widthOf(line, LABEL_SIZE)));
       const height = lines.length * LABEL_LINE_H;
-      children.push(labelBlock(label, startX + (endX - startX - width) / 2, fromCenterY - height - 10, "text.secondary"));
+      // 同行边的标签只有放得进两节点之间才画，否则会压住相邻节点。
+      if (endX - startX >= width + 16) {
+        children.push(labelBlock(label, startX + (endX - startX - width) / 2, fromCenterY - height - 10, "text.secondary"));
+      }
     }
     return { kind: "group", id: ref(`${P.edge}${edge.id}`), children };
   }

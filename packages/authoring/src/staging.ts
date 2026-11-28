@@ -285,14 +285,15 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
         if (!componentType || !hasVisual(capability) || !input.composeProps) return false;
         const props = input.composeProps(sceneBeat as BeatPlan, componentType, undefined, { contentModel, sceneIndex, beatIndex });
         if (!props) return false;
+        const nodeProps = componentType === stepsType ? { ...props, panel: true } : props;
         addNode({
           id: `n-${beatId}`,
           beatId,
           componentType,
-          props,
+          props: nodeProps,
           layoutIntent: { template: staged.layout },
         });
-        const items = Array.isArray((props as { items?: unknown }).items) ? (props as { items: unknown[] }).items : [];
+        const items = Array.isArray((nodeProps as { items?: unknown }).items) ? (nodeProps as { items: unknown[] }).items : [];
         if (componentType === stepsType && items.length > 0) {
           sentenceChanges.set(
             beatId,
@@ -531,7 +532,7 @@ export function bindStagingPlan(input: StagingBindingInput): StagingBindingResul
         ? { ...staged.layoutRule, template: "center" as const, contentFit: "fill" as const }
         : boardNode
           ? { ...staged.layoutRule, template: "board" as const, widthBudget: "viewport" as const }
-          : { ...staged.layoutRule };
+          : { ...staged.layoutRule, ...(staged.grammar === "text" ? { replace: true } : {}) };
     const flowNode = nodesById.get(`flow-${staged.id}`);
     const choreography = flowNode && flowChart ? planFlowChoreography(flowChart, beats, flowNode.id) : undefined;
     if (choreography) diagnostics.push(...choreography.diagnostics);

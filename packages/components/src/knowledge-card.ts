@@ -139,6 +139,7 @@ const BODY_SIZE = TEXT_TOKEN_SIZE[BODY_TOKEN]!;
 const TITLE_LINE = Math.round(TITLE_SIZE * LINE_HEIGHT_RATIO);
 const BODY_LINE = Math.round(BODY_SIZE * LINE_HEIGHT_RATIO);
 const MAX_DIAGRAM_SCALE = 1.6;
+const SMALL_DIAGRAM_SCALE = 2.2;
 /** diagram 模式卡片的最小宽度：图再窄也留出卡片感，不缩成一条。 */
 const DIAGRAM_CARD_MIN_WIDTH = 560;
 const PROGRESS_H = 26;
@@ -212,7 +213,8 @@ function layoutContent(p: KnowledgeCardProps, innerWidth: number): { height: num
   if (spec) {
     const size = diagramRecipe.measure?.(spec);
     if (size && size.width > 0 && size.height > 0) {
-      const scale = Math.min(mode === "diagram" ? MAX_DIAGRAM_SCALE : 1, innerWidth / size.width);
+      const maxScale = mode === "diagram" ? ((p.concepts?.length ?? 0) <= 3 ? SMALL_DIAGRAM_SCALE : MAX_DIAGRAM_SCALE) : 1;
+      const scale = Math.min(maxScale, innerWidth / size.width);
       diagram = { spec, x: (innerWidth - size.width * scale) / 2, y, scale };
       y += size.height * scale + SECTION_GAP;
     }
@@ -272,7 +274,8 @@ function diagramCardWidth(p: KnowledgeCardProps, maxWidth?: number): number | un
   if (p.mode !== "diagram") return undefined;
   const spec = cardDiagramSpec(p);
   const size = spec ? diagramRecipe.measure?.(spec) : undefined;
-  const natural = size && size.width > 0 ? Math.ceil(size.width * MAX_DIAGRAM_SCALE) + PADDING * 2 : CARD_WIDTH;
+  const maxScale = (p.concepts?.length ?? 0) <= 3 ? SMALL_DIAGRAM_SCALE : MAX_DIAGRAM_SCALE;
+  const natural = size && size.width > 0 ? Math.ceil(size.width * maxScale) + PADDING * 2 : CARD_WIDTH;
   return maxWidth !== undefined
     ? Math.min(Math.max(DIAGRAM_CARD_MIN_WIDTH, natural), Math.max(CARD_WIDTH, maxWidth))
     : Math.max(DIAGRAM_CARD_MIN_WIDTH, natural);

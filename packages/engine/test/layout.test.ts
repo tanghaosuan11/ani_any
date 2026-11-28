@@ -141,6 +141,24 @@ describe("layout 2D 模板（center/flow/grid）", () => {
     expect(r.diagnostics).toEqual([]);
   });
 
+  it("flow 原地替换时逐节点居中", () => {
+    const scene: Scene = {
+      id: "s1",
+      layout: { template: "flow", arrange: "column", replace: true },
+      nodes: [
+        { id: "n0", beatId: "b0", componentType: "text", props: { text: "甲" } },
+        { id: "n1", beatId: "b1", componentType: "text", props: { text: "乙" } },
+      ],
+      beats: [],
+    };
+    const result = layoutScene(scene, naiveMeasurer, { canvasWidth: 800, canvasHeight: 600 });
+    expect(result.accumulate).toBe(false);
+    for (const node of result.nodes) {
+      expect(node.x + node.width / 2).toBeCloseTo(400, 0);
+      expect(node.y + node.height / 2).toBeCloseTo(300, 0);
+    }
+  });
+
   it("flow+column 一行一条，单页垂直居中", () => {
     const column = layoutScene(sceneOf("flow", 3, { arrange: "column" }), naiveMeasurer, { canvasWidth: 800, canvasHeight: 600 });
     expect(new Set(column.nodes.map((n) => n.x)).size).toBe(1);

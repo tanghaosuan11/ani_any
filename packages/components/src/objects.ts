@@ -8,7 +8,7 @@ export type { ObjectSceneProps } from "@aniany/contracts";
 /** 通用卡片 / 物体场景（implements visual.objects）：行或列排卡片，可选一层关系箭头。 */
 
 const MIN_W = 180;
-const MAX_W = 320;
+const MAX_W = 420;
 const PAD = 14;
 const GAP = 20;
 const TITLE_GAP = 10;
@@ -126,6 +126,7 @@ function itemKernel(placed: PlacedItem, ref: (id: string) => string): KernelNode
       paint: [
         { kind: "fill", token: tone.fill },
         { kind: "stroke", token: tone.stroke },
+        { kind: "shadow", token: "shadow.card" },
       ],
     },
   ];
@@ -134,7 +135,7 @@ function itemKernel(placed: PlacedItem, ref: (id: string) => string): KernelNode
   });
   const detailTop = PAD + lines.length * LINE_H + ITEM_GAP;
   detailLines.forEach((line, i) => {
-    children.push(textAt(line, PAD + (box.width - PAD * 2 - widthOf(line, DETAIL_SIZE)) / 2, detailTop + i * DETAIL_H, DETAIL_SIZE, "text.secondary"));
+    children.push(textAt(line, PAD, detailTop + i * DETAIL_H, DETAIL_SIZE, "text.secondary"));
   });
   return {
     kind: "transform",

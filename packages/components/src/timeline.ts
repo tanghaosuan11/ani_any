@@ -66,10 +66,12 @@ const DOT_SIZE = 14;
 const CARD_X = 64;
 const CARD_PAD = 16;
 const EVENT_GAP = 18;
+const AXIS_GAP = 36;
 const MARKER_GAP = 6;
 const TITLE_GAP = 6;
 const MIN_WIDTH = 480;
 const MAX_WIDTH = 1000;
+const MAX_ALTERNATE_WIDTH = 1600;
 const TITLE_TOKEN = "text.subtitle";
 const BODY_TOKEN = "text.body";
 const LABEL_TOKEN = "text.label";
@@ -107,42 +109,49 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 function layoutTimeline(p: TimelineProps, maxWidth?: number): TimelineLayout {
-  const width = clamp(maxWidth ?? 900, MIN_WIDTH, MAX_WIDTH);
-  const cardWidth = width - CARD_X - PADDING;
-  const innerWidth = cardWidth - CARD_PAD * 2;
+  const total = (p.events ?? []).length;
+  const requested = maxWidth ?? 900;
+  // 4 个以上事件在宽画布上用左右交替，避免整条时间轴缩在中间。
+  const alternate = total >= 4 && requested >= 900;
+  const width = clamp(requested, MIN_WIDTH, alternate ? MAX_ALTERNATE_WIDTH : MAX_WIDTH);
+  const axisX = alternate ? width / 2 : AXIS_X + DOT_SIZE / 2;
+  const sideWidth = alternate ? axisX - AXIS_GAP - PADDING : 0;
   const events: EventLayout[] = [];
   let y = PADDING;
 
-  const total = (p.events ?? []).length;
   for (const [index, event] of (p.events ?? []).entries()) {
     const lines: EventLine[] = [];
     let cursor = y + CARD_PAD;
     const progress = total > 1 ? `${index + 1} / ${total}` : undefined;
     const progressWidth = progress ? Math.ceil(measureText(progress, { fontSize: LABEL_SIZE }).width) : 0;
+    const left = !alternate || index % 2 === 0;
+    const cardX = alternate ? (left ? PADDING : axisX + AXIS_GAP) : CARD_X;
+    const cardWidth = alternate ? sideWidth : width - CARD_X - PADDING;
+    const innerWidth = cardWidth - CARD_PAD * 2;
     const titleMax = Math.max(80, innerWidth - (progress ? progressWidth + 12 : 0));
     if (event.marker) {
-      lines.push({ text: event.marker, x: CARD_X + CARD_PAD, y: cursor, token: LABEL_TOKEN, weight: "bold", colorToken: "accent.primary" });
+      lines.push({ text: event.marker, x: cardX + CARD_PAD, y: cursor, token: LABEL_TOKEN, weight: "bold", colorToken: "accent.primary" });
       cursor += MARKER_LINE + MARKER_GAP;
     }
     if (progress) {
-      lines.push({ text: progress, x: CARD_X + cardWidth - CARD_PAD - progressWidth, y: y + CARD_PAD, token: LABEL_TOKEN, colorToken: "text.secondary" });
+      lines.push({ text: progress, x: cardX + cardWidth - CARD_PAD - progressWidth, y: y + CARD_PAD, token: LABEL_TOKEN, colorToken: "text.secondary" });
     }
     for (const line of breakLines(event.title, { fontSize: TITLE_SIZE, maxWidth: titleMax })) {
-      lines.push({ text: line.text, x: CARD_X + CARD_PAD, y: cursor, token: TITLE_TOKEN, weight: "bold", colorToken: "text.primary" });
+      lines.push({ text: line.text, x: cardX + CARD_PAD, y: cursor, token: TITLE_TOKEN, weight: "bold", colorToken: "text.primary" });
       cursor += TITLE_LINE;
     }
     if (event.detail) {
       cursor += TITLE_GAP;
       for (const line of breakLines(event.detail, { fontSize: BODY_SIZE, maxWidth: innerWidth })) {
-        lines.push({ text: line.text, x: CARD_X + CARD_PAD, y: cursor, token: BODY_TOKEN, colorToken: "text.secondary" });
+        lines.push({ text: line.text, x: cardX + CARD_PAD, y: cursor, token: BODY_TOKEN, colorToken: "text.secondary" });
         cursor += BODY_LINE;
       }
     }
     const height = Math.round(cursor + CARD_PAD - y);
     events.push({
       id: event.id,
-      card: { x: CARD_X, y, width: cardWidth, height },
-      dot: { x: AXIS_X + DOT_SIZE / 2, y: y + CARD_PAD + DOT_SIZE / 2 },
+      card: { x: cardX, y, width: cardWidth, height },
+      dot: { x: axisX, y: y + CARD_PAD + DOT_SIZE / 2 },
       lines,
     });
     y += height + EVENT_GAP;
@@ -222,10 +231,11 @@ export function timelineRecipe(type = "timeline"): ComponentRecipe {
             child: {
               kind: "leaf",
               id: ctx.ref(`panel-${event.id}`),
-              shape: { kind: "rect", size: { width: event.card.width, height: event.card.height }, corner: 12 },
+              shape: { kind: "rect", size: { width: event.card.width, height: event.card.height }, corner: 16 },
               paint: [
                 { kind: "fill", token: "fill.surface" },
                 { kind: "stroke", token: "line.primary" },
+                { kind: "shadow", token: "shadow.card" },
               ],
             },
           },

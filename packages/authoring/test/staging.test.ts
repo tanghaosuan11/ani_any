@@ -735,6 +735,7 @@ describe("StagingPlan 绑定", () => {
       }).output.document.scenes[0]!;
 
     const scene = bindWith([sentenceText]);
+    expect(scene.layout).toMatchObject({ replace: true });
     expect(scene.beats[0]!.partChanges).toEqual([
       { part: "n-b1#sent-0", action: "show", sentence: 0 },
       { part: "n-b1#sent-1", action: "show", sentence: 1 },

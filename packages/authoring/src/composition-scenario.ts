@@ -1,4 +1,4 @@
-import { scenarioColumnPartOf, scenarioPartNames, scenarioPartOf, type DirectionPlan, type ScenarioCanvas, type ScenarioPanel, type SceneDocument } from "@aniany/contracts";
+import { SCENARIO_PART_PREFIX as P, scenarioColumnPartOf, scenarioPartNames, scenarioPartOf, type DirectionPlan, type ScenarioCanvas, type ScenarioPanel, type ScenarioVisual, type SceneDocument } from "@aniany/contracts";
 
 /** composition 的情景浮层模块：情景面板 → 浮层节点 + 子部件按句出现。 */
 
@@ -45,19 +45,30 @@ export function scenarioOverlays(
         }
       }
       const progress = options.progress !== false && canvas.canvas.steps.length > 1 ? `${canvas.index + 1} / ${canvas.canvas.steps.length}` : undefined;
-      const changes = [
-        ...parts.map((part) => ({ part: `${nodeId}#${part}`, action: "hide" as const, sentence: 0, group: 0 })),
-        ...[...shown].map((part) => ({ part: `${nodeId}#${part}`, action: "show" as const, sentence: 0, group: 0 })),
-      ];
+      // 每拍只把当前可见的列 / 实体 / 关系交给组件，隐藏的列不再占宽度，场景随讲解逐步铺开。
+      const shownEntities = new Set(visual.entities.filter((entity) => shown.has(`${P.entity}${entity.id}`)).map((entity) => entity.id));
+      const visible: ScenarioVisual = {
+        ...visual,
+        columns: visual.columns
+          .map((column) => ({ ...column, entities: column.entities.filter((id) => shownEntities.has(id)) }))
+          .filter((column) => column.entities.length > 0),
+        entities: visual.entities.filter((entity) => shownEntities.has(entity.id)),
+        ...(visual.tags ? { tags: visual.tags.filter((tag) => shownEntities.has(tag.entity) && shown.has(`${P.tag}${tag.id}`)) } : {}),
+        ...(visual.relations
+          ? { relations: visual.relations.filter((relation) => shownEntities.has(relation.from) && shownEntities.has(relation.to) && shown.has(`${P.relation}${relation.id}`)) }
+          : {}),
+        ...(visual.marks ? { marks: visual.marks.filter((mark) => shownEntities.has(mark.entity) && shown.has(`${P.mark}${mark.id}`)) } : {}),
+      };
+      const nodeVisual = visible.columns.length > 0 && visible.entities.length > 0 ? visible : visual;
       return [{
         node: {
           id: nodeId,
           beatId: beat.id,
           componentType,
-          props: { ...visual, ...(progress ? { progress } : {}) } as unknown as Record<string, unknown>,
+          props: { ...nodeVisual, ...(progress ? { progress } : {}) } as unknown as Record<string, unknown>,
           layoutIntent: { region: "overlay" as const },
         },
-        partChanges: changes,
+        partChanges: [],
       }];
     }
     const panel = panelOf.get(beat.contentStepRef);

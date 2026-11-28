@@ -19,7 +19,7 @@ import { TextStylePropsSchema, colorTokenOfText, fontSizeOfText, type TextStyleP
 const PAD_X = 24;
 const PAD_Y = 8;
 /** 块间距（行高的倍数）。 */
-const BLOCK_GAP_RATIO = 0.5;
+const BLOCK_GAP_RATIO = 0.75;
 
 export interface BoardBlock {
   id: string;
@@ -42,7 +42,9 @@ export interface BoardProps extends Pick<TextStyleProps, "styleToken" | "fontSiz
 }
 
 /** 底板内边距与圆角（与知识卡片一致）。 */
-const PANEL_PAD = 28;
+const PANEL_PAD = 36;
+/** 有勾 / 叉时，左侧再留出标记的位置，避免标记贴到卡片边缘。 */
+const MARK_GUTTER = 24;
 const PANEL_CORNER = 16;
 
 const boardBlockSchema = z.object({ id: z.string(), text: z.string() });
@@ -119,6 +121,8 @@ interface BoardLayout {
   pad: number;
   width: number;
   height: number;
+  /** 有底板且多块时，题干与选项之间的细分隔线。 */
+  dividerY?: number;
 }
 
 /** 测量与展开共用的排版：同一换行宽度 → 同样的行与位置。 */
@@ -126,20 +130,22 @@ function layoutBoard(p: BoardProps, maxWidth: number | undefined): BoardLayout {
   const fontSize = fontSizeOfText(p);
   const lineHeight = Math.round(fontSize * LINE_HEIGHT_RATIO);
   const gap = Math.round(lineHeight * BLOCK_GAP_RATIO);
-  const pad = p.panel ? PANEL_PAD : 0;
+  const pad = p.panel ? PANEL_PAD + (p.marks && p.marks.length > 0 ? MARK_GUTTER : 0) : 0;
   const wrap = maxWidth !== undefined ? { maxWidth: Math.max(0, maxWidth - PAD_X - pad * 2) } : {};
   let top = pad;
   let width = 0;
+  let dividerY: number | undefined;
   const blocks = (p.blocks ?? []).map((block, index) => {
     const broken = breakLines(block.text, { fontSize, ...wrap });
     const lines = broken.length > 0 ? broken : [{ text: block.text, start: 0, end: block.text.length, width: 0 }];
     if (index > 0) top += gap;
     const laid = { block, lines, top };
     top += lines.length * lineHeight;
+    if (p.panel && index === 0 && p.blocks && p.blocks.length > 1) dividerY = top + Math.round(gap / 2);
     width = Math.max(width, ...lines.map((line) => line.width));
     return laid;
   });
-  return { fontSize, lineHeight, blocks, pad, width: width + PAD_X + pad * 2, height: top + PAD_Y + pad };
+  return { fontSize, lineHeight, blocks, pad, width: width + PAD_X + pad * 2, height: top + PAD_Y + pad, ...(dividerY !== undefined ? { dividerY } : {}) };
 }
 
 function partRects(layout: BoardLayout, p: BoardProps): Record<string, Rect[]> {
@@ -213,7 +219,18 @@ export function boardRecipe(type = "board"): ComponentRecipe {
             paint: [{ kind: "fill", token: "fill.surface" }, { kind: "stroke", token: "line.primary" }, { kind: "shadow", token: "shadow.card" }],
           }]
         : [];
-      return { kind: "group", id: ctx.ref("root"), children: [...panel, ...children] };
+      const divider: KernelNode[] = layout.dividerY !== undefined
+        ? [{
+            kind: "transform",
+            matrix: { a: 1, b: 0, c: 0, d: 1, e: layout.pad, f: layout.dividerY },
+            child: {
+              kind: "leaf",
+              shape: { kind: "rect", size: { width: Math.max(0, layout.width - layout.pad * 2 - PAD_X), height: 1 }, corner: 0 },
+              paint: [{ kind: "fill", token: "line.primary" }],
+            },
+          }]
+        : [];
+      return { kind: "group", id: ctx.ref("root"), children: [...panel, ...divider, ...children] };
     },
   });
 }

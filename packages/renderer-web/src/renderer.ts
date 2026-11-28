@@ -264,13 +264,16 @@ export class WebRenderer {
     this.narrationEl.style.position = "absolute";
     this.narrationEl.style.left = "50%";
     this.narrationEl.style.transform = "translateX(-50%)";
+    // 绝对定位 + left:50% 时只给 maxWidth 会按半宽收缩；显式给宽度才能用满字幕带。
+    this.narrationEl.style.width = `${SUBTITLE_LAYOUT.maxWidthRatio * 100}%`;
     this.narrationEl.style.maxWidth = `${SUBTITLE_LAYOUT.maxWidthRatio * 100}%`;
     // 贴近底边：落在布局预留的底部字幕带（SAFE_AREA_RATIO.bottom）内，单行不压画面内容。
     this.narrationEl.style.bottom = `${SUBTITLE_LAYOUT.bottomRatio * 100}%`;
     this.narrationEl.style.textAlign = "center";
     this.narrationEl.style.lineHeight = String(SUBTITLE_LAYOUT.lineHeight);
     this.narrationEl.style.pointerEvents = "none";
-    this.narrationEl.style.whiteSpace = "nowrap";
+    this.narrationEl.style.whiteSpace = "normal";
+    this.narrationEl.style.overflowWrap = "break-word";
     this.narrationEl.style.color = narration.color ?? "";
     if (narration.shadow) this.narrationEl.style.textShadow = shadowCss(narration.shadow);
     if (narration.fontSize) this.narrationEl.style.fontSize = `${narration.fontSize}px`;
@@ -280,7 +283,8 @@ export class WebRenderer {
     this.narrationTextEl.className = "aniany-narration-text";
     this.narrationTextEl.style.display = "inline-block";
     this.narrationTextEl.style.maxWidth = "100%";
-    this.narrationTextEl.style.whiteSpace = "nowrap";
+    this.narrationTextEl.style.whiteSpace = "normal";
+    this.narrationTextEl.style.overflowWrap = "break-word";
     // 没有 scrim 的主题退回整块底板；不再按行拆成多个胶囊。
     if (!narration.scrim && narration.background) {
       const { padding, radius } = SUBTITLE_LAYOUT;

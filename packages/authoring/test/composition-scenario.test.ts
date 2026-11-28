@@ -27,13 +27,16 @@ const canvas: ScenarioCanvas = {
 };
 
 describe("情景画布", () => {
-  it("跨拍复用同一视觉并累计元素", () => {
+  it("每拍只给当前可见的元素", () => {
     const overlays = scenarioOverlays(scene, new Map(), "scenario", {}, [canvas]);
     expect(overlays.map((overlay) => overlay.node.id)).toEqual(["scenario-b1", "scenario-b2"]);
     expect(overlays.map((overlay) => (overlay.node.props as { progress?: string }).progress)).toEqual(["1 / 2", "2 / 2"]);
-    const first = overlays[0]!.partChanges.filter((change) => change.action === "show").map((change) => change.part);
-    const second = overlays[1]!.partChanges.filter((change) => change.action === "show").map((change) => change.part);
-    expect(first).toEqual(["scenario-b1#c-c1", "scenario-b1#e-a"]);
-    expect(second).toEqual(["scenario-b2#c-c1", "scenario-b2#e-a", "scenario-b2#e-b", "scenario-b2#r-r"]);
+    const first = overlays[0]!.node.props as { entities: Array<{ id: string }>; relations?: unknown[] };
+    const second = overlays[1]!.node.props as { entities: Array<{ id: string }>; relations?: Array<{ id: string }> };
+    expect(first.entities.map((entity) => entity.id)).toEqual(["a"]);
+    expect(first.relations).toEqual([]);
+    expect(second.entities.map((entity) => entity.id)).toEqual(["a", "b"]);
+    expect(second.relations?.map((relation) => relation.id)).toEqual(["r"]);
+    expect(overlays.every((overlay) => overlay.partChanges.length === 0)).toBe(true);
   });
 });

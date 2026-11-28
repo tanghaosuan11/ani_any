@@ -62,6 +62,8 @@ export const LayoutIntentSchema = z
     overflow: z.enum(["paginate", "pan"]).optional(),
     /** 流式排列方式：inline = 行内排、排满换行（缺省）；column = 一行一条（列表）。 */
     arrange: z.enum(["inline", "column"]).optional(),
+    /** 幕内节点原地替换（同一时刻只显示一个）；缺省累积显示。只对 flow 等累积模板有效。 */
+    replace: z.boolean().optional(),
   })
   .passthrough();
 export type LayoutIntent = z.infer<typeof LayoutIntentSchema>;

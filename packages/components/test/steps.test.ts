@@ -15,6 +15,12 @@ describe("steps 组件（要点卡片）", () => {
     expect(size.height).toBeGreaterThan(0);
   });
 
+  it("面板增加内边距", () => {
+    const plain = stepsRecipe().measure!({ title: "要点", items: ["甲"] })!;
+    const panel = stepsRecipe().measure!({ title: "要点", items: ["甲"], panel: true })!;
+    expect(panel.height).toBeGreaterThan(plain.height);
+  });
+
   it("parts 按条目声明淡入", () => {
     const parts = stepsRecipe().parts?.({ items: ["甲", "乙"] }) ?? [];
     expect(parts).toEqual([
@@ -32,10 +38,13 @@ describe("steps 组件（要点卡片）", () => {
       else if (n.kind === "transform") walk(n.child);
     };
     walk(node);
-    expect(styles).toEqual([
-      { token: "text.title", weight: "bold" },
-      { token: "text.body" },
-    ]);
+    expect(styles).toEqual(
+      expect.arrayContaining([
+        { token: "text.title", weight: "bold" },
+        { token: "text.small", weight: "bold" },
+        { token: "text.body" },
+      ])
+    );
   });
 
   it("单行时换行宽度不影响结果", () => {
@@ -45,7 +54,7 @@ describe("steps 组件（要点卡片）", () => {
     expect(recipe.measure!(props, { maxWidth: 2000 })).toEqual(recipe.measure!(props));
   });
 
-  it("长条目折行，符号只在第一行", () => {
+  it("长条目折行，续行与正文对齐", () => {
     const item = "C将条件绝对表述为“只有检察院一并提起再审抗诉”，且“一并”并非法定必要形式，故错误";
     const recipe = stepsRecipe();
     const maxWidth = 500;
@@ -54,23 +63,24 @@ describe("steps 组件（要点卡片）", () => {
     const node = recipe.expand({ items: [item] }, { ...ctx, maxWidth });
     if (node.kind !== "group") throw new Error("应为 group");
     const itemNode = node.children[0]!;
-    if (itemNode.kind !== "transform" || itemNode.child.kind !== "group") throw new Error("折行条目应为编组");
-    const lines = itemNode.child.children.map((c) =>
-      c.kind === "transform" && c.child.kind === "leaf" && c.child.shape.kind === "text" ? { dx: c.matrix.e, text: c.child.shape.runs[0]!.text } : { dx: -1, text: "" }
+    if (itemNode.kind !== "group") throw new Error("条目应为编组");
+    const lines = itemNode.children.flatMap((child) =>
+      child.kind === "transform" && child.child.kind === "leaf" && child.child.id?.includes("-line-") && child.child.shape.kind === "text"
+        ? [{ dx: child.matrix.e, text: child.child.shape.runs[0]!.text }]
+        : []
     );
     expect(lines.length).toBeGreaterThan(1);
-    expect(lines[0]!.text.startsWith("• ")).toBe(true);
-    expect(lines.slice(1).every((l) => !l.text.startsWith("•") && l.dx > 0)).toBe(true);
-    expect(lines.map((l) => l.text).join("").replace(/^• /, "")).toBe(item);
+    expect(lines.every((line) => line.dx > 0)).toBe(true);
+    expect(lines.map((line) => line.text).join("")).toBe(item);
   });
 
-  it("expand 产出标题加文本叶子", () => {
+  it("expand 产出标题与条目组", () => {
     const recipe = stepsRecipe();
     const node = recipe.expand({ title: "要点", items: ["甲", "乙"] }, ctx);
     expect(node.kind).toBe("group");
     if (node.kind === "group") {
-      // 标题 1 + 条目 2（条目套 transform）
-      expect(node.children.length).toBe(3);
+      expect(node.children.length).toBe(4);
+      expect(node.children.slice(2).map((child) => (child.kind === "group" ? child.id : ""))).toEqual(["s1:n#item-0", "s1:n#item-1"]);
     }
   });
 });

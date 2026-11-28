@@ -85,7 +85,7 @@ describe("WebRenderer 字幕（屏幕空间）", () => {
     expect(scrim.style.display).toBe("none");
   });
 
-  it("长字幕缩成单行", () => {
+  it("长字幕缩到可读字号并换行", () => {
     const doc = JSON.parse(playable) as { viewport?: { width: number; height: number }; timeline: Array<{ text?: string }> };
     doc.viewport = { width: 800, height: 600 };
     doc.timeline[1]!.text = "字".repeat(80);
@@ -97,8 +97,10 @@ describe("WebRenderer 字幕（屏幕空间）", () => {
     renderer.render(engine);
     const n = container.querySelector(".aniany-narration") as HTMLElement;
     const text = container.querySelector(".aniany-narration-text") as HTMLElement;
+    expect(parseFloat(n.style.fontSize)).toBeGreaterThanOrEqual(10);
     expect(parseFloat(n.style.fontSize)).toBeLessThan(32);
-    expect(text.style.whiteSpace).toBe("nowrap");
+    expect(n.style.width).toBe("88%");
+    expect(text.style.whiteSpace).toBe("normal");
   });
 
   it("字幕用整块底板，无旁白不显示", () => {

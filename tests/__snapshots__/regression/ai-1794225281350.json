@@ -365,8 +365,10 @@
     ]
   },
   "playable": {
-    "ok": true,
-    "issues": [],
+    "ok": false,
+    "issues": [
+      "error COMPILE_LAYOUT"
+    ],
     "duration": 221980,
     "timeline": {
       "show": 95,
@@ -402,9 +404,9 @@
           "targets": [
             {
               "x": 321,
-              "y": 241,
-              "width": 1279,
-              "height": 598,
+              "y": 230,
+              "width": 1277,
+              "height": 621,
               "space": "screen"
             }
           ]
@@ -446,6 +448,6 @@
         }
       }
     ],
-    "sha256": "f29bc5ba47f434d2"
+    "sha256": "9a01acaca126d167"
   }
 }

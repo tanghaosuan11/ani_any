@@ -210,7 +210,7 @@ export function layoutScene(scene: Scene, measurer: Measurer, options: LayoutOpt
     nodes,
     diagnostics,
     canvas,
-    accumulate: strategy.accumulate,
+    accumulate: scene.layout.replace === true ? false : strategy.accumulate,
     pinned: [...pinned, ...attachment.pinned],
     transient: [...attachment.transient, ...overlays.map((node) => node.id)],
     drawOn: attachment.drawOn,

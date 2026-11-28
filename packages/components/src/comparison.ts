@@ -72,9 +72,9 @@ const comparisonEditor: ComponentEditorSpec = {
   ],
 };
 
-const PADDING = 24;
-const GAP = 20;
-const CARD_PAD = 18;
+const PADDING = 28;
+const GAP = 24;
+const CARD_PAD = 22;
 const TITLE_TOKEN = "text.subtitle";
 const BODY_TOKEN = "text.body";
 const FOOTER_TOKEN = "text.body";
@@ -88,11 +88,11 @@ const TITLE_LINE = Math.round(TITLE_SIZE * LINE_HEIGHT_RATIO);
 const BODY_LINE = Math.round(BODY_SIZE * LINE_HEIGHT_RATIO);
 const BULLET = "• ";
 const BULLET_INDENT = 22;
-const LABEL_WIDTH = 84;
+const LABEL_WIDTH = 96;
 const LABEL_GAP = 16;
-const DIMENSION_LABEL_WIDTH = 148;
+const DIMENSION_LABEL_WIDTH = 196;
 const DIMENSION_LABEL_GAP = 16;
-const ROW_GAP = 10;
+const ROW_GAP = 14;
 const MIN_WIDTH = 720;
 const MAX_WIDTH = 1600;
 
@@ -380,10 +380,11 @@ function panel(id: string, rect: { x: number; y: number; width: number; height: 
     child: {
       kind: "leaf",
       id,
-      shape: { kind: "rect", size: { width: rect.width, height: rect.height }, corner: 12 },
+      shape: { kind: "rect", size: { width: rect.width, height: rect.height }, corner: 16 },
       paint: [
         { kind: "fill", token: fill },
         { kind: "stroke", token: "line.primary" },
+        { kind: "shadow", token: "shadow.card" },
       ],
     },
   };

@@ -241,26 +241,26 @@
           },
           {
             "id": "beat-step-reason-2",
-            "partChanges": 61
+            "partChanges": 7
           },
           {
             "id": "beat-step-reason-3"
           },
           {
             "id": "beat-step-reason-4",
-            "partChanges": 68
+            "partChanges": 7
           },
           {
             "id": "beat-step-reason-5",
-            "partChanges": 77
+            "partChanges": 7
           },
           {
             "id": "beat-step-reason-6",
-            "partChanges": 85
+            "partChanges": 7
           },
           {
             "id": "beat-step-conclusion",
-            "partChanges": 95
+            "partChanges": 7
           }
         ]
       }
@@ -275,9 +275,9 @@
     "issues": [],
     "duration": 87560,
     "timeline": {
-      "show": 157,
+      "show": 26,
       "tween": 45,
-      "hide": 281,
+      "hide": 61,
       "narration": 13
     },
     "interactions": [
@@ -372,6 +372,6 @@
         }
       }
     ],
-    "sha256": "4f947e73fabd13c4"
+    "sha256": "ed9d2446c354030e"
   }
 }

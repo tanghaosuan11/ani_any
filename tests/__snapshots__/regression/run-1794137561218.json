@@ -232,7 +232,7 @@
     "timeline": {
       "show": 26,
       "tween": 53,
-      "hide": 26,
+      "hide": 27,
       "narration": 9
     },
     "interactions": [
@@ -327,6 +327,6 @@
         }
       }
     ],
-    "sha256": "cb114eb5eff2d6c3"
+    "sha256": "4169345cfc3e15f6"
   }
 }

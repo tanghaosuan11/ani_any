@@ -53,8 +53,8 @@ describe("标注组件（visual.annotation）", () => {
   it("圈从顶部起笔，长度不小于周长", () => {
     const recipe = annotationRecipe();
     const letter = [{ x: 10, y: 0, width: 40, height: 40 }];
-    expect(strokes(recipe.expand({ shape: "circle" }, ctx(letter)))[0]!.d).toBe("M30 -14 A34 34 0 1 1 30 54 A34 34 0 1 1 30 -14 Z");
-    expect(recipe.measure!({ shape: "circle" }, { targets: letter })!.strokeLength!).toBeGreaterThanOrEqual(Math.ceil(2 * Math.PI * 34));
+    expect(strokes(recipe.expand({ shape: "circle" }, ctx(letter)))[0]!.d).toBe("M30 -10 A30 30 0 1 1 30 50 A30 30 0 1 1 30 -10 Z");
+    expect(recipe.measure!({ shape: "circle" }, { targets: letter })!.strokeLength!).toBeGreaterThanOrEqual(Math.ceil(2 * Math.PI * 30));
   });
 
   it("勾叉画在首框左侧，叉为一条路径", () => {

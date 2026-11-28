@@ -1,6 +1,31 @@
 # Changelog
 
-<!-- public-sync {"private":"47663e4","version":"0.2.16","at":"2026-11-28T05:08:22.635Z"} -->
+<!-- public-sync {"private":"fbccb03","version":"0.2.17","at":"2026-11-28T16:55:30.818Z"} -->
+
+## 0.2.17 — 2026-11-28
+
+同步 `main@47663e4..fbccb03`。
+公开子集：新增 0 / 修改 71 / 删除 0。
+
+- chore: bump version to 0.2.17
+- feat(objects): widen card layout
+- feat(knowledge): widen small diagrams
+- feat(flowchart): drop labels that do not fit
+- fix(subtitle): use the full subtitle width
+- feat(objects): left-align card details
+- feat(annotation): tighten answer circles
+- feat(board): give marks a left gutter
+- fix(subtitle): fit up to three lines before shrinking
+- feat(objects): lift card surfaces
+- feat(ui): unify card surfaces
+- feat(flowchart): enlarge compact side charts
+- feat(layout): give board and aside equal share
+- fix(subtitle): keep long narration readable
+- feat(timeline): alternate events on wide layouts
+- feat(compare): give the matrix more room
+- feat(scenario): lay out only visible elements
+- feat(layout): replace text scenes in place
+- feat(ui): polish board and steps
 
 ## 0.2.16 — 2026-11-28
 

@@ -20,6 +20,12 @@ const props: FlowChartProps = {
 
 const ctx = { entityId: "s:f", ref: (id: string) => (id === "root" ? "s:f" : `s:f#${id}`) };
 
+function texts(node: KernelNode): string[] {
+  if (node.kind === "leaf") return node.shape.kind === "text" ? [node.shape.runs.map((run) => run.text).join("")] : [];
+  if (node.kind === "transform") return texts(node.child);
+  return node.children.flatMap(texts);
+}
+
 function find(node: KernelNode, id: string): KernelNode | undefined {
   if (node.kind !== "transform" && node.id === id) return node;
   const children = node.kind === "group" ? node.children : node.kind === "transform" ? [node.child] : [];
@@ -110,6 +116,14 @@ describe("解题流程图组件（visual.flow）", () => {
     expect(at("n2").x).toBeGreaterThan(at("n3").x);
     expect(at("n1").y).toBeLessThan(at("n2").y);
     expect(at("n4").x).toBeLessThan(at("n5").x);
+  });
+
+  it("蛇形同行边放不下的标签不画", () => {
+    const label = "这是一个很长很长的同行边标签";
+    const nodes = Array.from({ length: 6 }, (_, i) => ({ id: `n${i}`, kind: "step" as const, text: `步骤 ${i}`, stepRef: `s${i}` }));
+    const edges = nodes.slice(1).map((node, i) => ({ id: `e${i}`, from: `n${i}`, to: node.id, label }));
+    const root = flowChartRecipe().expand({ nodes, edges, mode: "solve", orientation: "snake" }, ctx);
+    expect(texts(root)).not.toContain(label);
   });
 
   it("有错误分支时退回竖列", () => {
