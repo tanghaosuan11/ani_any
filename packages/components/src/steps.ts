@@ -158,12 +158,15 @@ export function stepsRecipe(type = "steps"): ComponentRecipe {
         paint: [{ kind: "fill", token: "text.primary" }],
       });
       let y = layout.pad + titleHeight(p.title);
+      const centers: number[] = [];
+      const itemGroups: KernelNode[] = [];
       layout.items.forEach((_, index) => {
         const rows = layout.rows[index]!;
         const badgeTop = Math.round((layout.lineHeight - BADGE_SIZE) / 2);
         const number = String(index + 1);
         const numberWidth = measureText(number, { fontSize: BADGE_FONT_SIZE }).width;
-        children.push({
+        centers.push(y + badgeTop + BADGE_SIZE / 2);
+        itemGroups.push({
           kind: "group",
           id: ctx.ref(`item-${index}`),
           children: [
@@ -196,6 +199,21 @@ export function stepsRecipe(type = "steps"): ComponentRecipe {
         });
         y += rows.length * layout.lineHeight + (index < layout.items.length - 1 ? ITEM_GAP : 0);
       });
+      const rail = centers.slice(0, -1).flatMap((center, index) => {
+        const start = center + BADGE_SIZE / 2 + 5;
+        const end = centers[index + 1]! - BADGE_SIZE / 2 - 5;
+        if (end <= start) return [];
+        return [{
+          kind: "transform" as const,
+          matrix: { a: 1, b: 0, c: 0, d: 1, e: layout.pad + BADGE_SIZE / 2 - 1, f: start },
+          child: {
+            kind: "leaf" as const,
+            shape: { kind: "rect" as const, size: { width: 2, height: end - start }, corner: 1 },
+            paint: [{ kind: "fill" as const, token: "line.primary" }],
+          },
+        }];
+      });
+      children.push(...rail, ...itemGroups);
 
       const panel: KernelNode[] = p.panel
         ? [{

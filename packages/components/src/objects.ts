@@ -12,6 +12,8 @@ const MAX_W = 420;
 const PAD = 14;
 const GAP = 20;
 const TITLE_GAP = 10;
+const TITLE_BAR_WIDTH = 4;
+const TITLE_BAR_GAP = 12;
 const ITEM_GAP = 6;
 const LABEL_SIZE = TYPE_SCALE.body;
 const DETAIL_SIZE = TYPE_SCALE.label;
@@ -64,6 +66,7 @@ function layoutObjects(props: ObjectSceneProps): ObjectLayout {
   const placed = new Map<string, PlacedItem>();
   const sizes = new Map(props.items.map((item) => [item.id, itemSize(item)] as const));
   const titleHeight = props.title ? TITLE_SIZE * LINE_HEIGHT_RATIO + TITLE_GAP : 0;
+  const titleWidth = props.title ? widthOf(props.title, TITLE_SIZE) + TITLE_BAR_WIDTH + TITLE_BAR_GAP : 0;
   let x = 0;
   let y = titleHeight;
   let width = 0;
@@ -90,7 +93,7 @@ function layoutObjects(props: ObjectSceneProps): ObjectLayout {
     }
     y -= GAP;
   }
-  return { width, height: Math.max(0, y), placed };
+  return { width: Math.max(width, titleWidth), height: Math.max(0, y), placed };
 }
 
 function path(d: string, paint: { fill?: string; stroke?: string; width?: number; dash?: number[] }): KernelNode {
@@ -241,7 +244,24 @@ export function objectsRecipe(type = "objects"): ComponentRecipe {
       const scene = props as ObjectSceneProps;
       const layout = layoutObjects(scene);
       const children: KernelNode[] = [];
-      if (scene.title) children.push({ kind: "group", id: ctx.ref("title"), children: [textAt(scene.title, 0, 0, TITLE_SIZE, "ui.ink.900", "bold")] });
+      if (scene.title) {
+        children.push({
+          kind: "group",
+          id: ctx.ref("title"),
+          children: [
+            {
+              kind: "transform",
+              matrix: { a: 1, b: 0, c: 0, d: 1, e: 0, f: 8 },
+              child: {
+                kind: "leaf",
+                shape: { kind: "rect", size: { width: TITLE_BAR_WIDTH, height: 18 }, corner: 2 },
+                paint: [{ kind: "fill", token: "accent.primary" }],
+              },
+            },
+            textAt(scene.title, TITLE_BAR_WIDTH + TITLE_BAR_GAP, 0, TITLE_SIZE, "ui.ink.900", "bold"),
+          ],
+        });
+      }
       for (const relation of scene.relations ?? []) {
         const from = layout.placed.get(relation.from);
         const to = layout.placed.get(relation.to);

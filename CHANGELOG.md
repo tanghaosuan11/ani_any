@@ -1,6 +1,16 @@
 # Changelog
 
-<!-- public-sync {"private":"fbccb03","version":"0.2.17","at":"2026-11-28T16:55:30.818Z"} -->
+<!-- public-sync {"private":"4a7d884","version":"0.2.18","at":"2026-11-28T17:21:00.049Z"} -->
+
+## 0.2.18 — 2026-11-28
+
+同步 `main@fbccb03..4a7d884`。
+公开子集：新增 0 / 修改 15 / 删除 0。
+
+- chore: bump version to 0.2.18
+- feat(objects): accent the group title
+- feat(steps): connect numbered items
+- feat(choice): show a result badge
 
 ## 0.2.17 — 2026-11-28
 

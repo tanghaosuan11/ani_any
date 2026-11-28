@@ -79,8 +79,7 @@ describe("steps 组件（要点卡片）", () => {
     const node = recipe.expand({ title: "要点", items: ["甲", "乙"] }, ctx);
     expect(node.kind).toBe("group");
     if (node.kind === "group") {
-      expect(node.children.length).toBe(4);
-      expect(node.children.slice(2).map((child) => (child.kind === "group" ? child.id : ""))).toEqual(["s1:n#item-0", "s1:n#item-1"]);
+      expect(node.children.filter((child) => child.kind === "group").map((child) => child.id)).toEqual(["s1:n#item-0", "s1:n#item-1"]);
     }
   });
 });

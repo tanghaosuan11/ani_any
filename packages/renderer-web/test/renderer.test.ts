@@ -592,6 +592,21 @@ describe("WebRenderer 选择题", () => {
     expect(calls).toEqual([["c1", ["b"], true]]);
     const layer = container.querySelector(".aniany-choice-feedback") as HTMLElement;
     expect(layer.children).toHaveLength(1);
+    const badge = container.querySelector(".aniany-choice-status-badge") as HTMLElement | null;
+    expect(badge?.textContent).toBe("✓");
+  });
+
+  it("答错显示叉号", () => {
+    const container = document.createElement("div");
+    const renderer = new WebRenderer(container);
+    const engine = new PlaybackEngine(choice);
+    renderer.mount(engine);
+    engine.seek(1000);
+    renderer.render(engine);
+    container.dispatchEvent(new MouseEvent("click", { clientX: 120, clientY: 120, bubbles: true }));
+    expect(engine.choiceState("c1")).toMatchObject({ selected: ["a"], submitted: true, correct: false });
+    const badge = container.querySelector(".aniany-choice-status-badge") as HTMLElement | null;
+    expect(badge?.textContent).toBe("✗");
   });
 
   it("有状态层时只切可见性", () => {

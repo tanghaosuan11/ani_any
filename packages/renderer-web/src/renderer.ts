@@ -132,6 +132,7 @@ export class WebRenderer {
   private cameraTransform = "";
   private pointerTargets = new Map<string, boolean>();
   private choiceFeedbackEl: HTMLElement | undefined;
+  private choiceStatusEl: HTMLElement | undefined;
   private choiceActionsEl: HTMLElement | undefined;
   private sliderEl: HTMLElement | undefined;
   private appliedParametric = new Map<string, string>();
@@ -227,6 +228,12 @@ export class WebRenderer {
     this.choiceFeedbackEl.style.inset = "0";
     this.choiceFeedbackEl.style.pointerEvents = "none";
     this.container.appendChild(this.choiceFeedbackEl);
+    this.choiceStatusEl = document.createElement("div");
+    this.choiceStatusEl.className = "aniany-choice-status";
+    this.choiceStatusEl.style.position = "absolute";
+    this.choiceStatusEl.style.inset = "0";
+    this.choiceStatusEl.style.pointerEvents = "none";
+    this.container.appendChild(this.choiceStatusEl);
     this.choiceActionsEl = document.createElement("div");
     this.choiceActionsEl.className = "aniany-choice-actions";
     this.choiceActionsEl.style.position = "absolute";
@@ -827,6 +834,7 @@ export class WebRenderer {
     const layer = this.choiceFeedbackEl;
     if (!layer) return;
     layer.replaceChildren();
+    this.choiceStatusEl?.replaceChildren();
     if (engine.choices.length === 0) return;
     const toScreen = (area: { x: number; y: number; width: number; height: number; space: "screen" | "world" }) => {
       if (area.space === "screen" || !frame.camera) return area;
@@ -839,10 +847,31 @@ export class WebRenderer {
         space: "screen" as const,
       };
     };
+    let statusIndex = 0;
     for (const envelope of engine.choices) {
       const state = engine.choiceState(envelope.id);
       const payload = choicePayload(envelope);
       if (!state || !payload) continue;
+      if (state.submitted && state.correct !== undefined) {
+        const size = Math.max(34, Math.round(34 * engine.uiScale));
+        const badge = document.createElement("div");
+        badge.className = "aniany-choice-status-badge";
+        badge.textContent = state.correct ? "✓" : "✗";
+        badge.style.position = "absolute";
+        badge.style.right = "3%";
+        badge.style.top = `calc(3% + ${statusIndex * (size + 10)}px)`;
+        badge.style.width = `${size}px`;
+        badge.style.height = `${size}px`;
+        badge.style.borderRadius = "50%";
+        badge.style.display = "grid";
+        badge.style.placeItems = "center";
+        badge.style.fontSize = `${Math.round(size * 0.55)}px`;
+        badge.style.fontWeight = "700";
+        badge.style.background = this.theme.resolve(state.correct ? "interaction.state.correct" : "interaction.state.wrong") ?? "";
+        badge.style.color = this.theme.resolve("ui.paper.surface") ?? "";
+        this.choiceStatusEl?.appendChild(badge);
+        statusIndex += 1;
+      }
       const selected = new Set(state.selected);
       for (const option of payload.options) {
         // compile 已生成状态层时由 runtime 切可见性；旧 payload 保留自绘兜底。
