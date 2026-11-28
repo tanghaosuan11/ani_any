@@ -50,6 +50,31 @@ describe("通用关系图（确定性）", () => {
     expect(issues.filter((i) => i.code.startsWith("DIAGRAM_LABEL"))).toEqual([]);
   });
 
+  it("小图可用竖向分层铺宽", () => {
+    const facts = {
+      entities: [
+        { id: "h", kind: "concept", label: "中心" },
+        { id: "a", kind: "concept", label: "甲" },
+        { id: "b", kind: "concept", label: "乙" },
+        { id: "c", kind: "concept", label: "丙" },
+      ],
+      relations: [
+        { id: "r1", kind: "depends", fromRef: "a", toRef: "h" },
+        { id: "r2", kind: "depends", fromRef: "b", toRef: "h" },
+        { id: "r3", kind: "depends", fromRef: "c", toRef: "h" },
+      ],
+    } as unknown as ContentModel;
+    const bbox = (spec: NonNullable<ReturnType<typeof buildRelationDiagram>>) => {
+      const xs = spec.symbols.map((symbol) => symbol.at.x);
+      const ys = spec.symbols.map((symbol) => symbol.at.y);
+      return { width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+    };
+    const horizontal = bbox(buildRelationDiagram(facts)!);
+    const vertical = bbox(buildRelationDiagram(facts, { direction: "vertical" })!);
+    expect(vertical.width).toBeGreaterThan(horizontal.width);
+    expect(vertical.height).toBeLessThan(horizontal.height);
+  });
+
   it("没有关系端点时返回 undefined", () => {
     const cm = { ...contentModel(), relations: [{ id: "r" }] } as ContentModel;
     expect(buildRelationDiagram(cm)).toBeUndefined();

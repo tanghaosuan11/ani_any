@@ -174,9 +174,22 @@ const MIN_CONTENT_SCALE = 0.4;
 function cardDiagramSpec(p: KnowledgeCardProps): DiagramSpec | undefined {
   const relations = p.relations ?? [];
   if (relations.length === 0) return undefined;
+  const concepts = p.concepts ?? [];
+  const degree = new Map<string, number>();
+  for (const relation of relations) {
+    if (!relation.fromRef || !relation.toRef) continue;
+    degree.set(relation.fromRef, (degree.get(relation.fromRef) ?? 0) + 1);
+    degree.set(relation.toRef, (degree.get(relation.toRef) ?? 0) + 1);
+  }
+  const hub = Math.max(0, ...degree.values());
+  const connected = degree.size;
   return buildRelationDiagram(
-    { entities: p.concepts ?? [], relations },
-    p.relationLabels ? { relationLabels: p.relationLabels } : {}
+    { entities: concepts, relations },
+    {
+      ...(p.relationLabels ? { relationLabels: p.relationLabels } : {}),
+      // 小图且是中心辐射时竖向分层：中心在上、叶子横排，卡片铺宽；链式和大图仍横向分层。
+      direction: connected <= 5 && hub >= 3 ? "vertical" : "horizontal",
+    }
   );
 }
 

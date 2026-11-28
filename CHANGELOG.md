@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"09853e2","version":"0.2.14","at":"2026-11-28T04:49:34.057Z"} -->
+<!-- public-sync {"private":"fa7f1c7","version":"0.2.15","at":"2026-11-28T05:00:58.705Z"} -->
+
+## 0.2.15 — 2026-11-28
+
+同步 `main@09853e2..fa7f1c7`。
+公开子集：新增 0 / 修改 8 / 删除 0。
+
+- chore: bump version to 0.2.15
+- feat(compare): widen small knowledge graphs
 
 ## 0.2.14 — 2026-11-28
 

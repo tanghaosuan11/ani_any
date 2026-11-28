@@ -185,6 +185,8 @@ function relationResolver(symbolId: string) {
 export interface RelationDiagramOptions {
   /** 关系类型 → 词（导演给出）；不给时不写边上词、不画图例。 */
   relationLabels?: Partial<Record<string, string>>;
+  /** 分层方向：vertical 让小图在下方横排、卡片变宽；缺省 horizontal。 */
+  direction?: "horizontal" | "vertical";
 }
 
 /** 边上词离连线的距离；图例的样例线长、行高与间距；分层布局的默认层间距。 */
@@ -236,7 +238,7 @@ export function buildRelationDiagram(facts: RelationFacts, options: RelationDiag
         ...(look.style ? { style: look.style } : {}),
       };
     }),
-    layoutHints: { mode: "rank", direction: "horizontal" },
+    layoutHints: { mode: "rank", direction: options.direction ?? "horizontal" },
   };
 
   // 有边上词时再加大层间距，让横向的关系线之间放得下最长的词。
