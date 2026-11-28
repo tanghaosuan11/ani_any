@@ -369,7 +369,7 @@ describe("layout 推导板书（derivation）", () => {
   };
   const derivation = (nodes: Scene["nodes"]): Scene => ({ id: "s1", layout: { template: "derivation" }, nodes, beats: [] });
 
-  it("等号列固定在 40%，长行单独缩小", () => {
+  it("等号列固定在 50%，长行单独缩小", () => {
     const short = derivation([{ id: "a", componentType: "equation", props: { w: 120, h: 30, alignX: 70 } }]);
     const withLong = derivation([
       { id: "a", componentType: "equation", props: { w: 120, h: 30, alignX: 70 } },
@@ -381,7 +381,7 @@ describe("layout 推导板书（derivation）", () => {
     const a2 = r.nodes.find((n) => n.id === "a")!;
     const long = r.nodes.find((n) => n.id === "long")!;
     const inset = Math.round(1920 * 0.06);
-    const column = inset + (1920 - 2 * inset) * 0.4;
+    const column = inset + (1920 - 2 * inset) * 0.5;
     expect(Math.abs(a1.x + 70 * a1.scale! - column)).toBeLessThanOrEqual(1);
     // 同一位置、同一比例：另一幕有长行也不影响这一行。
     expect([a2.x, a2.scale]).toEqual([a1.x, a1.scale]);

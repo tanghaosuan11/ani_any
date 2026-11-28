@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"954f19b","version":"0.2.13","at":"2026-11-28T03:07:52.652Z"} -->
+<!-- public-sync {"private":"09853e2","version":"0.2.14","at":"2026-11-28T04:49:34.057Z"} -->
+
+## 0.2.14 — 2026-11-28
+
+同步 `main@954f19b..09853e2`。
+公开子集：新增 0 / 修改 9 / 删除 0。
+
+- chore: bump version to 0.2.14
+- feat(layout): center short derivations
 
 ## 0.2.13 — 2026-11-28
 

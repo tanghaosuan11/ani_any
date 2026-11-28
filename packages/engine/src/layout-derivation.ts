@@ -11,7 +11,7 @@ const DERIVATION_LINE_GAP = SPACING.md;
 /** 单行比内容带还宽 / 还高时允许缩小的下限（再小就看不清，交给越界诊断）。 */
 const MIN_DERIVATION_SCALE = 0.5;
 /** 等号列的位置（内容区宽度的比例）：固定不随本幕内容变，各幕的等号在同一处，换幕不左右跳。 */
-const DERIVATION_COLUMN_RATIO = 0.4;
+const DERIVATION_COLUMN_RATIO = 0.5;
 /** 有侧栏时推导板书占安全区宽度的比例（公式比原题更宽，比题板模板多留一些）；其余给侧栏。 */
 const DERIVATION_SHARE_WITH_ASIDE = 0.5;
 
@@ -85,10 +85,11 @@ function placeDerivation(
     }
   }
 
-  // 像板书一样从内容带顶部往下写（不垂直居中，标题与第一行之间不留大片空白）。
+  // 单页短板书在内容带里垂直居中；多页仍从顶部写，避免翻页时整块上下跳。
   const placedLines = new Map<string, PlacedNode>(aside.placed.map((node) => [node.id, node]));
   for (const page of pages) {
-    let y = contentTop;
+    const pageHeight = page.reduce((sum, line) => sum + line.size.height * line.scale, 0) + gap * Math.max(0, page.length - 1);
+    let y = pages.length === 1 && pageHeight < contentHeight * 0.6 ? Math.round(contentTop + (contentHeight - pageHeight) / 2) : contentTop;
     for (const line of page) {
       placedLines.set(line.id, scaled(line.id, line.size, Math.round(line.x), Math.round(y), line.scale));
       y += line.size.height * line.scale + gap;
