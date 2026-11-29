@@ -1,6 +1,14 @@
 # Changelog
 
-<!-- public-sync {"private":"4a7d884","version":"0.2.18","at":"2026-11-28T17:21:00.049Z"} -->
+<!-- public-sync {"private":"3a7d742","version":"0.2.19","at":"2026-11-29T04:39:40.686Z"} -->
+
+## 0.2.19 — 2026-11-29
+
+同步 `main@4a7d884..3a7d742`。
+公开子集：新增 0 / 修改 22 / 删除 0。
+
+- chore: bump version to 0.2.19
+- feat(timeline): soften spotlight dimming
 
 ## 0.2.18 — 2026-11-28
 

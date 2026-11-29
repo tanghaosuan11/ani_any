@@ -127,7 +127,7 @@ describe("聚光灯（compile 通用规则）", () => {
     const settings = { themePreset: "classroom", measurerProfile: "naive-text/1", layoutEngine: { id: "stack", version: "1" }, components: { ...components, components: [graph] }, limits: {} };
     const timeline = (JSON.parse(compileDocument(document, settings).playable) as { timeline: Array<{ kind: string; nodeId?: string; beatId?: string; keyframes?: Array<{ value: number }> }> }).timeline;
     const tweens = timeline.filter((e) => e.kind === "tween" && e.nodeId?.includes("#")).map((e) => `${e.beatId}:${e.nodeId!.split("#")[1]}→${e.keyframes!.at(-1)!.value}`);
-    expect([...tweens].sort()).toEqual(["b1:e-b→0.3", "b1:e-c→0.3", "b2:e-a→0.3", "b2:e-b→1", "b3:e-a→1", "b3:e-c→1"]);
+    expect([...tweens].sort()).toEqual(["b1:e-b→0.4", "b1:e-c→0.4", "b2:e-a→0.4", "b2:e-b→1", "b3:e-a→1", "b3:e-c→1"]);
 
     const bad = { ...document, scenes: [{ ...document.scenes[0]!, beats: [{ id: "b1", narration: say("一。"), spotlight: ["g#e-zzz", "nope#e-a"] }] }] };
     const issues = validateDocument(bad, settings.components).issues.filter((i) => i.code === "COMPILE_BEAT_REF").map((i) => i.targetRef);

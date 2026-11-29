@@ -163,7 +163,7 @@ function partEnterEntries(sceneId: string, entries: readonly TimelineEntry[], pa
 }
 
 /** 聚光灯：未突出的部件压暗到的不透明度与过渡时长。 */
-const SPOTLIGHT_DIM_OPACITY = 0.3;
+const SPOTLIGHT_DIM_OPACITY = 0.4;
 const SPOTLIGHT_MS = 300;
 
 /**
